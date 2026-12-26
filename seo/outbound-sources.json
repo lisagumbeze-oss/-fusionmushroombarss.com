@@ -1,0 +1,59 @@
+{
+  "updatedAt": "2026-12-26",
+  "sources": [
+    {
+      "id": "jh-psychedelic",
+      "domain": "hopkinspsychedelic.org",
+      "url": "https://hopkinspsychedelic.org/",
+      "anchor": "Johns Hopkins Center for Psychedelic and Consciousness Research",
+      "topic": "psilocybin_research",
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "nih-psilocybin",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=psilocybin",
+      "anchor": "NIH PubMed peer-reviewed psilocybin studies",
+      "topic": "clinical_science",
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "wiki-belgian-chocolate",
+      "domain": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+      "anchor": "Belgian couverture chocolate standards",
+      "topic": "chocolate_craft",
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "fda-food-safety",
+      "domain": "www.fda.gov",
+      "url": "https://www.fda.gov/food",
+      "anchor": "U.S. FDA food labeling and safety resources",
+      "topic": "safety_compliance",
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "harvard-cacao",
+      "domain": "nutritionsource.hsph.harvard.edu",
+      "url": "https://nutritionsource.hsph.harvard.edu/food-features/dark-chocolate/",
+      "anchor": "Harvard T.H. Chan School of Public Health dark chocolate overview",
+      "topic": "nutrition_cacao",
+      "lastVerified": "2026-12-26",
+      "status": 200
+    },
+    {
+      "id": "iso-testing",
+      "domain": "www.iso.org",
+      "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+      "anchor": "ISO/IEC 17025 laboratory testing standards",
+      "topic": "lab_testing",
+      "lastVerified": "2026-12-26",
+      "status": 200
+    }
+  ]
+}

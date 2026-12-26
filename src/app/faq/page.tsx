@@ -4,6 +4,7 @@ import styles from './faq.module.css';
 import { faqData } from './faq-data';
 import { FAQAccordion } from '@/components/FAQAccordion';
 import { Reveal } from '@/components/Reveal';
+import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 import Link from 'next/link';
 import { ArrowRight, Mail, ShoppingBag, BookOpen, FlaskConical } from 'lucide-react';
 import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
@@ -141,6 +142,7 @@ export default function FAQPage() {
             </section>
 
             {/* CTA */}
+            <RelatedLinksBand pagePath="/faq" />
             <section className={styles.ctaSection}>
                 <div className={styles.ctaInner}>
                     <Reveal>

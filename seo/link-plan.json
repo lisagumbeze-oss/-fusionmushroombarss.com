@@ -1,0 +1,808 @@
+{
+  "generatedAt": "2026-12-26T19:40:09.887Z",
+  "mode": "provided",
+  "keywordsHash": "82f11e7d395e9adc",
+  "totalKeywords": 13,
+  "pages": {
+    "/": {
+      "type": "home",
+      "internalLinks": [
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bars",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion chocolate shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/shop?category=Chocolate%20Bars",
+          "anchor": "fusion mushroom chocolate bars",
+          "keywordPrimary": "fusion mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "fusion premium magic mushroom chocolate bar",
+          "keywordPrimary": "fusion mushroom bars 6g",
+          "type": "related"
+        },
+        {
+          "target": "/contact",
+          "anchor": "fusion mushroom bars los angeles",
+          "keywordPrimary": "fusion mushroom bars los angeles",
+          "type": "related"
+        },
+        {
+          "target": "/neau-tropics",
+          "anchor": "neau tropics mushroom chocolates",
+          "keywordPrimary": "neau tropics chocolate",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=psilocybin",
+          "anchor": "NIH PubMed peer-reviewed psilocybin studies",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+          "anchor": "Belgian couverture chocolate standards",
+          "domain": "en.wikipedia.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/shop": {
+      "type": "category",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bar",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/faq",
+          "anchor": "fusion mushroom bar reviews",
+          "keywordPrimary": "fusion mushroom bars review",
+          "type": "related"
+        },
+        {
+          "target": "/buy-shroom-bars",
+          "anchor": "fusion mushroom bars where to buy",
+          "keywordPrimary": "fusion mushroom bars where to buy",
+          "type": "related"
+        },
+        {
+          "target": "/microdosing-chocolate",
+          "anchor": "fusion mushroom chocolate bars dosage",
+          "keywordPrimary": "fusion mushroom bars ingredients",
+          "type": "related"
+        },
+        {
+          "target": "/about",
+          "anchor": "fusion mushroom bars legal",
+          "keywordPrimary": "fusion mushroom bars legal",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+          "anchor": "Belgian couverture chocolate standards",
+          "domain": "en.wikipedia.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/wholesale": {
+      "type": "wholesale",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolates",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/shop?category=Chocolate%20Bars",
+          "anchor": "fusion chocolate mushroom bar",
+          "keywordPrimary": "fusion mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/contact",
+          "anchor": "fusion mushroom bars los angeles",
+          "keywordPrimary": "fusion mushroom bars los angeles",
+          "type": "related"
+        },
+        {
+          "target": "/neau-tropics",
+          "anchor": "neau tropics mushroom chocolates",
+          "keywordPrimary": "neau tropics chocolate",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.fda.gov/food",
+          "anchor": "U.S. FDA food labeling and safety resources",
+          "domain": "www.fda.gov",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/deals": {
+      "type": "promo",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion bars mushroom",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bars",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion magic mushroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/faq",
+          "anchor": "fusion mushroom bars review",
+          "keywordPrimary": "fusion mushroom bars review",
+          "type": "related"
+        },
+        {
+          "target": "/buy-shroom-bars",
+          "anchor": "fusion mushroom bars near me",
+          "keywordPrimary": "fusion mushroom bars where to buy",
+          "type": "related"
+        },
+        {
+          "target": "/microdosing-chocolate",
+          "anchor": "fusion mushroom bars ingredients",
+          "keywordPrimary": "fusion mushroom bars ingredients",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+          "anchor": "Belgian couverture chocolate standards",
+          "domain": "en.wikipedia.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://nutritionsource.hsph.harvard.edu/food-features/dark-chocolate/",
+          "anchor": "Harvard T.H. Chan School of Public Health dark chocolate overview",
+          "domain": "nutritionsource.hsph.harvard.edu",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/faq": {
+      "type": "faq",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion bars chocolate",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/shop?category=Chocolate%20Bars",
+          "anchor": "fusion mushroom chocolate bar",
+          "keywordPrimary": "fusion mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "fusion mushroom bars 6g",
+          "keywordPrimary": "fusion mushroom bars 6g",
+          "type": "related"
+        },
+        {
+          "target": "/contact",
+          "anchor": "official fusion mushroom bars store los angeles reviews",
+          "keywordPrimary": "fusion mushroom bars los angeles",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=psilocybin",
+          "anchor": "NIH PubMed peer-reviewed psilocybin studies",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.fda.gov/food",
+          "anchor": "U.S. FDA food labeling and safety resources",
+          "domain": "www.fda.gov",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/about": {
+      "type": "about",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushrooms bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bars",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion chocolate shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/faq",
+          "anchor": "fusion mushroom bars review",
+          "keywordPrimary": "fusion mushroom bars review",
+          "type": "related"
+        },
+        {
+          "target": "/buy-shroom-bars",
+          "anchor": "fusion mushroom bars price",
+          "keywordPrimary": "fusion mushroom bars where to buy",
+          "type": "related"
+        },
+        {
+          "target": "/microdosing-chocolate",
+          "anchor": "fusion mushroom bars ingredients",
+          "keywordPrimary": "fusion mushroom bars ingredients",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+          "anchor": "Belgian couverture chocolate standards",
+          "domain": "en.wikipedia.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://nutritionsource.hsph.harvard.edu/food-features/dark-chocolate/",
+          "anchor": "Harvard T.H. Chan School of Public Health dark chocolate overview",
+          "domain": "nutritionsource.hsph.harvard.edu",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/contact": {
+      "type": "contact",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bar mushroom",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/shop?category=Chocolate%20Bars",
+          "anchor": "fusion magic mushroom chocolate bar",
+          "keywordPrimary": "fusion mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "fusion mushroom bars 6g",
+          "keywordPrimary": "fusion mushroom bars 6g",
+          "type": "related"
+        },
+        {
+          "target": "/neau-tropics",
+          "anchor": "neau tropics mushroom chocolates",
+          "keywordPrimary": "neau tropics chocolate",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.fda.gov/food",
+          "anchor": "U.S. FDA food labeling and safety resources",
+          "domain": "www.fda.gov",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/blog": {
+      "type": "blog",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "mushroom fusion bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bars",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shrooms",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/faq",
+          "anchor": "fusion mushroom bars review",
+          "keywordPrimary": "fusion mushroom bars review",
+          "type": "related"
+        },
+        {
+          "target": "/buy-shroom-bars",
+          "anchor": "fusion mushroom bars fake",
+          "keywordPrimary": "fusion mushroom bars where to buy",
+          "type": "related"
+        },
+        {
+          "target": "/microdosing-chocolate",
+          "anchor": "fusion mushroom bars ingredients",
+          "keywordPrimary": "fusion mushroom bars ingredients",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://hopkinspsychedelic.org/",
+          "anchor": "Johns Hopkins Center for Psychedelic and Consciousness Research",
+          "domain": "hopkinspsychedelic.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=psilocybin",
+          "anchor": "NIH PubMed peer-reviewed psilocybin studies",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://nutritionsource.hsph.harvard.edu/food-features/dark-chocolate/",
+          "anchor": "Harvard T.H. Chan School of Public Health dark chocolate overview",
+          "domain": "nutritionsource.hsph.harvard.edu",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/mushroom-chocolate-bars": {
+      "type": "guide",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop?category=Chocolate%20Bars",
+          "anchor": "fusion mushroom chocolate bars",
+          "keywordPrimary": "fusion mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "fusion premium mushroom bar",
+          "keywordPrimary": "fusion mushroom bars 6g",
+          "type": "related"
+        },
+        {
+          "target": "/contact",
+          "anchor": "fusion mushroom bars los angeles",
+          "keywordPrimary": "fusion mushroom bars los angeles",
+          "type": "related"
+        },
+        {
+          "target": "/neau-tropics",
+          "anchor": "neau tropics mushroom chocolates",
+          "keywordPrimary": "neau tropics chocolate",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://hopkinspsychedelic.org/",
+          "anchor": "Johns Hopkins Center for Psychedelic and Consciousness Research",
+          "domain": "hopkinspsychedelic.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+          "anchor": "Belgian couverture chocolate standards",
+          "domain": "en.wikipedia.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://nutritionsource.hsph.harvard.edu/food-features/dark-chocolate/",
+          "anchor": "Harvard T.H. Chan School of Public Health dark chocolate overview",
+          "domain": "nutritionsource.hsph.harvard.edu",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/buy-shroom-bars": {
+      "type": "guide",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bar",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bars",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion magic mushroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/faq",
+          "anchor": "fusion mushroom bars review",
+          "keywordPrimary": "fusion mushroom bars review",
+          "type": "related"
+        },
+        {
+          "target": "/microdosing-chocolate",
+          "anchor": "fusion mushroom chocolate bar ingredients",
+          "keywordPrimary": "fusion mushroom bars ingredients",
+          "type": "related"
+        },
+        {
+          "target": "/about",
+          "anchor": "fusion mushroom bars legal",
+          "keywordPrimary": "fusion mushroom bars legal",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.fda.gov/food",
+          "anchor": "U.S. FDA food labeling and safety resources",
+          "domain": "www.fda.gov",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/microdosing-chocolate": {
+      "type": "guide",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolates",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/shop?category=Chocolate%20Bars",
+          "anchor": "fusion chocolate mushroom",
+          "keywordPrimary": "fusion mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "fusion mushroom bars 6g",
+          "keywordPrimary": "fusion mushroom bars 6g",
+          "type": "related"
+        },
+        {
+          "target": "/contact",
+          "anchor": "official fusion mushroom bars store los angeles reviews",
+          "keywordPrimary": "fusion mushroom bars los angeles",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://hopkinspsychedelic.org/",
+          "anchor": "Johns Hopkins Center for Psychedelic and Consciousness Research",
+          "domain": "hopkinspsychedelic.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=psilocybin",
+          "anchor": "NIH PubMed peer-reviewed psilocybin studies",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/neau-tropics": {
+      "type": "guide",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion bars mushroom",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bars",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion chocolate shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/faq",
+          "anchor": "fusion mushroom bars review",
+          "keywordPrimary": "fusion mushroom bars review",
+          "type": "related"
+        },
+        {
+          "target": "/buy-shroom-bars",
+          "anchor": "fusion mushroom bars price",
+          "keywordPrimary": "fusion mushroom bars where to buy",
+          "type": "related"
+        },
+        {
+          "target": "/microdosing-chocolate",
+          "anchor": "fusion mushroom bars ingredients",
+          "keywordPrimary": "fusion mushroom bars ingredients",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+          "anchor": "Belgian couverture chocolate standards",
+          "domain": "en.wikipedia.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://nutritionsource.hsph.harvard.edu/food-features/dark-chocolate/",
+          "anchor": "Harvard T.H. Chan School of Public Health dark chocolate overview",
+          "domain": "nutritionsource.hsph.harvard.edu",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/shop/[product]": {
+      "type": "product",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushroom bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion bars chocolate",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shroom bar",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/shop?category=Chocolate%20Bars",
+          "anchor": "fusion chocolate mushroom bar",
+          "keywordPrimary": "fusion mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "fusion mushroom bars 6g",
+          "keywordPrimary": "fusion mushroom bars 6g",
+          "type": "related"
+        },
+        {
+          "target": "/contact",
+          "anchor": "official fusion mushroom bars store los angeles reviews",
+          "keywordPrimary": "fusion mushroom bars los angeles",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Belgian_chocolate",
+          "anchor": "Belgian couverture chocolate standards",
+          "domain": "en.wikipedia.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "anchor": "ISO/IEC 17025 laboratory testing standards",
+          "domain": "www.iso.org",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/blog/[slug]": {
+      "type": "article",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "fusion mushrooms bars",
+          "keywordPrimary": "fusion mushroom bars",
+          "type": "related"
+        },
+        {
+          "target": "/shop",
+          "anchor": "fusion chocolate bars",
+          "keywordPrimary": "fusion chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/mushroom-chocolate-bars",
+          "anchor": "fusion shrooms",
+          "keywordPrimary": "fusion shroom bar",
+          "type": "related"
+        },
+        {
+          "target": "/faq",
+          "anchor": "fusion mushroom bars review",
+          "keywordPrimary": "fusion mushroom bars review",
+          "type": "related"
+        },
+        {
+          "target": "/buy-shroom-bars",
+          "anchor": "fusion mushroom bars fake",
+          "keywordPrimary": "fusion mushroom bars where to buy",
+          "type": "related"
+        },
+        {
+          "target": "/microdosing-chocolate",
+          "anchor": "fusion mushroom bars ingredients",
+          "keywordPrimary": "fusion mushroom bars ingredients",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://hopkinspsychedelic.org/",
+          "anchor": "Johns Hopkins Center for Psychedelic and Consciousness Research",
+          "domain": "hopkinspsychedelic.org",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=psilocybin",
+          "anchor": "NIH PubMed peer-reviewed psilocybin studies",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    }
+  }
+}

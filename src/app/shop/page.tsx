@@ -9,6 +9,7 @@ import ProductCard from '@/components/ProductCard/ProductCard';
 import { Product } from '@/types/product';
 import styles from './shop.module.css';
 import { Reveal } from '@/components/Reveal';
+import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 import Link from 'next/link';
 import { CircleHelp, BookOpen, FlaskConical, Mail, ArrowRight } from 'lucide-react';
 import { WHOLESALE_CONFIG } from '@/lib/wholesale';
@@ -237,6 +238,7 @@ export default async function Shop({
       </div>
 
       {/* Cross-links */}
+      <RelatedLinksBand pagePath="/shop" />
       <section className={styles.ctaSection}>
         <div className={styles.ctaInner}>
           <Reveal>

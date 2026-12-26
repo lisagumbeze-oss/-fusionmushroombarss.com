@@ -6,6 +6,7 @@ import { ACTIVE_SEASONAL_PROMO, isSeasonalPromoActive } from '@/lib/promo';
 import ProductCard from '@/components/ProductCard/ProductCard';
 import { FAQAccordion } from '@/components/FAQAccordion';
 import NewsletterForm from '@/components/NewsletterForm';
+import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 import PromoCountdown from './PromoCountdown';
 import styles from './deals.module.css';
 
@@ -218,6 +219,8 @@ export default async function DealsPage() {
           ))}
         </div>
       </section>
+
+      <RelatedLinksBand pagePath="/deals" />
     </div>
   );
 }

@@ -11,6 +11,7 @@ import { Reveal } from '@/components/Reveal';
 import ProductCard from '@/components/ProductCard/ProductCard';
 import DosageConcierge from '@/components/DosageConcierge/DosageConcierge';
 import BentoGrid from '@/components/BentoGrid/BentoGrid';
+import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 import { WHOLESALE_CONFIG } from '@/lib/wholesale';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -365,6 +366,8 @@ export default async function Home() {
                     </Reveal>
                 </div>
             </section>
+
+            <RelatedLinksBand pagePath="/" />
         </div>
     );
 }

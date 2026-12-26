@@ -12,6 +12,7 @@ import { Truck, ShieldCheck, Zap, Star, CircleHelp, Mail, BookOpen, FlaskConical
 import ProductGallery from './ProductGallery';
 import RecentlyViewedTracker from '@/components/RecentlyViewedTracker';
 import { Reveal } from '@/components/Reveal';
+import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 
 const CROSS_LINKS = [
     { href: '/faq', icon: CircleHelp, label: 'Knowledge base' },
@@ -337,6 +338,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                     </Reveal>
                 </section>
             </div>
+            <RelatedLinksBand pagePath="/shop/[product]" />
         </div>
     );
 }

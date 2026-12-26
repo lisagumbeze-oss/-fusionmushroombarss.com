@@ -9,7 +9,9 @@
     "lint": "eslint",
     "prices:dry-run": "node scripts/price-cut.js dry-run",
     "prices:apply": "node scripts/price-cut.js apply",
-    "prices:rollback": "node scripts/price-cut.js rollback"
+    "prices:rollback": "node scripts/price-cut.js rollback",
+    "links:build": "node scripts/build-links.js build",
+    "links:check": "node scripts/build-links.js check"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",

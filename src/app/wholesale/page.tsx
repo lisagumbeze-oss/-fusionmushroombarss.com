@@ -11,6 +11,7 @@ import {
 import { FAQAccordion } from '@/components/FAQAccordion';
 import WholesaleBuilder from './WholesaleBuilder';
 import WholesaleInquiryForm from './WholesaleInquiryForm';
+import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 import styles from './wholesale.module.css';
 
 export const revalidate = 3600;
@@ -315,6 +316,8 @@ export default async function WholesalePage() {
           </div>
         </section>
       </div>
+
+      <RelatedLinksBand pagePath="/wholesale" />
     </div>
   );
 }

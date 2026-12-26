@@ -1,0 +1,136 @@
+{
+  "mode": "provided",
+  "updatedAt": "2026-12-26T20:40:00Z",
+  "keywords": [
+    {
+      "keyword": "fusion mushroom bars",
+      "variants": ["fusion mushroom bar", "fusion bars mushroom", "fusion mushrooms bars", "mushroom fusion bars"],
+      "priority": 1,
+      "intent": "informational",
+      "volume": 880,
+      "target": "/",
+      "source": "provided",
+      "notes": "Primary head term mapped to Homepage"
+    },
+    {
+      "keyword": "fusion chocolate bars",
+      "variants": ["fusion chocolate", "fusion chocolates", "fusion bars chocolate", "fusion chocolate bar mushroom"],
+      "priority": 1,
+      "intent": "commercial",
+      "volume": 390,
+      "target": "/shop",
+      "source": "provided",
+      "notes": "Primary commercial catalog term mapped to Shop"
+    },
+    {
+      "keyword": "fusion shroom bar",
+      "variants": ["fusion chocolate shroom bar", "fusion shrooms", "fusion magic mushroom bar"],
+      "priority": 1,
+      "intent": "informational",
+      "volume": 260,
+      "target": "/mushroom-chocolate-bars",
+      "source": "provided",
+      "notes": "Core pillar guide term"
+    },
+    {
+      "keyword": "fusion mushroom bars review",
+      "variants": ["fusion mushroom chocolate bar review", "fusion mushroom bar reviews", "fusion mushroom bars reviews", "are fusion mushroom bars real", "are fusion mushroom bars legit"],
+      "priority": 2,
+      "intent": "commercial",
+      "volume": 140,
+      "target": "/faq",
+      "source": "provided",
+      "notes": "Trust, authenticity, and review cluster"
+    },
+    {
+      "keyword": "fusion mushroom chocolate bars",
+      "variants": ["fusion mushroom chocolate", "fusion chocolate mushroom", "fusion chocolate mushroom bar", "fusion mushroom chocolate bar", "fusion magic mushroom chocolate bar"],
+      "priority": 2,
+      "intent": "informational",
+      "volume": 90,
+      "target": "/shop?category=Chocolate%20Bars",
+      "source": "provided",
+      "notes": "Chocolate bars category hub"
+    },
+    {
+      "keyword": "fusion mushroom bars where to buy",
+      "variants": ["fusion mushroom bars near me", "fusion mushroom bars price", "fusion mushroom bars fake"],
+      "priority": 2,
+      "intent": "transactional",
+      "volume": 40,
+      "target": "/buy-shroom-bars",
+      "source": "provided",
+      "notes": "Safe purchasing & authenticity verification guide"
+    },
+    {
+      "keyword": "fusion mushroom bars 6g",
+      "variants": ["high tolerance x fusion mushroom bars", "fusion premium magic mushroom chocolate bar", "fusion premium mushroom bar"],
+      "priority": 2,
+      "intent": "commercial",
+      "volume": 20,
+      "target": "/wholesale",
+      "source": "provided",
+      "notes": "High-potency & bulk volume orders"
+    },
+    {
+      "keyword": "fusion mushroom bars ingredients",
+      "variants": ["fusion mushroom chocolate bar ingredients", "fusion mushroom bar dosage", "fusion mushroom chocolate bars dosage"],
+      "priority": 2,
+      "intent": "informational",
+      "volume": 20,
+      "target": "/microdosing-chocolate",
+      "source": "provided",
+      "notes": "Ingredients & dosing protocol guide"
+    },
+    {
+      "keyword": "fusion mushroom bars los angeles",
+      "variants": ["official fusion mushroom bars store los angeles reviews"],
+      "priority": 3,
+      "intent": "local",
+      "volume": 20,
+      "target": "/contact",
+      "source": "provided",
+      "notes": "Los Angeles HQ & customer support"
+    },
+    {
+      "keyword": "fusion mushroom bars legal",
+      "variants": ["fusion magic mushroom candy bar"],
+      "priority": 3,
+      "intent": "informational",
+      "volume": 20,
+      "target": "/about",
+      "source": "provided",
+      "notes": "Brand standards, lab testing & compliance overview"
+    },
+    {
+      "keyword": "neau tropics chocolate",
+      "variants": ["neau tropics mushroom chocolates"],
+      "priority": 3,
+      "intent": "commercial",
+      "volume": 20,
+      "target": "/neau-tropics",
+      "source": "provided",
+      "notes": "Neau Tropics editorial guide"
+    },
+    {
+      "keyword": "fusion mushroom bars deals",
+      "variants": ["fusion chocolate bar offers"],
+      "priority": 3,
+      "intent": "transactional",
+      "volume": 10,
+      "target": "/deals",
+      "source": "provided",
+      "notes": "Seasonal Spend & Save landing page"
+    },
+    {
+      "keyword": "fusion mushroom bars journal",
+      "variants": ["fusion mushroom bars guides"],
+      "priority": 3,
+      "intent": "informational",
+      "volume": 10,
+      "target": "/blog",
+      "source": "provided",
+      "notes": "Editorial blog hub"
+    }
+  ]
+}
