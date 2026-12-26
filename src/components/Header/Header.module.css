@@ -69,14 +69,32 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-muted);
-    transition: color 0.25s ease, background 0.25s ease;
+    transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
     display: flex;
     align-items: center;
     min-height: 44px;
     padding: 0.5rem 0.85rem;
     position: relative;
     white-space: nowrap;
-    border-radius: 999px;
+    border-radius: 6px;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.45rem;
+    height: 1.5px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.navLink:hover::after,
+.navLinkActive::after {
+    transform: scaleX(1);
 }
 
 .navLink:hover,

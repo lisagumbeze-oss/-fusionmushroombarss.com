@@ -325,6 +325,16 @@
   letter-spacing: 0.18em;
 }
 
+.marqueeContainer:hover .marqueeContent {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeContent {
+    animation: none;
+  }
+}
+
 .marqueeContent span {
   margin: 0 2.5rem;
   opacity: 0.75;

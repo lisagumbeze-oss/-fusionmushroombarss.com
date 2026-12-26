@@ -60,21 +60,19 @@ export default async function Home() {
 
                 <div className={styles.heroLeft}>
                     <div className={styles.mobileHeroTextOverlay}>
-                        <Reveal>
-                            <span className={styles.heroTag}>The new standard</span>
-                            <h1 className={styles.heroTitle}>
-                                Fusion<br /><em>Mushroom</em><br />Bars
-                            </h1>
-                        </Reveal>
+                        <span className={styles.heroTag}>The new standard</span>
+                        <h1 className={styles.heroTitle}>
+                            Fusion<br /><em>Mushroom</em><br />Bars
+                        </h1>
                     </div>
                     <div className={styles.mobileHeroContentBottom}>
-                        <Reveal delay={0.15}>
+                        <Reveal delay={0.08}>
                             <p className={styles.heroDesc}>
                                 Premium psilocybin chocolate, precision-dosed gummies, and artisan
                                 formulations — crafted for clarity, calm, and elevated experience.
                             </p>
                         </Reveal>
-                        <Reveal delay={0.25}>
+                        <Reveal delay={0.16}>
                             <div className={styles.heroStats}>
                                 {HERO_STATS.map((stat) => (
                                     <div key={stat.label} className={styles.heroStat}>
@@ -84,7 +82,7 @@ export default async function Home() {
                                 ))}
                             </div>
                         </Reveal>
-                        <Reveal delay={0.35}>
+                        <Reveal delay={0.24}>
                             <div className={styles.heroActions}>
                                 <Link href="/shop" className={`${styles.heroCta} btn-shine`}>
                                     Explore collection

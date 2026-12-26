@@ -1,57 +1,58 @@
+/* Progressive enhancement: content is visible by default for no-JS & crawlers */
 .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    filter: blur(4px);
-    transition:
-        opacity 0.7s var(--ease-out-expo, cubic-bezier(0.23, 1, 0.32, 1)),
-        transform 0.7s var(--ease-out-expo, cubic-bezier(0.23, 1, 0.32, 1)),
-        filter 0.7s var(--ease-out-expo, cubic-bezier(0.23, 1, 0.32, 1));
-    will-change: opacity, transform, filter;
-}
-
-.visible {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+    transform: none;
 }
 
-.fromLeft {
-    transform: translateX(-40px);
+:global(html.js) .reveal {
+    opacity: 0;
+    transform: translate3d(0, var(--dist-md, 16px), 0);
+    transition:
+        opacity var(--dur-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+        transform var(--dur-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.fromLeft.visible {
-    transform: translateX(0);
+:global(html.js) .reveal.visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
 }
 
-.fromRight {
-    transform: translateX(40px);
+:global(html.js) .fromLeft {
+    transform: translate3d(calc(var(--dist-lg, 24px) * -1), 0, 0);
 }
 
-.fromRight.visible {
-    transform: translateX(0);
+:global(html.js) .fromLeft.visible {
+    transform: translate3d(0, 0, 0);
 }
 
-.fromScale {
-    transform: scale(0.92);
+:global(html.js) .fromRight {
+    transform: translate3d(var(--dist-lg, 24px), 0, 0);
 }
 
-.fromScale.visible {
+:global(html.js) .fromRight.visible {
+    transform: translate3d(0, 0, 0);
+}
+
+:global(html.js) .fromScale {
+    transform: scale(0.96);
+}
+
+:global(html.js) .fromScale.visible {
     transform: scale(1);
 }
 
-.fromDown {
-    transform: translateY(-30px);
+:global(html.js) .fromDown {
+    transform: translate3d(0, calc(var(--dist-md, 16px) * -1), 0);
 }
 
-.fromDown.visible {
-    transform: translateY(0);
+:global(html.js) .fromDown.visible {
+    transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    :global(html.js) .reveal {
         opacity: 1;
         transform: none;
-        filter: none;
         transition: none;
     }
 }

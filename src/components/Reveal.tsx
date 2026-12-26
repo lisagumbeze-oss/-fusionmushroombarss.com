@@ -20,6 +20,37 @@ const directionClass: Record<RevealDirection, string> = {
     scale: styles.fromScale,
 };
 
+// Shared singleton IntersectionObserver so all <Reveal> instances reuse one observer
+const listeners = new WeakMap<Element, () => void>();
+let sharedObserver: IntersectionObserver | null = null;
+
+function getSharedObserver(): IntersectionObserver | null {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+        return null;
+    }
+    if (!sharedObserver) {
+        sharedObserver = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        const cb = listeners.get(entry.target);
+                        if (cb) {
+                            cb();
+                            listeners.delete(entry.target);
+                        }
+                        sharedObserver?.unobserve(entry.target);
+                    }
+                }
+            },
+            {
+                threshold: 0.08,
+                rootMargin: '0px 0px -32px 0px',
+            }
+        );
+    }
+    return sharedObserver;
+}
+
 export const Reveal = ({ children, width = '100%', delay = 0, direction = 'up' }: RevealProps) => {
     const ref = useRef<HTMLDivElement>(null);
     const [isVisible, setIsVisible] = useState(false);
@@ -28,22 +59,28 @@ export const Reveal = ({ children, width = '100%', delay = 0, direction = 'up' }
         const el = ref.current;
         if (!el) return;
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    observer.unobserve(el);
-                }
-            },
-            {
-                threshold: 0.08,
-                rootMargin: '0px 0px -40px 0px',
-            }
-        );
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setIsVisible(true);
+            return;
+        }
 
+        const observer = getSharedObserver();
+        if (!observer) {
+            setIsVisible(true);
+            return;
+        }
+
+        listeners.set(el, () => setIsVisible(true));
         observer.observe(el);
-        return () => observer.disconnect();
+
+        return () => {
+            listeners.delete(el);
+            observer.unobserve(el);
+        };
     }, []);
+
+    // Cap stagger delay to 360ms so content is never held back
+    const clampedDelay = Math.min(Math.max(delay, 0), 0.36);
 
     return (
         <div
@@ -51,7 +88,7 @@ export const Reveal = ({ children, width = '100%', delay = 0, direction = 'up' }
             className={`${styles.reveal} ${directionClass[direction]} ${isVisible ? styles.visible : ''}`}
             style={{
                 width,
-                transitionDelay: `${delay}s`,
+                transitionDelay: isVisible ? `${clampedDelay}s` : '0s',
             }}
         >
             {children}

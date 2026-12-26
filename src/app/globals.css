@@ -97,12 +97,22 @@
   --floating-btn-shadow: 0 8px 24px rgba(17, 19, 21, 0.16);
   --floating-btn-shadow-hover: 0 12px 30px rgba(17, 19, 21, 0.24);
 
-  /* Motion */
-  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration-fast: 0.2s;
-  --duration-normal: 0.35s;
-  --duration-slow: 0.65s;
+  /* Motion — unified Modern Clinical Luxury language */
+  --dur-instant: 100ms;
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dist-sm: 8px;
+  --dist-md: 16px;
+  --dist-lg: 24px;
+  --ease-out-expo: var(--ease-out);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: var(--dur-fast);
+  --duration-normal: var(--dur-base);
+  --duration-slow: var(--dur-slow);
 
   /* Film grain disabled for crisp clinical aesthetic */
   --grain-opacity: 0;
@@ -227,6 +237,11 @@ button {
   min-height: 44px;
   min-width: 44px;
   touch-action: manipulation;
+  transition: transform var(--dur-instant) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 /* Intentional label typography */
@@ -282,14 +297,46 @@ button {
 }
 
 .card-hover {
-  transition: all 0.45s var(--ease-out-expo);
+  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  background: var(--background-elevated);
-  border-color: var(--surface-border-strong);
-  box-shadow: var(--shadow-elevated);
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    background: var(--background-elevated);
+    border-color: var(--surface-border-strong);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+/* Subtle route content entrance — compositor-only, never blocks LCP */
+@keyframes routeEnter {
+  from {
+    opacity: 0.01;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-enter {
+  animation: routeEnter var(--dur-base) var(--ease-out) both;
+}
+
+/* Scroll progress bar — top hairline indicator */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary-light));
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  z-index: 1200;
+  pointer-events: none;
 }
 
 @keyframes fadeIn {
