@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-26",
+  "location": {
+    "city": "Los Angeles",
+    "state": "CA",
+    "country": "US",
+    "timezone": "America/Los_Angeles",
+    "currency": "USD",
+    "markets": ["US", "CA", "UK", "AU", "EU"]
+  },
+  "currentSeason": "Winter (Northern Hemisphere — Boxing Day / New Year Wellness Window)",
+  "occasions": [
+    {
+      "id": "winter-reset-2026",
+      "name": "Boxing Day & New Year Wellness Reset",
+      "startDate": "2026-12-26",
+      "endDate": "2027-01-07",
+      "type": "shopping_and_wellness",
+      "relevance": "high",
+      "leadTimeDays": 0,
+      "status": "active",
+      "notes": "Post-holiday self-gifting and New Year microdosing/focus protocols."
+    },
+    {
+      "id": "mlk-weekend-2027",
+      "name": "MLK Day Long Weekend",
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-18",
+      "type": "public_holiday",
+      "relevance": "medium",
+      "leadTimeDays": 5,
+      "status": "upcoming"
+    },
+    {
+      "id": "jan-payday-2027",
+      "name": "January Month-End Payday",
+      "startDate": "2027-01-29",
+      "endDate": "2027-02-01",
+      "type": "payday",
+      "relevance": "medium",
+      "leadTimeDays": 3,
+      "status": "upcoming"
+    },
+    {
+      "id": "valentines-2027",
+      "name": "Valentine's Day Artisanal Chocolate Event",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-14",
+      "type": "gifting",
+      "relevance": "very_high",
+      "leadTimeDays": 8,
+      "status": "next_major",
+      "notes": "Peak Belgian chocolate gifting moment — ideal for curated 2-bar & 4-bar gift sets."
+    },
+    {
+      "id": "presidents-day-2027",
+      "name": "Presidents' Day Weekend",
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-15",
+      "type": "public_holiday",
+      "relevance": "medium",
+      "leadTimeDays": 4,
+      "status": "upcoming"
+    },
+    {
+      "id": "spring-equinox-2027",
+      "name": "Spring Clarity & Microdosing Refresh",
+      "startDate": "2027-03-19",
+      "endDate": "2027-03-26",
+      "type": "seasonal",
+      "relevance": "high",
+      "leadTimeDays": 7,
+      "status": "upcoming"
+    }
+  ]
+}

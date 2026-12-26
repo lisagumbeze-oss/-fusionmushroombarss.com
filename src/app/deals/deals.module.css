@@ -1,0 +1,249 @@
+.page {
+  background: var(--background);
+  min-height: 100vh;
+}
+
+.hero {
+  background: #111315;
+  color: #ffffff;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.heroInner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary-light);
+  display: block;
+  margin-bottom: 0.85rem;
+}
+
+.heroTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+}
+
+.heroDesc {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 52ch;
+  margin-bottom: 1.75rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  min-height: 46px;
+}
+
+.primaryBtn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  min-height: 46px;
+}
+
+.secondaryBtn:hover {
+  border-color: var(--primary-light);
+  color: var(--primary-light);
+}
+
+.countdownWrap {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.countdownGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.countdownCell {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 0.85rem 0.5rem;
+}
+
+.countdownCell strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--primary-light);
+  line-height: 1;
+}
+
+.countdownCell span {
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.countdownNote {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.countdownEnded {
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+.section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+}
+
+.sectionAlt {
+  background: var(--surface);
+  border-block: 1px solid var(--surface-border);
+}
+
+.quickAnswer {
+  background: var(--surface);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.quickAnswer h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.quickAnswer p {
+  color: var(--foreground-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.offerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.offerCard {
+  background: #ffffff;
+  border: 1px solid var(--surface-border-strong);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+}
+
+.offerCardHighlight {
+  background: #111315;
+  color: #ffffff;
+  border-color: #111315;
+}
+
+.offerCardHighlight p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.offerTag {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.offerValue {
+  font-family: var(--font-heading);
+  font-size: 2.15rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.termsBox {
+  background: #ffffff;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  color: var(--foreground-muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.termsBox ul {
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .heroInner,
+  .offerGrid {
+    grid-template-columns: 1fr;
+  }
+}

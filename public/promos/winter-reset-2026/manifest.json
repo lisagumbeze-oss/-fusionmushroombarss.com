@@ -1,0 +1,22 @@
+{
+  "campaignId": "winter-reset-2026",
+  "name": "New Year Wellness Reset",
+  "dates": {
+    "start": "2026-12-26T00:00:00-08:00",
+    "end": "2027-01-07T23:59:59-08:00",
+    "timezone": "America/Los_Angeles"
+  },
+  "landingUrl": "https://fusionmushroombarss.com/deals",
+  "heroImage": "/images/hero-fusion-luxury.jpg",
+  "copyVariants": {
+    "headlines": [
+      "New Year Wellness Reset: Save up to $35 Automatically",
+      "Start 2027 With Clarity — $15 Off $120+ or $35 Off $220+",
+      "Winter Reset Offer: Automatic Spend & Save + Free Shipping at $200+"
+    ],
+    "emailSubject": "New Year Wellness Reset: Save $15–$35 automatically + free shipping over $200",
+    "emailBody": "Kick off the new year with triple lab-tested Belgian chocolate bars and precision-dosed gummies. Through January 7 (11:59 PM PST), save $15 automatically on orders of $120+, save $35 on $220+, and enjoy free priority shipping over $200 — no code required.\n\nShop Winter Deals: https://fusionmushroombarss.com/deals?utm_source=email&utm_medium=campaign&utm_campaign=winter_reset_2026",
+    "whatsappBroadcast": "New Year Wellness Reset is live at Fusion Mushroom Bars (ends Jan 7, 11:59 PM PST):\n- Spend $120+ -> Save $15 automatically\n- Spend $220+ -> Save $35 automatically\n- Free priority shipping on orders $200+\nNo code needed. Shop here: https://fusionmushroombarss.com/deals?utm_source=whatsapp&utm_medium=broadcast&utm_campaign=winter_reset_2026",
+    "socialCaption": "Reset with intention. Through Jan 7, orders of $120+ save $15, orders of $220+ save $35, and $200+ ships free — automatically applied at checkout. https://fusionmushroombarss.com/deals?utm_source=social&utm_medium=post&utm_campaign=winter_reset_2026"
+  }
+}

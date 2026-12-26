@@ -54,6 +54,7 @@ export default function Footer() {
                 <div className={styles.column}>
                     <h4>QUICK LINKS</h4>
                     <Link href="/shop" className={styles.footerLink}>Shop Products</Link>
+                    <Link href="/deals" className={styles.footerLink}>Seasonal Deals</Link>
                     <Link href="/wholesale" className={styles.footerLink}>Wholesale &amp; Bulk Orders</Link>
                     <Link href="/about" className={styles.footerLink}>About Us</Link>
                     <Link href="/blog" className={styles.footerLink}>Read the Blog</Link>

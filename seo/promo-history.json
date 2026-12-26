@@ -1,0 +1,13 @@
+{
+  "campaigns": [
+    {
+      "id": "winter-reset-2026",
+      "name": "New Year Wellness Reset",
+      "startIso": "2026-12-26T00:00:00-08:00",
+      "endIso": "2027-01-07T23:59:59-08:00",
+      "mechanics": ["spend_and_save_120_15_220_35", "free_shipping_200"],
+      "status": "active",
+      "recordedAt": "2026-12-26"
+    }
+  ]
+}

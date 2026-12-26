@@ -8,6 +8,7 @@ import {
   WholesaleTier,
   calculateWholesaleOrder,
 } from '@/lib/wholesale';
+import { evaluateSeasonalPromo } from '@/lib/promo';
 
 export interface CartItem extends Product {
   quantity: number;
@@ -26,6 +27,8 @@ interface CartContextType {
   subtotal: number;
   discountAmount: number;
   bulkDiscountAmount: number;
+  seasonalDiscountAmount: number;
+  freeShippingThreshold: number;
   appliedTier: WholesaleTier;
   nextTier: { tier: WholesaleTier; unitsNeeded: number } | null;
 }
@@ -106,11 +109,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
   const subtotal = wholesaleSummary.retailSubtotal;
   const cartCount = wholesaleSummary.totalUnits;
-  const bulkDiscountAmount = wholesaleSummary.tierSavings;
+  const seasonalEval = evaluateSeasonalPromo(subtotal);
+
+  // Best-of rule: apply whichever saves the shopper more (wholesale tier vs seasonal spend-and-save)
+  const rawBulk = wholesaleSummary.tierSavings;
+  const rawSeasonal = seasonalEval.discountAmount;
+  const bulkDiscountAmount = rawBulk >= rawSeasonal ? rawBulk : 0;
+  const seasonalDiscountAmount = rawSeasonal > rawBulk ? rawSeasonal : 0;
+  const autoDiscount = Math.max(bulkDiscountAmount, seasonalDiscountAmount);
 
   let couponDiscountAmount = 0;
-  if (appliedCoupon && (WHOLESALE_CONFIG.stackCouponsWithBulk || bulkDiscountAmount === 0)) {
-    const couponBase = Math.max(0, subtotal - bulkDiscountAmount);
+  if (appliedCoupon && (WHOLESALE_CONFIG.stackCouponsWithBulk || autoDiscount === 0)) {
+    const couponBase = Math.max(0, subtotal - autoDiscount);
     if (appliedCoupon.type === 'PERCENTAGE') {
       couponDiscountAmount = Number((couponBase * (appliedCoupon.discount / 100)).toFixed(2));
     } else {
@@ -118,7 +128,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const discountAmount = Number((bulkDiscountAmount + couponDiscountAmount).toFixed(2));
+  const discountAmount = Number((autoDiscount + couponDiscountAmount).toFixed(2));
   const cartTotal = Math.max(0, Number((subtotal - discountAmount).toFixed(2)));
 
   return (
@@ -135,6 +145,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       subtotal,
       discountAmount,
       bulkDiscountAmount,
+      seasonalDiscountAmount,
+      freeShippingThreshold: seasonalEval.freeShippingThreshold,
       appliedTier: wholesaleSummary.appliedTier,
       nextTier: wholesaleSummary.nextTier,
     }}>

@@ -54,6 +54,7 @@ export function buildMainNavigation(shopCategories: string[] = []): NavItem[] {
       ],
     },
     { label: 'Wholesale', href: '/wholesale' },
+    { label: 'Deals', href: '/deals' },
     {
       label: 'Learn',
       children: [
