@@ -1,14 +1,5 @@
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
-import {
-  FROM_SYSTEM,
-  getAdminEmail,
-  getResend,
-  renderEmail,
-  sendEmail,
-  siteUrl,
-} from '@/lib/email';
-import { PaymentSubmittedAdminEmail } from '@/emails/order-emails';
+import { updateOrderStatus } from '@/lib/order-status';
 
 export async function POST(
   _request: Request,
@@ -17,54 +8,22 @@ export async function POST(
   try {
     const { id } = await params;
 
-    const order = await prisma.order.findUnique({
-      where: { id },
-      include: { paymentMethod: true },
+    // Route through the single order-status choke point:
+    // enforces valid state transition, logs OrderStatusHistory, and emails CUSTOMER ONLY.
+    const result = await updateOrderStatus(id, 'PROCESSING', {
+      actor: 'customer_payment_submitted',
+      reason: 'Customer confirmed payment submission',
     });
 
-    if (!order) {
-      return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
     }
 
-    if (order.status !== 'PENDING') {
-      return NextResponse.json({
-        success: true,
-        status: order.status,
-        alreadySubmitted: true,
-      });
-    }
-
-    await prisma.order.update({
-      where: { id },
-      data: { status: 'PROCESSING' },
+    return NextResponse.json({
+      success: true,
+      status: result.status,
+      alreadySubmitted: 'unchanged' in result ? Boolean(result.unchanged) : false,
     });
-
-    if (getResend()) {
-      try {
-        const adminHtml = await renderEmail(
-          PaymentSubmittedAdminEmail({
-            customerName: order.customerName,
-            customerEmail: order.customerEmail,
-            orderId: order.id,
-            totalAmount: order.totalAmount,
-            paymentMethodName: order.paymentMethod?.name || 'Bitcoin',
-            paymentDetails: order.paymentMethod?.details || '',
-            adminUrl: siteUrl('/admin/orders'),
-          }),
-        );
-
-        await sendEmail({
-          from: FROM_SYSTEM,
-          to: getAdminEmail(),
-          subject: `Payment Submitted — Order #${order.id.slice(-6).toUpperCase()}`,
-          html: adminHtml,
-        });
-      } catch (emailErr) {
-        console.error('[MarkPaid] Failed to send admin email:', emailErr);
-      }
-    }
-
-    return NextResponse.json({ success: true, status: 'PROCESSING' });
   } catch (error) {
     console.error('[MarkPaid] Error:', error);
     return NextResponse.json({ error: 'Failed to update order' }, { status: 500 });

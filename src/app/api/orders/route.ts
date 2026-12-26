@@ -2,14 +2,15 @@ import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { cookies } from 'next/headers';
 import { isBitcoinPaymentMethod } from '@/lib/bitcoin-payment';
+import { calculateWholesaleOrder } from '@/lib/wholesale';
 import {
     FROM_ORDERS,
     FROM_SYSTEM,
     ORDER_EMAIL,
-    getAdminEmail,
+    getAdminOrderEmails,
     getResend,
     renderEmail,
-    sendEmail,
+    sendIdempotentEmail,
     siteUrl,
 } from '@/lib/email';
 import { OrderAdminAlertEmail, OrderConfirmationEmail } from '@/emails/order-emails';
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
             totalAmount,
             paymentMethodId,
             items,
+            socialProofOptOut,
         } = body;
 
         if (!customerEmail || !customerPhone?.trim() || !shippingAddress || !paymentMethodId || !items.length) {
@@ -75,11 +77,11 @@ export async function POST(request: Request) {
         }
 
         const order = await prisma.$transaction(async (tx) => {
+            const dbProducts = new Map<string, any>();
             for (const item of items) {
                 if (item.productId) {
                     const product = await tx.product.findUnique({
                         where: { id: item.productId },
-                        select: { stock: true, name: true },
                     });
 
                     if (!product) {
@@ -90,6 +92,8 @@ export async function POST(request: Request) {
                         throw new Error(`Insufficient stock for ${product.name}. Only ${product.stock} left.`);
                     }
 
+                    dbProducts.set(product.id, product);
+
                     await tx.product.update({
                         where: { id: item.productId },
                         data: { stock: { decrement: item.quantity } },
@@ -97,11 +101,23 @@ export async function POST(request: Request) {
                 }
             }
 
+            // Recompute tier unit prices server-side (never trust client-submitted prices)
+            const pricedEntries = items
+                .filter((i: any) => i.productId && dbProducts.has(i.productId))
+                .map((i: any) => ({ product: dbProducts.get(i.productId), quantity: Math.max(1, Math.floor(Number(i.quantity))) }));
+            const serverSummary = calculateWholesaleOrder(pricedEntries);
+            const serverUnitPriceById = new Map(serverSummary.lines.map((l) => [l.productId, l.unitPrice]));
+
+            const safeShipping = Math.max(0, Number(shippingPrice) || 0);
+            const verifiedTotal = pricedEntries.length === items.length
+                ? Number((serverSummary.netSubtotal + safeShipping).toFixed(2))
+                : Number(totalAmount);
+
             const loyaltySetting = await (tx as any).loyaltySetting.findUnique({
                 where: { id: 'default' },
             });
             const pointsPerDollar = loyaltySetting?.pointsPerDollar ?? 1;
-            const pointsEarned = Math.floor(totalAmount * pointsPerDollar);
+            const pointsEarned = Math.floor(verifiedTotal * pointsPerDollar);
 
             const order = await tx.order.create({
                 data: {
@@ -110,16 +126,17 @@ export async function POST(request: Request) {
                     customerPhone,
                     shippingAddress,
                     shippingMethod,
-                    shippingPrice,
-                    totalAmount,
+                    shippingPrice: safeShipping,
+                    totalAmount: verifiedTotal,
                     paymentMethodId,
                     pointsEarned,
+                    socialProofOptOut: Boolean(socialProofOptOut),
                     items: {
                         create: items.map((item: any) => ({
                             productId: item.productId,
                             productName: item.productName,
                             quantity: item.quantity,
-                            price: item.price,
+                            price: serverUnitPriceById.get(item.productId) ?? item.price,
                         })),
                     },
                 },
@@ -155,11 +172,16 @@ export async function POST(request: Request) {
                     }),
                 );
 
-                await sendEmail({
+                await sendIdempotentEmail({
+                    idempotencyKey: `${order.id}:new_order:customer`,
+                    orderId: order.id,
+                    eventType: 'new_order',
+                    recipientRole: 'customer',
                     from: FROM_ORDERS,
                     to: customerEmail,
                     replyTo: ORDER_EMAIL,
-                    subject: `Order Confirmation #${order.id.slice(-6).toUpperCase()} - Fusion Shroom Bars`,
+                    template: 'order_confirmation',
+                    subject: `Order #${order.id.slice(-6).toUpperCase()} received — Fusion Mushroom Bars`,
                     html: customerHtml,
                 });
 
@@ -169,21 +191,26 @@ export async function POST(request: Request) {
                         customerEmail,
                         orderId: order.id,
                         totalAmount: order.totalAmount,
-                        items: order.items.map((item) => ({
+                        items: (order as any).items.map((item: any) => ({
                             productName: item.productName,
                             quantity: item.quantity,
                             price: item.price,
                         })),
                         paymentMethodName: paymentMethod?.name || 'Manual Payment',
                         paymentDetails: paymentMethod?.details || '',
-                        adminUrl: siteUrl('/admin'),
+                        adminUrl: siteUrl('/admin/orders'),
                     }),
                 );
 
-                await sendEmail({
+                await sendIdempotentEmail({
+                    idempotencyKey: `${order.id}:new_order:admin`,
+                    orderId: order.id,
+                    eventType: 'new_order',
+                    recipientRole: 'admin',
                     from: FROM_SYSTEM,
-                    to: getAdminEmail(),
-                    subject: `New Order Received! $${totalAmount.toFixed(2)}`,
+                    to: getAdminOrderEmails(),
+                    template: 'order_admin_alert',
+                    subject: `New order #${order.id.slice(-6).toUpperCase()} - $${order.totalAmount.toFixed(2)} - ${customerName}`,
                     html: adminHtml,
                 });
             } catch (emailErr) {

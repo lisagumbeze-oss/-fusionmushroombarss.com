@@ -1,0 +1,28 @@
+export const emailBrandConfig = {
+  brandName: 'Fusion Mushroom Bars',
+  legalName: 'Official Fusion Mushroom Bars',
+  website: 'https://fusionmushroombarss.com',
+  supportEmail: 'sales@fusionmushroombarss.com',
+  address: '6736 S Sherbourne Dr, Los Angeles, CA 90056, USA',
+  logoPngUrl: 'https://fusionmushroombarss.com/logo.png',
+  aesthetic: 'Modern Clinical Luxury',
+  colors: {
+    background: '#f7f7f5',
+    card: '#ffffff',
+    ink: '#111315',
+    inkMuted: '#4b515c',
+    primary: '#9a6b32',
+    primaryDark: '#7a5222',
+    primaryLight: '#b68445',
+    border: '#e5e5e2',
+    buttonBg: '#111315',
+    buttonText: '#ffffff',
+    success: '#15803d',
+  },
+  fonts: {
+    heading: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
+    body: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif",
+    mono: "'IBM Plex Mono', 'Courier New', monospace",
+  },
+  tone: 'Calm, clinical, trustworthy, and concise — zero hype or false urgency.',
+} as const;

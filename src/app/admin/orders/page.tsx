@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import prisma from '@/lib/prisma';
 import styles from '../admin.module.css';
 import { revalidatePath } from 'next/cache';
+import { updateOrderStatus as transitionOrderStatus } from '@/lib/order-status';
 import OrdersTable from './OrdersTable';
 
 export const metadata = {
@@ -30,10 +31,7 @@ export default async function OrdersPage() {
         'use server';
         const orderId = formData.get('orderId') as string;
         const newStatus = formData.get('status') as string;
-        await prisma.order.update({
-            where: { id: orderId },
-            data: { status: newStatus },
-        });
+        await transitionOrderStatus(orderId, newStatus, { actor: 'admin_dashboard' });
         revalidatePath('/admin/orders');
     }
     async function deleteOrder(formData: FormData) {
