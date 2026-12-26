@@ -1,8 +1,8 @@
 .footer {
-    background: var(--surface);
-    color: var(--foreground);
-    padding: 4rem 2rem 2rem;
-    border-top: 1px solid var(--surface-border);
+    background: #111315;
+    color: #ffffff;
+    padding: 4.5rem 2rem 2.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     position: relative;
     overflow: hidden;
 }
@@ -36,27 +36,29 @@
 }
 
 .column h4 {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.1em;
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    color: var(--primary-light);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
 }
 
 .column p {
-    color: var(--text-muted);
-    line-height: 1.6;
-    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.65;
+    font-size: 0.875rem;
 }
 
 .column a, .footerLink, .legalBtn {
     display: inline-block;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 0.75rem;
-    transition: color 0.25s ease, transform 0.25s ease, padding-left 0.25s ease;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 0.35rem;
+    transition: color 0.2s ease, transform 0.2s ease;
     background: none;
     border: none;
-    padding: 0.5rem 0;
+    padding: 0.45rem 0;
     min-height: 44px;
     text-align: left;
     width: 100%;
@@ -67,8 +69,8 @@
 }
 
 .column a:hover, .footerLink:hover, .legalBtn:hover {
-    color: var(--primary);
-    padding-left: 0.5rem;
+    color: #ffffff;
+    transform: translateX(3px);
 }
 
 .newsletter {
@@ -111,32 +113,35 @@
 
 .bottom {
     max-width: 1200px;
-    margin: 4rem auto 0;
-    border-top: 1px solid var(--surface-border);
-    padding-top: 2rem;
+    margin: 3.5rem auto 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.75rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
 }
 
 .payments span {
-    margin-left: 1rem;
-    font-weight: 700;
-    color: var(--text-subtle);
-    opacity: 0.85;
-    transition: opacity 0.3s ease, color 0.3s ease;
+    margin-left: 0.85rem;
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.2s ease;
 }
 
 .payments span:hover {
-    opacity: 0.7;
-    color: var(--secondary);
+    color: var(--primary-light);
 }
 
 .vaultHint {
     font-size: 0.8125rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.65);
     margin-bottom: 0.25rem;
 }
 
@@ -150,18 +155,18 @@
 .vaultInput input {
     flex: 1;
     min-width: 0;
-    background: var(--input-bg);
-    border: 1px solid var(--surface-border);
-    border-radius: 0.625rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
     padding: 0.65rem 0.85rem;
-    color: var(--foreground);
+    color: #ffffff;
     font-family: var(--font-sans);
     font-size: 0.8125rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease;
 }
 
 .vaultInput input::placeholder {
-    color: var(--text-subtle);
+    color: rgba(255, 255, 255, 0.45);
 }
 
 .vaultInput input:focus {
@@ -178,24 +183,23 @@
     min-width: 4.5rem;
     min-height: 44px;
     padding: 0 1rem;
-    border: 1px solid #111315;
+    border: 1px solid var(--primary);
     border-radius: 6px;
-    background: #111315;
-    color: var(--on-primary);
+    background: var(--primary);
+    color: #ffffff;
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 0.8125rem;
     cursor: pointer;
-    transition: background 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease, opacity 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
     width: auto;
     text-align: center;
 }
 
 .vaultBtn:hover:not(:disabled) {
-    background: var(--primary-dark);
-    border-color: var(--primary-dark);
+    background: var(--primary-light);
+    border-color: var(--primary-light);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(17, 19, 21, 0.14);
 }
 
 .vaultBtn:disabled {

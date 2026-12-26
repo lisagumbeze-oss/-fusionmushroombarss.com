@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import styles from './Footer.module.css';
 import LegalModal from '../Legal/LegalModal';
+import BrandLogo from '../BrandLogo';
 import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 
 export default function Footer() {
@@ -39,9 +39,9 @@ export default function Footer() {
             <div className={styles.container}>
                 <div className={styles.column}>
                     <div style={{ marginBottom: '1.5rem' }}>
-                        <Image src="/images_transparent.png" alt="Fusion Shroom Bars Logo" width={180} height={45} />
+                        <BrandLogo variant="light" />
                     </div>
-                    <p>Official Fusion Shroom Bars. Gourmet psychedelic edibles infused with high-quality magic mushrooms.</p>
+                    <p>Official Fusion Mushroom Bars. Triple lab-tested Belgian chocolate bars, precision-dosed gummies, and direct wholesale supply.</p>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '1rem' }}>
                         <WhatsAppButton
                             type="general"

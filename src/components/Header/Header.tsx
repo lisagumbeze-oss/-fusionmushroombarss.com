@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useCallback, Suspense } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Menu, X, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import styles from './Header.module.css';
+import BrandLogo from '../BrandLogo';
 import CartDropdown from './CartDropdown';
 import GeoDelivery from '../GeoDelivery/GeoDelivery';
 import DesktopNav from './DesktopNav';
@@ -82,15 +82,8 @@ export default function Header() {
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''} glass-morphism`}>
       {!isScrolled && <GeoDelivery />}
       <div className={styles.container}>
-        <Link href="/" className={styles.logoWrapper}>
-          <Image
-            src="/images_transparent.png"
-            alt="Fusion Shroom Bars Logo"
-            width={180}
-            height={45}
-            className={styles.brandLogo}
-            priority
-          />
+        <Link href="/" className={styles.logoWrapper} aria-label="Fusion Mushroom Bars Home">
+          <BrandLogo variant="dark" />
         </Link>
 
         <Suspense fallback={null}>

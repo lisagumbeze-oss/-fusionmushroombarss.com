@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getPageMetadata } from '@/lib/metadata-utils';
 import Image from 'next/image';
 import styles from './page.module.css';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck, FlaskConical, Truck, Layers } from 'lucide-react';
 export const revalidate = 3600;
 
 import Link from 'next/link';
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
         openGraph: {
             title: "Fusion | Elevated Mushroom Experiences",
             description: "Artisanal Belgian chocolate infused with pure psilocybin extract.",
-            images: ["/images/hero-fusion.png"],
+            images: ["/images/hero-fusion-luxury.jpg"],
         },
     };
     return await getPageMetadata("/", fallback);
@@ -56,12 +56,9 @@ export default async function Home() {
     return (
         <div className={styles.home}>
             <section className={styles.editorialHero}>
-                <div className={`grain-overlay ${styles.heroGrain}`} aria-hidden />
-                <div className={styles.heroOrbit} aria-hidden />
-
                 <div className={styles.heroLeft}>
                     <div className={styles.mobileHeroTextOverlay}>
-                        <span className={styles.heroTag}>The new standard</span>
+                        <span className={styles.heroTag}>Clinical precision · Belgian craft</span>
                         <h1 className={styles.heroTitle}>
                             Fusion<br /><em>Mushroom</em><br />Bars
                         </h1>
@@ -69,8 +66,9 @@ export default async function Home() {
                     <div className={styles.mobileHeroContentBottom}>
                         <Reveal delay={0.08}>
                             <p className={styles.heroDesc}>
-                                Premium psilocybin chocolate, precision-dosed gummies, and artisan
-                                formulations — crafted for clarity, calm, and elevated experience.
+                                Triple lab-tested psilocybin Belgian chocolate, precision-dosed
+                                gummies, and direct wholesale formulations — engineered for
+                                clarity, calm, and consistent potency.
                             </p>
                         </Reveal>
                         <Reveal delay={0.16}>
@@ -87,10 +85,10 @@ export default async function Home() {
                             <div className={styles.heroActions}>
                                 <Link href="/shop" className={`${styles.heroCta} btn-shine`}>
                                     Explore collection
-                                    <ArrowRight size={18} />
+                                    <ArrowRight size={16} />
                                 </Link>
-                                <Link href="/faq" className={styles.heroSecondary}>
-                                    How it works
+                                <Link href="/wholesale" className={styles.heroSecondary}>
+                                    Wholesale orders (up to {WHOLESALE_CONFIG.topDiscountPercent}% off)
                                 </Link>
                             </div>
                         </Reveal>
@@ -98,15 +96,81 @@ export default async function Home() {
                 </div>
 
                 <div className={styles.heroRight}>
-                    <div className={styles.heroImageOverlay} />
-                    <span className={styles.heroImageBadge}>Belgian craft</span>
-                    <Image
-                        src="/images/hero-fusion.png"
-                        alt="Fusion Shroom Bars"
-                        fill
-                        className={styles.heroImage}
-                        priority
-                    />
+                    <div className={styles.heroFrame}>
+                        <Image
+                            src="/images/hero-fusion-luxury.jpg"
+                            alt="Fusion Mushroom Bars artisanal dark Belgian chocolate on honed stone"
+                            fill
+                            className={styles.heroImage}
+                            priority
+                        />
+                        <div className={styles.heroSpecCard}>
+                            <span>Batch Verified</span>
+                            <strong>Triple Lab-Tested · Belgian Couverture</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Architectural 4-Pillar Clinical Trust Bar */}
+            <section className={styles.trustBar}>
+                <div className={styles.trustInner}>
+                    <div className={styles.trustItem}>
+                        <FlaskConical size={18} />
+                        <div>
+                            <strong>Triple Lab-Tested</strong>
+                            <span>Verified potency &amp; purity</span>
+                        </div>
+                    </div>
+                    <div className={styles.trustItem}>
+                        <ShieldCheck size={18} />
+                        <div>
+                            <strong>Authentic Direct Source</strong>
+                            <span>Official Fusion formulations</span>
+                        </div>
+                    </div>
+                    <div className={styles.trustItem}>
+                        <Truck size={18} />
+                        <div>
+                            <strong>48h Discreet Dispatch</strong>
+                            <span>Temperature-safe packaging</span>
+                        </div>
+                    </div>
+                    <div className={styles.trustItem}>
+                        <Layers size={18} />
+                        <div>
+                            <strong>Public Wholesale Tiers</strong>
+                            <span>6+ units save up to {WHOLESALE_CONFIG.topDiscountPercent}%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Architectural Category Showcase */}
+            <section className={styles.categorySection}>
+                <div className="container">
+                    <div className={styles.categoryGrid}>
+                        <Link href="/shop?category=Chocolate%20Bars" className={styles.categoryCard}>
+                            <span>01 / SIGNATURE</span>
+                            <h3>Chocolate Bars</h3>
+                            <p>Precision-scored Belgian couverture bars in 40+ flavors.</p>
+                        </Link>
+                        <Link href="/shop?category=Gummies" className={styles.categoryCard}>
+                            <span>02 / FRUIT INFUSIONS</span>
+                            <h3>Mushroom Gummies</h3>
+                            <p>Consistent botanical gummies crafted for smooth onset.</p>
+                        </Link>
+                        <Link href="/shop?category=Vapes" className={styles.categoryCard}>
+                            <span>03 / DISPOSABLES</span>
+                            <h3>Fusion Disposables</h3>
+                            <p>Small-batch Fusion x Whole Melt formulations.</p>
+                        </Link>
+                        <Link href="/wholesale" className={`${styles.categoryCard} ${styles.categoryCardDark}`}>
+                            <span>04 / VOLUME PRICING</span>
+                            <h3>Wholesale &amp; Bulk</h3>
+                            <p>Mix &amp; match 6+ units. Instant PDF proforma invoices.</p>
+                        </Link>
+                    </div>
                 </div>
             </section>
 
