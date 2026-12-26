@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-26T19:44:09.329Z",
+  "factsHash": "9ed21bc2a45a0c62",
+  "questionsHash": "dfcc2c128aa76914",
+  "totalQuestions": 16,
+  "readyCount": 13,
+  "needsFactCount": 3,
+  "byType": {
+    "how": 6,
+    "where": 3,
+    "can": 2,
+    "what": 2,
+    "is": 1,
+    "which": 1,
+    "when": 1
+  }
+}

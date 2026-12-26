@@ -11,7 +11,8 @@
     "prices:apply": "node scripts/price-cut.js apply",
     "prices:rollback": "node scripts/price-cut.js rollback",
     "links:build": "node scripts/build-links.js build",
-    "links:check": "node scripts/build-links.js check"
+    "links:check": "node scripts/build-links.js check",
+    "questions:build": "node scripts/build-questions.js"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",

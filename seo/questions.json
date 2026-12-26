@@ -1,0 +1,165 @@
+{
+  "updatedAt": "2026-12-26T20:45:00Z",
+  "questions": [
+    {
+      "id": "q-how-01",
+      "question": "How do I dose and use {product}?",
+      "type": "how",
+      "intent": "informational",
+      "appliesTo": ["product"],
+      "answerSource": "dosage.guidance",
+      "status": "ready",
+      "source": "template"
+    },
+    {
+      "id": "q-how-02",
+      "question": "How should I store {product} to keep it fresh?",
+      "type": "how",
+      "intent": "informational",
+      "appliesTo": ["product"],
+      "answerSource": "storage.temperature",
+      "status": "ready",
+      "source": "site"
+    },
+    {
+      "id": "q-how-03",
+      "question": "How much does {product} cost, and how can I save?",
+      "type": "how",
+      "intent": "transactional",
+      "appliesTo": ["product"],
+      "answerSource": "payments.bitcoinDiscount",
+      "status": "ready",
+      "source": "template"
+    },
+    {
+      "id": "q-how-04",
+      "question": "How long does delivery take for {product}?",
+      "type": "how",
+      "intent": "transactional",
+      "appliesTo": ["product", "category"],
+      "answerSource": "shipping.deliveryTime",
+      "status": "ready",
+      "source": "site"
+    },
+    {
+      "id": "q-where-01",
+      "question": "Where can I buy authentic {product} online?",
+      "type": "where",
+      "intent": "transactional",
+      "appliesTo": ["product"],
+      "answerSource": "brand.website",
+      "status": "ready",
+      "source": "search"
+    },
+    {
+      "id": "q-where-02",
+      "question": "Where does {brand} ship {category}?",
+      "type": "where",
+      "intent": "informational",
+      "appliesTo": ["product", "category"],
+      "answerSource": "shipping.areas",
+      "status": "ready",
+      "source": "site"
+    },
+    {
+      "id": "q-can-01",
+      "question": "Can I buy {product} in bulk or wholesale?",
+      "type": "can",
+      "intent": "commercial",
+      "appliesTo": ["product"],
+      "answerSource": "wholesale.tiers",
+      "status": "ready",
+      "source": "template"
+    },
+    {
+      "id": "q-what-01",
+      "question": "What payment methods are accepted for {category}?",
+      "type": "what",
+      "intent": "transactional",
+      "appliesTo": ["category", "product"],
+      "answerSource": "payments.methods",
+      "status": "ready",
+      "source": "site"
+    },
+    {
+      "id": "q-what-02",
+      "question": "What if my {product} arrives damaged or melted?",
+      "type": "what",
+      "intent": "informational",
+      "appliesTo": ["product", "category"],
+      "answerSource": "returns.damagedReplacement",
+      "status": "ready",
+      "source": "site"
+    },
+    {
+      "id": "q-is-01",
+      "question": "Is {product} lab tested for potency and purity?",
+      "type": "is",
+      "intent": "commercial",
+      "appliesTo": ["product"],
+      "answerSource": "testing.standard",
+      "status": "ready",
+      "source": "search"
+    },
+    {
+      "id": "q-which-01",
+      "question": "Which {brand} products qualify for free shipping?",
+      "type": "which",
+      "intent": "transactional",
+      "appliesTo": ["category"],
+      "answerSource": "shipping.freeShipping",
+      "status": "ready",
+      "source": "template"
+    },
+    {
+      "id": "q-how-05",
+      "question": "How do I get a proforma invoice before ordering in bulk?",
+      "type": "how",
+      "intent": "commercial",
+      "appliesTo": ["category", "wholesale"],
+      "answerSource": "wholesale.proformaInvoice",
+      "status": "ready",
+      "source": "site"
+    },
+    {
+      "id": "q-when-01",
+      "question": "When will my order dispatch after payment?",
+      "type": "when",
+      "intent": "transactional",
+      "appliesTo": ["category"],
+      "answerSource": "shipping.dispatchTime",
+      "status": "ready",
+      "source": "site"
+    },
+    {
+      "id": "q-needs-01",
+      "question": "How long is the exact shelf life of unopened {product}?",
+      "type": "how",
+      "intent": "informational",
+      "appliesTo": ["product"],
+      "answerSource": "missing.shelfLife",
+      "status": "needs-fact",
+      "source": "template"
+    },
+    {
+      "id": "q-needs-02",
+      "question": "Where can I download the third-party lab COA for {product}?",
+      "type": "where",
+      "intent": "commercial",
+      "appliesTo": ["product"],
+      "answerSource": "missing.coaUrl",
+      "status": "needs-fact",
+      "source": "search"
+    },
+    {
+      "id": "q-needs-03",
+      "question": "Can I pick up my order in person in Los Angeles?",
+      "type": "can",
+      "intent": "local",
+      "appliesTo": ["category"],
+      "answerSource": "missing.localPickup",
+      "status": "needs-fact",
+      "source": "template"
+    }
+  ]
+}

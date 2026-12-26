@@ -13,6 +13,8 @@ import ProductGallery from './ProductGallery';
 import RecentlyViewedTracker from '@/components/RecentlyViewedTracker';
 import { Reveal } from '@/components/Reveal';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import QuestionSection from '@/components/QuestionSeo/QuestionSection';
+import { buildProductQuestions } from '@/lib/question-seo';
 
 const CROSS_LINKS = [
     { href: '/faq', icon: CircleHelp, label: 'Knowledge base' },
@@ -338,6 +340,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                     </Reveal>
                 </section>
             </div>
+            <QuestionSection
+                eyebrow="Product Q&A"
+                heading={`Questions about ${product.name.replace(/\s*[-|].*$/, '').trim()}`}
+                items={buildProductQuestions(product)}
+            />
+
             <RelatedLinksBand pagePath="/shop/[product]" />
         </div>
     );

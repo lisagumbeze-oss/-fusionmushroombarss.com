@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-12-26",
+  "brand": {
+    "name": "Official Fusion Mushroom Bars",
+    "shortName": "Fusion Mushroom Bars",
+    "website": "https://fusionmushroombarss.com",
+    "email": "sales@fusionmushroombarss.com",
+    "location": "6736 S Sherbourne Dr, Los Angeles, CA 90056, USA",
+    "supportHours": "24/7 global digital support"
+  },
+  "shipping": {
+    "areas": ["United States", "Canada", "United Kingdom", "Australia", "Europe"],
+    "dispatchTime": "Within 48 hours in discreet, temperature-conscious packaging",
+    "deliveryTime": "3–5 business days (US Standard), 1–3 business days (US Express), 7–14 business days (International)",
+    "standardRate": "$15 US Standard / $25 US Priority Express / $35 International Standard / $55 International Express",
+    "freeShipping": "Free shipping on orders over $300 (or $200+ during the Winter Reset event through Jan 7, 2027), and on all wholesale orders of 25+ units"
+  },
+  "payments": {
+    "methods": ["Bitcoin (BTC)", "Zelle", "CashApp", "Apple Cash", "Venmo", "Chime"],
+    "bitcoinDiscount": "10% automatic discount when paying with Bitcoin at checkout",
+    "minimumRule": "Orders under $100 checkout with Bitcoin only; all payment methods unlock at $100+"
+  },
+  "returns": {
+    "policy": "All sales are final due to the consumable nature of our products; no returns are accepted",
+    "damagedReplacement": "If an order arrives damaged or melted, email a photo to sales@fusionmushroombarss.com within 24 hours for a replacement",
+    "lostInTransit": "Packages verified lost in transit are reshipped once at no extra cost"
+  },
+  "storage": {
+    "temperature": "Store in a cool, dry place between 60°F and 70°F (15°C to 21°C), shielded from direct sunlight and strong odors"
+  },
+  "testing": {
+    "standard": "All Fusion Mushroom Bars, gummies, and vapes are triple lab-tested for purity and consistent potency"
+  },
+  "wholesale": {
+    "minOrder": "6 units (mix and match across all eligible products)",
+    "tiers": "6–11 units: 10% off; 12–24 units: 15% off; 25–49 units: 20% off + free shipping; 50–99 units: 25% off + free shipping; 100+ units: 30% off + free priority shipping",
+    "proformaInvoice": "Download an instant PDF proforma invoice or email it to your inbox directly from /wholesale before checkout"
+  },
+  "dosage": {
+    "guidance": "Scored bars allow measured portions: 1 square (~0.1g–0.3g) for microdosing, 2–4 squares for moderate sessions; wait 60–90 minutes before taking more. Adults 21+ only."
+  }
+}

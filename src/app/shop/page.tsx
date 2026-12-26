@@ -10,6 +10,8 @@ import { Product } from '@/types/product';
 import styles from './shop.module.css';
 import { Reveal } from '@/components/Reveal';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import QuestionSection from '@/components/QuestionSeo/QuestionSection';
+import { buildShopQuestions } from '@/lib/question-seo';
 import Link from 'next/link';
 import { CircleHelp, BookOpen, FlaskConical, Mail, ArrowRight } from 'lucide-react';
 import { WHOLESALE_CONFIG } from '@/lib/wholesale';
@@ -236,6 +238,13 @@ export default async function Shop({
           </>
         )}
       </div>
+
+      {/* Shop Q&A */}
+      <QuestionSection
+        eyebrow="Buying guide"
+        heading={category && category !== 'All Products' ? `Questions about ${category}` : 'Common shopping questions'}
+        items={buildShopQuestions(category)}
+      />
 
       {/* Cross-links */}
       <RelatedLinksBand pagePath="/shop" />
