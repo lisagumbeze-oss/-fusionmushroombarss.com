@@ -4,6 +4,8 @@ import React from 'react';
 import styles from './page.module.css';
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 import {
     Mail,
@@ -131,6 +133,7 @@ export default function ContactPage() {
             </section>
 
             {/* Marquee */}
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/contact']} includeSchema />
             <div className={styles.marqueeContainer}>
                 <div className={styles.marqueeContent}>
                     <span>24/7 support</span> • <span>Discreet service</span> • <span>Global reach</span> • <span>Expert guidance</span> •

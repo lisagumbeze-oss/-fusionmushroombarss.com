@@ -6,6 +6,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import CommentForm from '@/components/CommentForm';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { buildBlogQuickAnswer } from '@/lib/quick-answer';
 import ShareBar from './ShareBar';
 import styles from './post.module.css';
 
@@ -185,6 +187,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
             {/* Article Reading Column */}
             <div className={styles.mainContent}>
+                <QuickAnswer {...buildBlogQuickAnswer(post)} compact includeSchema />
+
                 <article
                     className={styles.articleBody}
                     dangerouslySetInnerHTML={{ __html: post.content }}

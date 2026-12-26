@@ -12,6 +12,8 @@ import { FAQAccordion } from '@/components/FAQAccordion';
 import WholesaleBuilder from './WholesaleBuilder';
 import WholesaleInquiryForm from './WholesaleInquiryForm';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import styles from './wholesale.module.css';
 
 export const revalidate = 3600;
@@ -172,6 +174,7 @@ export default async function WholesalePage() {
       </section>
 
       {/* 2. Tier Pricing Table */}
+      <QuickAnswer {...STATIC_QUICK_ANSWERS['/wholesale']} />
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <span className={styles.eyebrow}>Transparent volume ladder</span>

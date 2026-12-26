@@ -4,6 +4,8 @@ import styles from './page.module.css';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import { ArrowRight, FlaskConical, Award, ShieldCheck, Search, BookOpen, Mail } from 'lucide-react';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -139,7 +141,8 @@ export default function AboutPage() {
             </section>
 
             {/* Marquee */}
-            <div className={styles.marqueeContainer}>
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/about']} includeSchema />
+      <div className={styles.marqueeContainer}>
                 <div className={styles.marqueeContent}>
                     <span>Pure extraction</span> • <span>Belgian craft</span> • <span>Lab precision</span> • <span>Discreet delivery</span> •
                     <span>Pure extraction</span> • <span>Belgian craft</span> • <span>Lab precision</span> • <span>Discreet delivery</span> •

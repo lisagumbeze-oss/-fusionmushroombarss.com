@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import styles from './page.module.css';
 import { Reveal } from '@/components/Reveal';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 
 export const revalidate = 3600;
 
@@ -120,6 +122,7 @@ export default function MicrodosingChocolateLanding() {
             </section>
 
             {/* Marquee */}
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/microdosing-chocolate']} includeSchema />
             <div className={styles.marqueeContainer}>
                 <div className={styles.marqueeContent}>
                     <span>Sub-perceptual dosing</span> • <span>Enhanced focus</span> • <span>Mood support</span> • <span>Precise squares</span> •

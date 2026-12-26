@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import styles from './page.module.css';
 import { Reveal } from '@/components/Reveal';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 
 export const revalidate = 3600;
 
@@ -135,6 +137,7 @@ export default function NeauTropicsLanding() {
             </section>
 
             {/* Marquee */}
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/neau-tropics']} includeSchema />
             <div className={styles.marqueeContainer}>
                 <div className={styles.marqueeContent}>
                     <span>Artisanal craft</span> • <span>Unique flavors</span> • <span>Precise dosing</span> • <span>Authentic source</span> •

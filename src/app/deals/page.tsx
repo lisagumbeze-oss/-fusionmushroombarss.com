@@ -7,6 +7,8 @@ import ProductCard from '@/components/ProductCard/ProductCard';
 import { FAQAccordion } from '@/components/FAQAccordion';
 import NewsletterForm from '@/components/NewsletterForm';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import PromoCountdown from './PromoCountdown';
 import styles from './deals.module.css';
 
@@ -130,6 +132,8 @@ export default async function DealsPage() {
           )}
         </div>
       </section>
+
+      <QuickAnswer {...STATIC_QUICK_ANSWERS['/deals']} />
 
       <section className={styles.section}>
         {active ? (

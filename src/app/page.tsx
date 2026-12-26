@@ -12,6 +12,8 @@ import ProductCard from '@/components/ProductCard/ProductCard';
 import DosageConcierge from '@/components/DosageConcierge/DosageConcierge';
 import BentoGrid from '@/components/BentoGrid/BentoGrid';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import { WHOLESALE_CONFIG } from '@/lib/wholesale';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -114,6 +116,7 @@ export default async function Home() {
             </section>
 
             {/* Architectural 4-Pillar Clinical Trust Bar */}
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/']} includeSchema />
             <section className={styles.trustBar}>
                 <div className={styles.trustInner}>
                     <div className={styles.trustItem}>

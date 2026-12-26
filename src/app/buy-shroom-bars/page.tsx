@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import styles from './page.module.css';
 import { Reveal } from '@/components/Reveal';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 
 export const revalidate = 3600;
 
@@ -117,6 +119,7 @@ export default function BuyShroomBarsLanding() {
             </section>
 
             {/* Marquee */}
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/buy-shroom-bars']} includeSchema />
             <div className={styles.marqueeContainer}>
                 <div className={styles.marqueeContent}>
                     <span>Authentic source</span> • <span>Lab verified</span> • <span>Discreet shipping</span> • <span>Secure checkout</span> •

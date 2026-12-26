@@ -11,6 +11,8 @@ import styles from './shop.module.css';
 import { Reveal } from '@/components/Reveal';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 import QuestionSection from '@/components/QuestionSeo/QuestionSection';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import { buildShopQuestions } from '@/lib/question-seo';
 import Link from 'next/link';
 import { CircleHelp, BookOpen, FlaskConical, Mail, ArrowRight } from 'lucide-react';
@@ -164,6 +166,7 @@ export default async function Shop({
       </div>
 
       {/* Shop content */}
+      <QuickAnswer {...STATIC_QUICK_ANSWERS['/shop']} />
       <div className={styles.shopContainer} id="products">
         <div
           style={{

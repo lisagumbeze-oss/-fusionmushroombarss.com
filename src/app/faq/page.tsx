@@ -5,6 +5,8 @@ import { faqData } from './faq-data';
 import { FAQAccordion } from '@/components/FAQAccordion';
 import { Reveal } from '@/components/Reveal';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import Link from 'next/link';
 import { ArrowRight, Mail, ShoppingBag, BookOpen, FlaskConical } from 'lucide-react';
 import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
@@ -107,6 +109,7 @@ export default function FAQPage() {
             </div>
 
             {/* FAQ Categories */}
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/faq']} />
             <section className={styles.faqSection}>
                 <div className={styles.container}>
                     <Reveal>

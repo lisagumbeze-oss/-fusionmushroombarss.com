@@ -14,6 +14,8 @@ import RecentlyViewedTracker from '@/components/RecentlyViewedTracker';
 import { Reveal } from '@/components/Reveal';
 import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
 import QuestionSection from '@/components/QuestionSeo/QuestionSection';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { buildProductQuickAnswer } from '@/lib/quick-answer';
 import { buildProductQuestions } from '@/lib/question-seo';
 
 const CROSS_LINKS = [
@@ -190,6 +192,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                     <Reveal delay={0.1}>
                         <h1 className={styles.title}>{product.name}</h1>
                     </Reveal>
+
+                    <QuickAnswer {...buildProductQuickAnswer(product)} compact />
 
                     <Reveal delay={0.15}>
                         <div className={styles.priceContainer}>

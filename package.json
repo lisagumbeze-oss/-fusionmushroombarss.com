@@ -13,7 +13,8 @@
     "links:build": "node scripts/build-links.js build",
     "links:check": "node scripts/build-links.js check",
     "questions:build": "node scripts/build-questions.js",
-    "emails:test": "node scripts/test-emails.js"
+    "emails:test": "node scripts/test-emails.js",
+    "quickanswers:build": "node scripts/build-quick-answers.js"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",

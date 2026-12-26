@@ -14,6 +14,8 @@ import {
 import type { Metadata } from 'next';
 import styles from './page.module.css';
 import { Reveal } from '@/components/Reveal';
+import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
+import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import NewsletterForm from '@/components/NewsletterForm';
 
 export const metadata: Metadata = {
@@ -146,6 +148,7 @@ export default async function BlogPage({
             </section>
 
             {/* Marquee */}
+            <QuickAnswer {...STATIC_QUICK_ANSWERS['/blog']} includeSchema />
             <div className={styles.marqueeContainer}>
                 <div className={styles.marqueeContent}>
                     <span>Microdosing guides</span> • <span>Wellness rituals</span> • <span>Science & research</span> • <span>Consciousness</span> •
