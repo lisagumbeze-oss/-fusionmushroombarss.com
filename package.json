@@ -14,7 +14,11 @@
     "links:check": "node scripts/build-links.js check",
     "questions:build": "node scripts/build-questions.js",
     "emails:test": "node scripts/test-emails.js",
-    "quickanswers:build": "node scripts/build-quick-answers.js"
+    "quickanswers:build": "node scripts/build-quick-answers.js",
+    "blog:plan": "node scripts/blog-engine.js plan",
+    "blog:generate": "node scripts/blog-engine.js generate",
+    "blog:check": "node scripts/blog-engine.js check",
+    "blog:unpublish": "node scripts/blog-engine.js unpublish"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",

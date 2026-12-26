@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "requireApproval": false,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "America/Los_Angeles",
+  "generateLeadDays": 2,
+  "minWords": 900,
+  "maxWords": 2000,
+  "language": "en",
+  "author": "Fusion Editorial Team",
+  "llmProvider": "openai-or-gemini",
+  "llmModel": "gpt-4o-mini",
+  "imageProvider": "catalog-and-ai-fallback",
+  "maxPostsPerRun": 1,
+  "weeklyCostCapUsd": 5,
+  "fallbackImages": [
+    "/images/blogs/blog-guide.jpg",
+    "/images/blogs/blog-mastering.jpg",
+    "/images/blogs/blog-science.jpg",
+    "/images/blogs/blog-gummies.jpg",
+    "/images/hero-fusion-luxury.jpg"
+  ],
+  "prohibitedClaimPatterns": [
+    "cures\\s+(?:cancer|depression|anxiety|ptsd|disease)",
+    "fda\\s+approved",
+    "100%\\s+legal\\s+everywhere",
+    "guaranteed\\s+(?:cure|treatment|healing)"
+  ]
+}

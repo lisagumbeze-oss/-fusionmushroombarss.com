@@ -1,0 +1,60 @@
+name: Auto Blog Engine (Mon / Wed / Fri)
+
+on:
+  schedule:
+    # 17:00 UTC = 09:00 AM PST (Mon, Wed, Fri)
+    - cron: '0 17 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run without publishing to Neon'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-scheduled-post:
+    runs-on: ubuntu-latest
+    if: ${{ vars.BLOG_AUTOMATION_ENABLED != 'false' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies & generate Prisma Client
+        run: npm ci && npx prisma generate
+
+      - name: Sync 12-week keyword topic plan
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: npm run blog:plan
+
+      - name: Generate & publish next scheduled post (with quality gates)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BLOG_AUTOMATION_ENABLED: ${{ vars.BLOG_AUTOMATION_ENABLED || 'true' }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/blog-engine.js generate --dry-run
+          else
+            npm run blog:generate
+          fi
+
+      - name: Commit updated content calendar
+        run: |
+          git config user.name "Fusion Auto Blog Bot"
+          git config user.email "sales@fusionmushroombarss.com"
+          git add seo/topic-queue.json seo/content-calendar.json CONTENT_CALENDAR.md seo/keyword-changes.log
+          git diff --staged --quiet || git commit -m "chore(blog): update automated 12-week content calendar"
+          git push

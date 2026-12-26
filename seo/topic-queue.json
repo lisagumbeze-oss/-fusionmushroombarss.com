@@ -1,0 +1,1009 @@
+{
+  "updatedAt": "2026-12-26T19:58:48.279Z",
+  "mode": "provided",
+  "keywordsHash": "82f11e7d395e9adc",
+  "totalTopics": 51,
+  "topics": [
+    {
+      "id": "topic-fusion-mushroom-bars-buying-guide",
+      "keyword": "fusion mushroom bars",
+      "secondaryKeywords": [
+        "fusion mushroom bars",
+        "fusion mushroom bar",
+        "fusion bars mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars",
+      "slug": "fusion-mushroom-bars-buying-guide",
+      "targetPage": "/",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-28",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bar-how-to",
+      "keyword": "fusion mushroom bars",
+      "secondaryKeywords": [
+        "fusion mushroom bars",
+        "fusion mushroom bar",
+        "fusion bars mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Mushroom Bar",
+      "slug": "fusion-mushroom-bar-how-to",
+      "targetPage": "/",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-30",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-bars-mushroom-comparison",
+      "keyword": "fusion mushroom bars",
+      "secondaryKeywords": [
+        "fusion mushroom bars",
+        "fusion mushroom bar",
+        "fusion bars mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Bars Mushroom",
+      "slug": "fusion-bars-mushroom-comparison",
+      "targetPage": "/",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-01",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushrooms-bars-faq-explainer",
+      "keyword": "fusion mushroom bars",
+      "secondaryKeywords": [
+        "fusion mushroom bars",
+        "fusion mushroom bar",
+        "fusion bars mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Mushrooms Bars",
+      "slug": "fusion-mushrooms-bars-faq-explainer",
+      "targetPage": "/",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-04",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolate-bars-buying-guide",
+      "keyword": "fusion chocolate bars",
+      "secondaryKeywords": [
+        "fusion chocolate bars",
+        "fusion chocolate",
+        "fusion chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Chocolate Bars",
+      "slug": "fusion-chocolate-bars-buying-guide",
+      "targetPage": "/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-06",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolate-how-to",
+      "keyword": "fusion chocolate bars",
+      "secondaryKeywords": [
+        "fusion chocolate bars",
+        "fusion chocolate",
+        "fusion chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Chocolate",
+      "slug": "fusion-chocolate-how-to",
+      "targetPage": "/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-08",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolates-comparison",
+      "keyword": "fusion chocolate bars",
+      "secondaryKeywords": [
+        "fusion chocolate bars",
+        "fusion chocolate",
+        "fusion chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Chocolates",
+      "slug": "fusion-chocolates-comparison",
+      "targetPage": "/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-11",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-bars-chocolate-faq-explainer",
+      "keyword": "fusion chocolate bars",
+      "secondaryKeywords": [
+        "fusion chocolate bars",
+        "fusion chocolate",
+        "fusion chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Bars Chocolate",
+      "slug": "fusion-bars-chocolate-faq-explainer",
+      "targetPage": "/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-13",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-shroom-bar-buying-guide",
+      "keyword": "fusion shroom bar",
+      "secondaryKeywords": [
+        "fusion shroom bar",
+        "fusion chocolate shroom bar",
+        "fusion shrooms"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Shroom Bar",
+      "slug": "fusion-shroom-bar-buying-guide",
+      "targetPage": "/mushroom-chocolate-bars",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-15",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolate-shroom-bar-how-to",
+      "keyword": "fusion shroom bar",
+      "secondaryKeywords": [
+        "fusion shroom bar",
+        "fusion chocolate shroom bar",
+        "fusion shrooms"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Chocolate Shroom Bar",
+      "slug": "fusion-chocolate-shroom-bar-how-to",
+      "targetPage": "/mushroom-chocolate-bars",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-18",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-shrooms-comparison",
+      "keyword": "fusion shroom bar",
+      "secondaryKeywords": [
+        "fusion shroom bar",
+        "fusion chocolate shroom bar",
+        "fusion shrooms"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Shrooms",
+      "slug": "fusion-shrooms-comparison",
+      "targetPage": "/mushroom-chocolate-bars",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-20",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-magic-mushroom-bar-faq-explainer",
+      "keyword": "fusion shroom bar",
+      "secondaryKeywords": [
+        "fusion shroom bar",
+        "fusion chocolate shroom bar",
+        "fusion shrooms"
+      ],
+      "intent": "informational",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Magic Mushroom Bar",
+      "slug": "fusion-magic-mushroom-bar-faq-explainer",
+      "targetPage": "/mushroom-chocolate-bars",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-22",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-review-buying-guide",
+      "keyword": "fusion mushroom bars review",
+      "secondaryKeywords": [
+        "fusion mushroom bars review",
+        "fusion mushroom chocolate bar review",
+        "fusion mushroom bar reviews"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars Review",
+      "slug": "fusion-mushroom-bars-review-buying-guide",
+      "targetPage": "/faq",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-01-25",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-chocolate-bar-review-how-to",
+      "keyword": "fusion mushroom bars review",
+      "secondaryKeywords": [
+        "fusion mushroom bars review",
+        "fusion mushroom chocolate bar review",
+        "fusion mushroom bar reviews"
+      ],
+      "intent": "commercial",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Mushroom Chocolate Bar Review",
+      "slug": "fusion-mushroom-chocolate-bar-review-how-to",
+      "targetPage": "/faq",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-01-27",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bar-reviews-comparison",
+      "keyword": "fusion mushroom bars review",
+      "secondaryKeywords": [
+        "fusion mushroom bars review",
+        "fusion mushroom chocolate bar review",
+        "fusion mushroom bar reviews"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Mushroom Bar Reviews",
+      "slug": "fusion-mushroom-bar-reviews-comparison",
+      "targetPage": "/faq",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-01-29",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-reviews-faq-explainer",
+      "keyword": "fusion mushroom bars review",
+      "secondaryKeywords": [
+        "fusion mushroom bars review",
+        "fusion mushroom chocolate bar review",
+        "fusion mushroom bar reviews"
+      ],
+      "intent": "commercial",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Mushroom Bars Reviews",
+      "slug": "fusion-mushroom-bars-reviews-faq-explainer",
+      "targetPage": "/faq",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-01",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-chocolate-bars-buying-guide",
+      "keyword": "fusion mushroom chocolate bars",
+      "secondaryKeywords": [
+        "fusion mushroom chocolate bars",
+        "fusion mushroom chocolate",
+        "fusion chocolate mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Chocolate Bars",
+      "slug": "fusion-mushroom-chocolate-bars-buying-guide",
+      "targetPage": "/shop?category=Chocolate%20Bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-03",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-chocolate-how-to",
+      "keyword": "fusion mushroom chocolate bars",
+      "secondaryKeywords": [
+        "fusion mushroom chocolate bars",
+        "fusion mushroom chocolate",
+        "fusion chocolate mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Mushroom Chocolate",
+      "slug": "fusion-mushroom-chocolate-how-to",
+      "targetPage": "/shop?category=Chocolate%20Bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-05",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolate-mushroom-comparison",
+      "keyword": "fusion mushroom chocolate bars",
+      "secondaryKeywords": [
+        "fusion mushroom chocolate bars",
+        "fusion mushroom chocolate",
+        "fusion chocolate mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Chocolate Mushroom",
+      "slug": "fusion-chocolate-mushroom-comparison",
+      "targetPage": "/shop?category=Chocolate%20Bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-08",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolate-mushroom-bar-faq-explainer",
+      "keyword": "fusion mushroom chocolate bars",
+      "secondaryKeywords": [
+        "fusion mushroom chocolate bars",
+        "fusion mushroom chocolate",
+        "fusion chocolate mushroom"
+      ],
+      "intent": "informational",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Chocolate Mushroom Bar",
+      "slug": "fusion-chocolate-mushroom-bar-faq-explainer",
+      "targetPage": "/shop?category=Chocolate%20Bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-10",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-where-to-buy-buying-guide",
+      "keyword": "fusion mushroom bars where to buy",
+      "secondaryKeywords": [
+        "fusion mushroom bars where to buy",
+        "fusion mushroom bars near me",
+        "fusion mushroom bars price"
+      ],
+      "intent": "transactional",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars Where To Buy",
+      "slug": "fusion-mushroom-bars-where-to-buy-buying-guide",
+      "targetPage": "/buy-shroom-bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-12",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-near-me-how-to",
+      "keyword": "fusion mushroom bars where to buy",
+      "secondaryKeywords": [
+        "fusion mushroom bars where to buy",
+        "fusion mushroom bars near me",
+        "fusion mushroom bars price"
+      ],
+      "intent": "transactional",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Mushroom Bars Near Me",
+      "slug": "fusion-mushroom-bars-near-me-how-to",
+      "targetPage": "/buy-shroom-bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-15",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-price-comparison",
+      "keyword": "fusion mushroom bars where to buy",
+      "secondaryKeywords": [
+        "fusion mushroom bars where to buy",
+        "fusion mushroom bars near me",
+        "fusion mushroom bars price"
+      ],
+      "intent": "transactional",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Mushroom Bars Price",
+      "slug": "fusion-mushroom-bars-price-comparison",
+      "targetPage": "/buy-shroom-bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-17",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-fake-faq-explainer",
+      "keyword": "fusion mushroom bars where to buy",
+      "secondaryKeywords": [
+        "fusion mushroom bars where to buy",
+        "fusion mushroom bars near me",
+        "fusion mushroom bars price"
+      ],
+      "intent": "transactional",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Mushroom Bars Fake",
+      "slug": "fusion-mushroom-bars-fake-faq-explainer",
+      "targetPage": "/buy-shroom-bars",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-19",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-6g-buying-guide",
+      "keyword": "fusion mushroom bars 6g",
+      "secondaryKeywords": [
+        "fusion mushroom bars 6g",
+        "high tolerance x fusion mushroom bars",
+        "fusion premium magic mushroom chocolate bar"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars 6g",
+      "slug": "fusion-mushroom-bars-6g-buying-guide",
+      "targetPage": "/wholesale",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-22",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-high-tolerance-x-fusion-mushroom-bars-how-to",
+      "keyword": "fusion mushroom bars 6g",
+      "secondaryKeywords": [
+        "fusion mushroom bars 6g",
+        "high tolerance x fusion mushroom bars",
+        "fusion premium magic mushroom chocolate bar"
+      ],
+      "intent": "commercial",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: High Tolerance X Fusion Mushroom Bars",
+      "slug": "high-tolerance-x-fusion-mushroom-bars-how-to",
+      "targetPage": "/wholesale",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-24",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-premium-magic-mushroom-chocolate-bar-comp",
+      "keyword": "fusion mushroom bars 6g",
+      "secondaryKeywords": [
+        "fusion mushroom bars 6g",
+        "high tolerance x fusion mushroom bars",
+        "fusion premium magic mushroom chocolate bar"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Premium Magic Mushroom Chocolate Bar",
+      "slug": "fusion-premium-magic-mushroom-chocolate-bar-comparison",
+      "targetPage": "/wholesale",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-02-26",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-premium-mushroom-bar-faq-explainer",
+      "keyword": "fusion mushroom bars 6g",
+      "secondaryKeywords": [
+        "fusion mushroom bars 6g",
+        "high tolerance x fusion mushroom bars",
+        "fusion premium magic mushroom chocolate bar"
+      ],
+      "intent": "commercial",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Premium Mushroom Bar",
+      "slug": "fusion-premium-mushroom-bar-faq-explainer",
+      "targetPage": "/wholesale",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-01",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-ingredients-buying-guide",
+      "keyword": "fusion mushroom bars ingredients",
+      "secondaryKeywords": [
+        "fusion mushroom bars ingredients",
+        "fusion mushroom chocolate bar ingredients",
+        "fusion mushroom bar dosage"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars Ingredients",
+      "slug": "fusion-mushroom-bars-ingredients-buying-guide",
+      "targetPage": "/microdosing-chocolate",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-03",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-chocolate-bar-ingredients-how-to",
+      "keyword": "fusion mushroom bars ingredients",
+      "secondaryKeywords": [
+        "fusion mushroom bars ingredients",
+        "fusion mushroom chocolate bar ingredients",
+        "fusion mushroom bar dosage"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Mushroom Chocolate Bar Ingredients",
+      "slug": "fusion-mushroom-chocolate-bar-ingredients-how-to",
+      "targetPage": "/microdosing-chocolate",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-05",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bar-dosage-comparison",
+      "keyword": "fusion mushroom bars ingredients",
+      "secondaryKeywords": [
+        "fusion mushroom bars ingredients",
+        "fusion mushroom chocolate bar ingredients",
+        "fusion mushroom bar dosage"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Mushroom Bar Dosage",
+      "slug": "fusion-mushroom-bar-dosage-comparison",
+      "targetPage": "/microdosing-chocolate",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-08",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-chocolate-bars-dosage-faq-explai",
+      "keyword": "fusion mushroom bars ingredients",
+      "secondaryKeywords": [
+        "fusion mushroom bars ingredients",
+        "fusion mushroom chocolate bar ingredients",
+        "fusion mushroom bar dosage"
+      ],
+      "intent": "informational",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Mushroom Chocolate Bars Dosage",
+      "slug": "fusion-mushroom-chocolate-bars-dosage-faq-explainer",
+      "targetPage": "/microdosing-chocolate",
+      "priority": 2,
+      "status": "scheduled",
+      "publishAt": "2027-03-10",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-los-angeles-buying-guide",
+      "keyword": "fusion mushroom bars los angeles",
+      "secondaryKeywords": [
+        "fusion mushroom bars los angeles",
+        "official fusion mushroom bars store los angeles reviews"
+      ],
+      "intent": "local",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars Los Angeles",
+      "slug": "fusion-mushroom-bars-los-angeles-buying-guide",
+      "targetPage": "/contact",
+      "priority": 3,
+      "status": "scheduled",
+      "publishAt": "2027-03-12",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-official-fusion-mushroom-bars-store-los-angeles-",
+      "keyword": "fusion mushroom bars los angeles",
+      "secondaryKeywords": [
+        "fusion mushroom bars los angeles",
+        "official fusion mushroom bars store los angeles reviews"
+      ],
+      "intent": "local",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Official Fusion Mushroom Bars Store Los Angeles Reviews",
+      "slug": "official-fusion-mushroom-bars-store-los-angeles-reviews-how-to",
+      "targetPage": "/contact",
+      "priority": 3,
+      "status": "scheduled",
+      "publishAt": "2027-03-15",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-los-angeles-comparison",
+      "keyword": "fusion mushroom bars los angeles",
+      "secondaryKeywords": [
+        "fusion mushroom bars los angeles",
+        "official fusion mushroom bars store los angeles reviews"
+      ],
+      "intent": "local",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Mushroom Bars Los Angeles",
+      "slug": "fusion-mushroom-bars-los-angeles-comparison",
+      "targetPage": "/contact",
+      "priority": 3,
+      "status": "scheduled",
+      "publishAt": "2027-03-17",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-legal-buying-guide",
+      "keyword": "fusion mushroom bars legal",
+      "secondaryKeywords": [
+        "fusion mushroom bars legal",
+        "fusion magic mushroom candy bar"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars Legal",
+      "slug": "fusion-mushroom-bars-legal-buying-guide",
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "scheduled",
+      "publishAt": "2027-03-19",
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-magic-mushroom-candy-bar-how-to",
+      "keyword": "fusion mushroom bars legal",
+      "secondaryKeywords": [
+        "fusion mushroom bars legal",
+        "fusion magic mushroom candy bar"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Magic Mushroom Candy Bar",
+      "slug": "fusion-magic-mushroom-candy-bar-how-to",
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-legal-comparison",
+      "keyword": "fusion mushroom bars legal",
+      "secondaryKeywords": [
+        "fusion mushroom bars legal",
+        "fusion magic mushroom candy bar"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Mushroom Bars Legal",
+      "slug": "fusion-mushroom-bars-legal-comparison",
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-magic-mushroom-candy-bar-faq-explainer",
+      "keyword": "fusion mushroom bars legal",
+      "secondaryKeywords": [
+        "fusion mushroom bars legal",
+        "fusion magic mushroom candy bar"
+      ],
+      "intent": "informational",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Magic Mushroom Candy Bar",
+      "slug": "fusion-magic-mushroom-candy-bar-faq-explainer",
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-neau-tropics-chocolate-buying-guide",
+      "keyword": "neau tropics chocolate",
+      "secondaryKeywords": [
+        "neau tropics chocolate",
+        "neau tropics mushroom chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Neau Tropics Chocolate",
+      "slug": "neau-tropics-chocolate-buying-guide",
+      "targetPage": "/neau-tropics",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-neau-tropics-mushroom-chocolates-how-to",
+      "keyword": "neau tropics chocolate",
+      "secondaryKeywords": [
+        "neau tropics chocolate",
+        "neau tropics mushroom chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Neau Tropics Mushroom Chocolates",
+      "slug": "neau-tropics-mushroom-chocolates-how-to",
+      "targetPage": "/neau-tropics",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-neau-tropics-chocolate-comparison",
+      "keyword": "neau tropics chocolate",
+      "secondaryKeywords": [
+        "neau tropics chocolate",
+        "neau tropics mushroom chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Neau Tropics Chocolate",
+      "slug": "neau-tropics-chocolate-comparison",
+      "targetPage": "/neau-tropics",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-neau-tropics-mushroom-chocolates-faq-explainer",
+      "keyword": "neau tropics chocolate",
+      "secondaryKeywords": [
+        "neau tropics chocolate",
+        "neau tropics mushroom chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Neau Tropics Mushroom Chocolates",
+      "slug": "neau-tropics-mushroom-chocolates-faq-explainer",
+      "targetPage": "/neau-tropics",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-deals-buying-guide",
+      "keyword": "fusion mushroom bars deals",
+      "secondaryKeywords": [
+        "fusion mushroom bars deals",
+        "fusion chocolate bar offers"
+      ],
+      "intent": "transactional",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars Deals",
+      "slug": "fusion-mushroom-bars-deals-buying-guide",
+      "targetPage": "/deals",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolate-bar-offers-how-to",
+      "keyword": "fusion mushroom bars deals",
+      "secondaryKeywords": [
+        "fusion mushroom bars deals",
+        "fusion chocolate bar offers"
+      ],
+      "intent": "transactional",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Chocolate Bar Offers",
+      "slug": "fusion-chocolate-bar-offers-how-to",
+      "targetPage": "/deals",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-deals-comparison",
+      "keyword": "fusion mushroom bars deals",
+      "secondaryKeywords": [
+        "fusion mushroom bars deals",
+        "fusion chocolate bar offers"
+      ],
+      "intent": "transactional",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Mushroom Bars Deals",
+      "slug": "fusion-mushroom-bars-deals-comparison",
+      "targetPage": "/deals",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-chocolate-bar-offers-faq-explainer",
+      "keyword": "fusion mushroom bars deals",
+      "secondaryKeywords": [
+        "fusion mushroom bars deals",
+        "fusion chocolate bar offers"
+      ],
+      "intent": "transactional",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Chocolate Bar Offers",
+      "slug": "fusion-chocolate-bar-offers-faq-explainer",
+      "targetPage": "/deals",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-journal-buying-guide",
+      "keyword": "fusion mushroom bars journal",
+      "secondaryKeywords": [
+        "fusion mushroom bars journal",
+        "fusion mushroom bars guides"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "category": "Buying Guides",
+      "workingTitle": "Complete Buying Guide: Fusion Mushroom Bars Journal",
+      "slug": "fusion-mushroom-bars-journal-buying-guide",
+      "targetPage": "/blog",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-guides-how-to",
+      "keyword": "fusion mushroom bars journal",
+      "secondaryKeywords": [
+        "fusion mushroom bars journal",
+        "fusion mushroom bars guides"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "category": "Wellness & Microdosing",
+      "workingTitle": "How to Choose & Use: Fusion Mushroom Bars Guides",
+      "slug": "fusion-mushroom-bars-guides-how-to",
+      "targetPage": "/blog",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-journal-comparison",
+      "keyword": "fusion mushroom bars journal",
+      "secondaryKeywords": [
+        "fusion mushroom bars journal",
+        "fusion mushroom bars guides"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "category": "Science & Research",
+      "workingTitle": "Comparison & Quality Standards: Fusion Mushroom Bars Journal",
+      "slug": "fusion-mushroom-bars-journal-comparison",
+      "targetPage": "/blog",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    },
+    {
+      "id": "topic-fusion-mushroom-bars-guides-faq-explainer",
+      "keyword": "fusion mushroom bars journal",
+      "secondaryKeywords": [
+        "fusion mushroom bars journal",
+        "fusion mushroom bars guides"
+      ],
+      "intent": "informational",
+      "contentType": "faq-explainer",
+      "category": "Lifestyle",
+      "workingTitle": "Everything You Need to Know About Fusion Mushroom Bars Guides",
+      "slug": "fusion-mushroom-bars-guides-faq-explainer",
+      "targetPage": "/blog",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": null,
+      "url": null,
+      "quarantineReason": null
+    }
+  ]
+}
