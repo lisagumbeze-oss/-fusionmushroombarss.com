@@ -1,20 +1,15 @@
 import prisma from '@/lib/prisma';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ChevronLeft, ArrowRight, ShoppingBag, CircleHelp, FlaskConical } from 'lucide-react';
+import { ChevronLeft, ArrowRight, Clock, Calendar, User } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import CommentForm from '@/components/CommentForm';
-import { Reveal } from '@/components/Reveal';
+import RelatedLinksBand from '@/components/RelatedLinks/RelatedLinksBand';
+import ShareBar from './ShareBar';
 import styles from './post.module.css';
 
 export const revalidate = 3600;
-
-const CROSS_LINKS = [
-    { href: '/shop', icon: ShoppingBag, label: 'The collection' },
-    { href: '/faq', icon: CircleHelp, label: 'Knowledge base' },
-    { href: '/about', icon: FlaskConical, label: 'Our process' },
-];
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
@@ -23,11 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     });
 
     if (!post) {
-        return { title: 'Post Not Found | Fusion Shroom Bars' };
+        return { title: 'Post Not Found | Fusion Mushroom Bars' };
     }
 
     return {
-        title: post.seoTitle || `${post.title} | Official Fusion Shroom Bars`,
+        title: post.seoTitle || `${post.title} | Official Fusion Mushroom Bars`,
         description: post.seoDescription || post.excerpt || post.content.substring(0, 160),
         keywords: post.seoKeywords || undefined,
         alternates: {
@@ -39,10 +34,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             images: post.image ? [post.image] : [],
             type: 'article',
             publishedTime: post.createdAt.toISOString(),
-            authors: ['Fusion Team'],
+            authors: ['Fusion Editorial Team'],
             tags: post.tags ? JSON.parse(post.tags) : [],
         },
     };
+}
+
+function estimateReadMinutes(html: string): number {
+    const plain = (html || '').replace(/<[^>]+>/g, ' ').trim();
+    const words = plain ? plain.split(/\s+/).length : 0;
+    return Math.max(2, Math.round(words / 220));
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
@@ -75,29 +76,54 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         /* non-critical */
     }
 
-    const publishedDate = new Date(post.createdAt).toLocaleDateString(undefined, {
+    const publishedDate = new Date(post.createdAt).toLocaleDateString('en-US', {
         month: 'long',
         day: 'numeric',
         year: 'numeric',
     });
+    const readMinutes = estimateReadMinutes(post.content);
+    const articleUrl = `https://fusionmushroombarss.com/blog/${post.slug}`;
+
+    let parsedTags: string[] = [];
+    try {
+        const t = post.tags ? JSON.parse(post.tags) : [];
+        if (Array.isArray(t)) parsedTags = t;
+    } catch {
+        /* ignore malformed tags */
+    }
 
     const jsonLd = {
         '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: post.title,
-        image: post.image,
-        datePublished: post.createdAt.toISOString(),
-        dateModified: post.updatedAt.toISOString(),
-        author: [{
-            '@type': 'Organization',
-            name: 'Fusion Shroom Bars',
-            url: 'https://fusionmushroombarss.com',
-        }],
-        description: post.excerpt || post.content.substring(0, 160),
-        mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': `https://fusionmushroombarss.com/blog/${post.slug}`,
-        },
+        '@graph': [
+            {
+                '@type': 'BlogPosting',
+                headline: post.title,
+                image: post.image?.startsWith('http')
+                    ? post.image
+                    : `https://fusionmushroombarss.com${post.image || '/images/blogs/blog-guide.jpg'}`,
+                datePublished: post.createdAt.toISOString(),
+                dateModified: post.updatedAt.toISOString(),
+                author: {
+                    '@type': 'Organization',
+                    name: 'Fusion Mushroom Bars',
+                    url: 'https://fusionmushroombarss.com',
+                },
+                publisher: { '@id': 'https://fusionmushroombarss.com/#organization' },
+                description: post.excerpt || post.content.replace(/<[^>]+>/g, '').substring(0, 160),
+                mainEntityOfPage: {
+                    '@type': 'WebPage',
+                    '@id': articleUrl,
+                },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fusionmushroombarss.com' },
+                    { '@type': 'ListItem', position: 2, name: 'Journal', item: 'https://fusionmushroombarss.com/blog' },
+                    { '@type': 'ListItem', position: 3, name: post.title, item: articleUrl },
+                ],
+            },
+        ],
     };
 
     return (
@@ -107,204 +133,182 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
-            {/* Hero */}
-            <header className={styles.hero}>
-                {post.image ? (
-                    <Image
-                        src={post.image}
-                        alt={post.imageAlt || post.title}
-                        fill
-                        priority
-                        className={styles.heroImage}
-                    />
-                ) : (
-                    <div className={styles.heroFallback} aria-hidden />
-                )}
-                <div className={`grain-overlay ${styles.heroGrain}`} aria-hidden />
-                <div className={styles.heroGradient} />
-                <div className={styles.heroScrim} aria-hidden />
+            {/* Editorial Magazine Header */}
+            <header className={styles.editorialHeader}>
+                <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+                    <Link href="/blog">
+                        <ChevronLeft size={14} />
+                        Journal
+                    </Link>
+                    <span aria-hidden="true">/</span>
+                    <span>{post.category || 'Editorial'}</span>
+                </nav>
 
-                <div className={styles.heroContent}>
-                    <div className={styles.heroPanel}>
-                    <Reveal>
-                        <Link href="/blog" className={styles.backLink}>
-                            <ChevronLeft size={16} />
-                            Back to journal
-                        </Link>
-                    </Reveal>
-
-                    {post.category && (
-                        <Reveal delay={0.1}>
-                            <span className={styles.categoryTag}>{post.category}</span>
-                        </Reveal>
-                    )}
-
-                    <Reveal delay={0.15}>
-                        <h1 className={styles.title}>{post.title}</h1>
-                    </Reveal>
-
-                    <Reveal delay={0.25}>
-                        <div className={styles.metaRow}>
-                            <div className={styles.metaItem}>
-                                <span className={styles.metaLabel}>Published</span>
-                                <time className={styles.metaValue} dateTime={post.createdAt}>
-                                    {publishedDate}
-                                </time>
-                            </div>
-                            <div className={styles.metaItem}>
-                                <span className={styles.metaLabel}>Author</span>
-                                <span className={styles.metaValue}>The Fusion Team</span>
-                            </div>
-                            <div className={styles.metaItem}>
-                                <span className={styles.metaLabel}>Read time</span>
-                                <span className={styles.metaValue}>5 min read</span>
-                            </div>
-                        </div>
-                    </Reveal>
+                {post.category && (
+                    <div>
+                        <span className={styles.categoryTag}>{post.category}</span>
                     </div>
+                )}
+
+                <h1 className={styles.title}>{post.title}</h1>
+
+                {post.excerpt && <p className={styles.leadExcerpt}>{post.excerpt}</p>}
+
+                <div className={styles.bylineBar}>
+                    <span className={styles.bylineItem}>
+                        <User size={13} aria-hidden="true" />
+                        <strong>{post.author || 'Fusion Editorial Team'}</strong>
+                    </span>
+                    <span className={styles.bylineItem}>
+                        <Calendar size={13} aria-hidden="true" />
+                        <time dateTime={post.createdAt.toISOString()}>{publishedDate}</time>
+                    </span>
+                    <span className={styles.bylineItem}>
+                        <Clock size={13} aria-hidden="true" />
+                        {readMinutes} min read
+                    </span>
                 </div>
             </header>
 
-            {/* Body */}
+            {/* Framed Cover Image */}
+            <div className={styles.coverWrap}>
+                <div className={styles.coverFrame}>
+                    <Image
+                        src={post.image || '/images/blogs/blog-guide.jpg'}
+                        alt={post.imageAlt || post.title}
+                        fill
+                        priority
+                        className={styles.coverImage}
+                    />
+                </div>
+            </div>
+
+            {/* Article Reading Column */}
             <div className={styles.mainContent}>
-                {post.excerpt && (
-                    <Reveal>
-                        <blockquote className={styles.excerptBlock}>
-                            <p className={styles.excerptText}>&ldquo;{post.excerpt}&rdquo;</p>
-                        </blockquote>
-                    </Reveal>
+                <article
+                    className={styles.articleBody}
+                    dangerouslySetInnerHTML={{ __html: post.content }}
+                />
+
+                {parsedTags.length > 0 && (
+                    <div className={styles.tagRow}>
+                        {parsedTags.map((tag) => (
+                            <span key={tag} className={styles.tagPill}>
+                                #{tag}
+                            </span>
+                        ))}
+                    </div>
                 )}
 
-                <Reveal delay={0.1}>
-                    <article
-                        className={styles.articleBody}
-                        dangerouslySetInnerHTML={{ __html: post.content }}
-                    />
-                </Reveal>
+                <ShareBar title={post.title} url={articleUrl} />
 
-                <Reveal delay={0.15}>
-                    <div className={styles.shareSection}>
-                        <span className={styles.shareLabel}>Share</span>
-                        <button type="button" className={styles.shareBtn}>Facebook</button>
-                        <button type="button" className={styles.shareBtn}>X</button>
-                        <button type="button" className={styles.shareBtn}>Copy link</button>
+                {/* Editorial Storefront CTA */}
+                <aside className={styles.editorialCta}>
+                    <div>
+                        <span className={styles.editorialCtaEyebrow}>Official Fusion Collection</span>
+                        <h3>Experience lab-tested Belgian craft</h3>
+                        <p>
+                            Explore our full line of precision-dosed chocolate bars, gummies, and
+                            mix-and-match wholesale tiers.
+                        </p>
                     </div>
-                </Reveal>
+                    <div className={styles.editorialCtaActions}>
+                        <Link href="/shop" className={styles.ctaPrimary}>
+                            Shop collection <ArrowRight size={15} />
+                        </Link>
+                        <Link href="/wholesale" className={styles.ctaSecondary}>
+                            Wholesale (up to 30% off)
+                        </Link>
+                    </div>
+                </aside>
 
+                {/* Discussion */}
                 <section className={styles.commentsSection}>
-                    <Reveal>
-                        <div className={styles.sectionHeader}>
-                            <span className={styles.sectionLabel}>Discussion</span>
-                            <h2 className={styles.sectionTitle}>Join the conversation</h2>
-                        </div>
-                    </Reveal>
+                    <span className={styles.sectionLabel}>Discussion</span>
+                    <h2 className={styles.sectionTitle}>
+                        Reader reflections ({post.comments?.length || 0})
+                    </h2>
 
                     <div className={styles.commentList}>
                         {post.comments && post.comments.length > 0 ? (
-                            post.comments.map((c: any, idx: number) => (
-                                <Reveal key={c.id} delay={0.05 * idx}>
-                                    <div className={styles.commentCard}>
-                                        <div className={styles.commentHeader}>
+                            post.comments.map((c: any) => (
+                                <div key={c.id} className={styles.commentCard}>
+                                    <div className={styles.commentHeader}>
+                                        <div className={styles.commentAuthorWrap}>
+                                            <span className={styles.commentAvatar} aria-hidden="true">
+                                                {(c.name || 'F').slice(0, 1).toUpperCase()}
+                                            </span>
                                             <span className={styles.commentAuthor}>{c.name}</span>
-                                            <time className={styles.commentDate} dateTime={c.createdAt}>
-                                                {new Date(c.createdAt).toLocaleDateString(undefined, {
-                                                    month: 'long',
-                                                    day: 'numeric',
-                                                    year: 'numeric',
-                                                })}
-                                            </time>
                                         </div>
-                                        <p className={styles.commentText}>{c.content}</p>
+                                        <time
+                                            className={styles.commentDate}
+                                            dateTime={new Date(c.createdAt).toISOString()}
+                                        >
+                                            {new Date(c.createdAt).toLocaleDateString('en-US', {
+                                                month: 'short',
+                                                day: 'numeric',
+                                                year: 'numeric',
+                                            })}
+                                        </time>
                                     </div>
-                                </Reveal>
+                                    <p className={styles.commentText}>{c.content}</p>
+                                </div>
                             ))
                         ) : (
-                            <Reveal>
-                                <div className={styles.noComments}>
-                                    No reflections yet. Be the first to share yours.
-                                </div>
-                            </Reveal>
+                            <div className={styles.noComments}>
+                                No reflections yet. Share your thoughts below.
+                            </div>
                         )}
                     </div>
 
-                    <Reveal delay={0.2}>
-                        <CommentForm blogPostId={post.id} />
-                    </Reveal>
+                    <CommentForm blogPostId={post.id} />
                 </section>
             </div>
 
-            {/* Related */}
+            {/* Further Reading */}
             {relatedPosts.length > 0 && (
                 <section className={styles.relatedSection}>
                     <div className={styles.relatedInner}>
-                        <Reveal>
-                            <div className={styles.relatedHeader}>
-                                <div>
-                                    <span className={styles.sectionLabel}>Continue reading</span>
-                                    <h2 className={styles.relatedTitle}>Further reading</h2>
-                                </div>
-                                <Link href="/blog" className={styles.viewAllLink}>
-                                    Journal archive
-                                    <ArrowRight size={16} />
-                                </Link>
+                        <div className={styles.relatedHeader}>
+                            <div>
+                                <span className={styles.sectionLabel}>Continue reading</span>
+                                <h2 className={styles.relatedTitle}>Further reading</h2>
                             </div>
-                        </Reveal>
+                            <Link href="/blog" className={styles.viewAllLink}>
+                                Journal archive <ArrowRight size={15} />
+                            </Link>
+                        </div>
+
                         <div className={styles.relatedGrid}>
-                            {relatedPosts.map((rPost: any, idx: number) => (
-                                <Reveal key={rPost.id} delay={0.1 * idx}>
-                                    <Link href={`/blog/${rPost.slug}`} className={styles.relatedCard}>
-                                        <div className={styles.relatedImage}>
-                                            <Image
-                                                src={rPost.image || '/images/art-fusion.png'}
-                                                alt={rPost.title}
-                                                fill
-                                                className={styles.relatedImg}
-                                            />
-                                        </div>
-                                        <div className={styles.relatedContent}>
-                                            <h3 className={styles.relatedCardTitle}>{rPost.title}</h3>
-                                            <p className={styles.relatedCardExcerpt}>{rPost.excerpt}</p>
-                                            <span className={styles.relatedLink}>
-                                                Read article
-                                                <ArrowRight size={14} />
-                                            </span>
-                                        </div>
-                                    </Link>
-                                </Reveal>
+                            {relatedPosts.map((rPost: any) => (
+                                <Link
+                                    key={rPost.id}
+                                    href={`/blog/${rPost.slug}`}
+                                    className={styles.relatedCard}
+                                >
+                                    <div className={styles.relatedImage}>
+                                        <Image
+                                            src={rPost.image || '/images/blogs/blog-guide.jpg'}
+                                            alt={rPost.title}
+                                            fill
+                                            className={styles.relatedImg}
+                                        />
+                                    </div>
+                                    <div className={styles.relatedContent}>
+                                        <h3 className={styles.relatedCardTitle}>{rPost.title}</h3>
+                                        <p className={styles.relatedCardExcerpt}>{rPost.excerpt}</p>
+                                        <span className={styles.relatedLink}>
+                                            Read article <ArrowRight size={13} />
+                                        </span>
+                                    </div>
+                                </Link>
                             ))}
                         </div>
                     </div>
                 </section>
             )}
 
-            {/* Cross-links */}
-            <section className={styles.ctaSection}>
-                <div className={styles.ctaInner}>
-                    <Reveal>
-                        <h2 className={styles.ctaTitle}>Explore more</h2>
-                        <p className={styles.ctaDesc}>
-                            Discover products, answers, and the story behind every Fusion bar.
-                        </p>
-                    </Reveal>
-                    <Reveal delay={0.2}>
-                        <div className={styles.crossLinks}>
-                            {CROSS_LINKS.map((link) => {
-                                const Icon = link.icon;
-                                return (
-                                    <Link key={link.href} href={link.href} className={styles.crossLink}>
-                                        <Icon size={16} />
-                                        {link.label}
-                                    </Link>
-                                );
-                            })}
-                            <Link href="/blog" className={styles.crossLink}>
-                                <ArrowRight size={16} />
-                                All articles
-                            </Link>
-                        </div>
-                    </Reveal>
-                </div>
-            </section>
+            <RelatedLinksBand pagePath="/blog/[slug]" />
         </div>
     );
 }
