@@ -18,7 +18,12 @@ import {
   Pencil,
 } from 'lucide-react';
 import PaymentMethodIcon from '@/components/checkout/PaymentMethodIcon';
-import { allowsAllPaymentMethods, isBitcoinPaymentMethod } from '@/lib/bitcoin-payment';
+import {
+  BITCOIN_DISCOUNT_PERCENT,
+  allowsAllPaymentMethods,
+  calculateBitcoinDiscount,
+  isBitcoinPaymentMethod,
+} from '@/lib/bitcoin-payment';
 import styles from './checkout.module.css';
 
 const STEPS = [
@@ -82,7 +87,10 @@ export default function CheckoutForm({
 
   const couponDiscount = Math.max(0, discountAmount - bulkDiscountAmount);
   const shippingPrice = shippingOption?.price ?? 0;
-  const total = cartTotal + shippingPrice;
+  const baseTotal = Number((cartTotal + shippingPrice).toFixed(2));
+  const isBitcoinSelected = isBitcoinPaymentMethod(selectedMethod);
+  const bitcoinDiscount = isBitcoinSelected ? calculateBitcoinDiscount(baseTotal) : 0;
+  const total = Math.max(0, Number((baseTotal - bitcoinDiscount).toFixed(2)));
   const progressPct = ((step + 1) / STEPS.length) * 100;
 
   const currentShippingSettings = useMemo(
@@ -194,7 +202,7 @@ export default function CheckoutForm({
       return;
     }
 
-    if (total < 100 && !isBitcoinPaymentMethod(selectedMethod)) {
+    if (baseTotal < 100 && !isBitcoinPaymentMethod(selectedMethod)) {
       setFormError('Orders under $100 must be paid with Bitcoin.');
       showToast('Orders under $100 must be paid with Bitcoin.', 'error');
       return;
@@ -263,7 +271,7 @@ export default function CheckoutForm({
     }
   }
 
-  const showAllPaymentMethods = allowsAllPaymentMethods(total);
+  const showAllPaymentMethods = allowsAllPaymentMethods(baseTotal);
 
   const paymentMethods = useMemo(() => {
     const bitcoin = dbPaymentMethods.find((m) => isBitcoinPaymentMethod(m.id));
@@ -289,7 +297,6 @@ export default function CheckoutForm({
   }, [paymentMethods, selectedMethod]);
 
   const selectedPaymentInfo = paymentMethods.find((m) => m.id === selectedMethod);
-  const isBitcoinSelected = isBitcoinPaymentMethod(selectedMethod);
 
   if (cart.length === 0) {
     return (
@@ -571,8 +578,25 @@ export default function CheckoutForm({
                             onChange={(e) => setSelectedMethod(e.target.value)}
                           />
                           <PaymentMethodIcon id={method.id} name={method.name} />
-                          <div className={styles.methodInfo}>
+                          <div className={styles.methodInfo} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
                             <strong>{method.name}</strong>
+                            {isBitcoinPaymentMethod(method.id) && (
+                              <span
+                                style={{
+                                  fontFamily: 'var(--font-label)',
+                                  fontSize: '0.65rem',
+                                  fontWeight: 600,
+                                  letterSpacing: '0.1em',
+                                  textTransform: 'uppercase',
+                                  padding: '0.2rem 0.5rem',
+                                  borderRadius: '4px',
+                                  background: '#111315',
+                                  color: '#ffffff',
+                                }}
+                              >
+                                -{BITCOIN_DISCOUNT_PERCENT}% OFF
+                              </span>
+                            )}
                           </div>
                         </label>
                       ))}
@@ -597,7 +621,8 @@ export default function CheckoutForm({
                     </p>
                     {isBitcoinSelected && (
                       <p className={styles.paymentTotalHint}>
-                        Order total: <strong>${total.toFixed(2)} USD</strong>
+                        Order total (includes -{BITCOIN_DISCOUNT_PERCENT}% Bitcoin discount, saving ${bitcoinDiscount.toFixed(2)}):{' '}
+                        <strong>${total.toFixed(2)} USD</strong>
                       </p>
                     )}
                     {selectedPaymentInfo.instructions && <p>{selectedPaymentInfo.instructions}</p>}
@@ -707,6 +732,12 @@ export default function CheckoutForm({
                 <span>Shipping</span>
                 <span>{shippingOption ? `$${shippingOption.price.toFixed(2)}` : '—'}</span>
               </div>
+              {bitcoinDiscount > 0 && (
+                <div className={`${styles.summaryRow} ${styles.discountRow}`}>
+                  <span>Bitcoin discount (-{BITCOIN_DISCOUNT_PERCENT}%)</span>
+                  <span>-${bitcoinDiscount.toFixed(2)}</span>
+                </div>
+              )}
               <div className={`${styles.summaryRow} ${styles.totalRow}`}>
                 <span>Total</span>
                 <span>${total.toFixed(2)}</span>

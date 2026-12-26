@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { cookies } from 'next/headers';
-import { isBitcoinPaymentMethod } from '@/lib/bitcoin-payment';
+import { calculateBitcoinDiscount, isBitcoinPaymentMethod } from '@/lib/bitcoin-payment';
 import { calculateWholesaleOrder } from '@/lib/wholesale';
 import {
     FROM_ORDERS,
@@ -109,9 +109,14 @@ export async function POST(request: Request) {
             const serverUnitPriceById = new Map(serverSummary.lines.map((l) => [l.productId, l.unitPrice]));
 
             const safeShipping = Math.max(0, Number(shippingPrice) || 0);
-            const verifiedTotal = pricedEntries.length === items.length
+            const preBitcoinTotal = pricedEntries.length === items.length
                 ? Number((serverSummary.netSubtotal + safeShipping).toFixed(2))
                 : Number(totalAmount);
+            const btcDiscount =
+                pricedEntries.length === items.length && isBitcoinPaymentMethod(paymentMethodId)
+                    ? calculateBitcoinDiscount(preBitcoinTotal)
+                    : 0;
+            const verifiedTotal = Math.max(0, Number((preBitcoinTotal - btcDiscount).toFixed(2)));
 
             const loyaltySetting = await (tx as any).loyaltySetting.findUnique({
                 where: { id: 'default' },
