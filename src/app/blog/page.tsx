@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: 'Journal | Fusion Shroom Bars',
     description: 'Insights, news, and education from the world of premium psilocybin. Discover the science and soul behind every official Fusion Shroom Bar.',
     alternates: {
-        canonical: 'https://officialfusionshroombars.com/blog',
+        canonical: 'https://fusionmushroombarss.com/blog',
     },
 };
 

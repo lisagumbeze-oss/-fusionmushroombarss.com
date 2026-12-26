@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import {
     FROM_SYSTEM,
     FROM_ORDERS,
+    ORDER_EMAIL,
     getAdminEmail,
     getResend,
     renderEmail,
@@ -87,7 +88,7 @@ export async function POST(request: Request) {
                     await sendEmail({
                         from: FROM_ORDERS,
                         to: email,
-                        replyTo: 'order@officialfusionshroombars.com',
+                        replyTo: ORDER_EMAIL,
                         subject: 'Your comment has been submitted - Fusion Shroom Bars',
                         html: userHtml,
                     });

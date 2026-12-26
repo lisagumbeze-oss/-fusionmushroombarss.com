@@ -46,15 +46,15 @@ export function EmailLayout({ preview, eyebrow, title, children }: EmailLayoutPr
                             Premium Quality · Discreet Shipping · 100% Authentic
                         </Text>
                         <Text style={footerLinksStyle}>
-                            <Link href="https://officialfusionshroombars.com/shop" style={footerLinkStyle}>
+                            <Link href="https://fusionmushroombarss.com/shop" style={footerLinkStyle}>
                                 Shop
                             </Link>
                             {' · '}
-                            <Link href="https://officialfusionshroombars.com/blog" style={footerLinkStyle}>
+                            <Link href="https://fusionmushroombarss.com/blog" style={footerLinkStyle}>
                                 Journal
                             </Link>
                             {' · '}
-                            <Link href="https://officialfusionshroombars.com/contact" style={footerLinkStyle}>
+                            <Link href="https://fusionmushroombarss.com/contact" style={footerLinkStyle}>
                                 Contact
                             </Link>
                         </Text>

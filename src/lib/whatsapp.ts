@@ -1,4 +1,4 @@
-const SITE_URL = 'https://officialfusionshroombars.com';
+const SITE_URL = 'https://fusionmushroombarss.com';
 
 export const WHATSAPP_NUMBER = '19128389469';
 

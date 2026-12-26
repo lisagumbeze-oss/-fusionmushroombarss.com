@@ -28,7 +28,7 @@ const CONTACT_INFO = [
     {
         icon: Mail,
         title: 'Digital inquiry',
-        detail: 'order@officialfusionshroombars.com',
+        detail: 'sales@fusionmushroombarss.com',
     },
     {
         icon: MapPin,

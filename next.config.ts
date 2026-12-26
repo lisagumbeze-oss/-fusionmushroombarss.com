@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'fusionmushroombarss.com',
+      },
+      {
+        protocol: 'http',
+        hostname: 'fusionmushroombarss.com',
+      },
+      {
+        protocol: 'https',
         hostname: 'officialfusionshroombars.com',
       },
       {

@@ -5,6 +5,7 @@ import { isBitcoinPaymentMethod } from '@/lib/bitcoin-payment';
 import {
     FROM_ORDERS,
     FROM_SYSTEM,
+    ORDER_EMAIL,
     getAdminEmail,
     getResend,
     renderEmail,
@@ -157,7 +158,7 @@ export async function POST(request: Request) {
                 await sendEmail({
                     from: FROM_ORDERS,
                     to: customerEmail,
-                    replyTo: 'order@officialfusionshroombars.com',
+                    replyTo: ORDER_EMAIL,
                     subject: `Order Confirmation #${order.id.slice(-6).toUpperCase()} - Fusion Shroom Bars`,
                     html: customerHtml,
                 });

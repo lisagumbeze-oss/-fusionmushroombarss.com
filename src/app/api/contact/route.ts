@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import {
     FROM_CONTACT,
     FROM_ORDERS,
+    ORDER_EMAIL,
     getAdminEmail,
     getResend,
     isDummyResendKey,
@@ -66,7 +67,7 @@ export async function POST(req: Request) {
             await sendEmail({
                 from: FROM_ORDERS,
                 to: email,
-                replyTo: 'order@officialfusionshroombars.com',
+                replyTo: ORDER_EMAIL,
                 subject: 'We received your message - Fusion Shroom Bars',
                 html: userHtml,
             });

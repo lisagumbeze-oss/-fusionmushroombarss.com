@@ -3,15 +3,22 @@ import type { ReactElement } from 'react';
 import { Resend } from 'resend';
 
 export const SITE_URL =
-    process.env.NEXT_PUBLIC_BASE_URL || 'https://officialfusionshroombars.com';
+    process.env.NEXT_PUBLIC_BASE_URL || 'https://fusionmushroombarss.com';
 
-export const FROM_ORDERS = 'Fusion Shroom Bars <order@officialfusionshroombars.com>';
-export const FROM_SYSTEM = 'Fusion System <order@officialfusionshroombars.com>';
-export const FROM_CONTACT = 'Fusion Contact <order@officialfusionshroombars.com>';
-export const ORDER_EMAIL = 'order@officialfusionshroombars.com';
+export const RESEND_FROM_NAME =
+    process.env.RESEND_FROM_NAME || 'Fusion Mushroom Bars';
+export const RESEND_FROM_EMAIL =
+    process.env.RESEND_FROM_EMAIL || 'sales@fusionmushroombarss.com';
+export const RESEND_TO_EMAIL =
+    process.env.RESEND_TO_EMAIL || process.env.ADMIN_EMAIL || RESEND_FROM_EMAIL;
+
+export const ORDER_EMAIL = RESEND_FROM_EMAIL;
+export const FROM_ORDERS = `${RESEND_FROM_NAME} <${RESEND_FROM_EMAIL}>`;
+export const FROM_SYSTEM = `${RESEND_FROM_NAME} <${RESEND_FROM_EMAIL}>`;
+export const FROM_CONTACT = `${RESEND_FROM_NAME} <${RESEND_FROM_EMAIL}>`;
 
 export function getAdminEmail() {
-    return process.env.ADMIN_EMAIL || ORDER_EMAIL;
+    return process.env.RESEND_TO_EMAIL || process.env.ADMIN_EMAIL || ORDER_EMAIL;
 }
 
 export function getResend() {

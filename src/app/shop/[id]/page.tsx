@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         description: product.seoDescription || product.description.substring(0, 160),
         keywords: product.seoKeywords || undefined,
         alternates: {
-            canonical: `https://officialfusionshroombars.com/shop/${product.slug}`,
+            canonical: `https://fusionmushroombarss.com/shop/${product.slug}`,
         },
         openGraph: {
             title: product.seoTitle || `${product.name} | Official Fusion Shroom Bars`,

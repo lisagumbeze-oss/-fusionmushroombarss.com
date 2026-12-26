@@ -19,7 +19,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat/WhatsAppFloat";
 import SmartsuppPosition from "@/components/SmartsuppPosition/SmartsuppPosition";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://officialfusionshroombars.com"),
+  metadataBase: new URL("https://fusionmushroombarss.com"),
   manifest: '/manifest.json',
   title: {
     default: "Official Fusion Shroom Bars | Authentic Fusion Mushroom Chocolate",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://officialfusionshroombars.com",
+    url: "https://fusionmushroombarss.com",
     siteName: "Official Fusion Shroom Bars",
     title: "Official Fusion Shroom Bars | Premium Magic Mushroom Chocolate & Gummies",
     description: "The Gold Standard in Mushroom Infusions. Gourmet chocolate and gummies with premium psilocybin extract.",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://officialfusionshroombars.com',
+    canonical: 'https://fusionmushroombarss.com',
   },
 };
 
@@ -89,8 +89,8 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Official Fusion Shroom Bars",
-  "url": "https://officialfusionshroombars.com",
-  "logo": "https://officialfusionshroombars.com/logo.png", // Assuming logo.png exists
+  "url": "https://fusionmushroombarss.com",
+  "logo": "https://fusionmushroombarss.com/logo.png", // Assuming logo.png exists
   "sameAs": [
     "https://twitter.com/fusionshroombar", // Placeholders
     "https://instagram.com/officialfusionshroombar"
@@ -99,7 +99,7 @@ const organizationJsonLd = {
     "@type": "ContactPoint",
     "telephone": "",
     "contactType": "customer service",
-    "email": "order@officialfusionshroombars.com"
+    "email": "sales@fusionmushroombarss.com"
   }
 };
 
