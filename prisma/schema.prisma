@@ -39,6 +39,17 @@ model Order {
   items           LineItem[]
   pointsEarned    Int      @default(0)
   socialProofOptOut Boolean @default(false)
+
+  // Admin order updates write-back & bounce tracking
+  paymentReference        String?
+  paymentDueDate          String?
+  paymentInstructionsSent String?
+  awaitingCustomerNote    String?
+  emailBounced            Boolean  @default(false)
+  emailBounceReason       String?
+
+  updates         OrderUpdate[]
+  shipments       OrderShipment[]
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -295,4 +306,73 @@ model OrderStatusHistory {
   trackingNumber  String?
   trackingUrl     String?
   createdAt       DateTime @default(now())
+}
+
+model OrderUpdate {
+  id                     String   @id @default(cuid())
+  updateKey              String   @unique // Client-generated idempotency key per composer session
+  orderId                String
+  order                  Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  adminUserId            String   @default("admin")
+  type                   String   // payment | tracking | message | request
+  subtype                String   // payment_instructions, shipped, custom_message, etc.
+  structuredFields       String   // JSON snapshot of structured fields
+  note                   String?
+  subject                String
+  recipient              String
+  recipientChangedReason String?
+  locale                 String   @default("en")
+  attachments            String   @default("[]") // JSON metadata only: [{ name, type, size, storageKey }]
+  linkedStatusChange     String?
+  copyToAdmin            Boolean  @default(false)
+  isTest                 Boolean  @default(false)
+  renderedHtmlHash       String
+  renderedHtml           String
+  status                 String   @default("QUEUED") // QUEUED, SENT, DELIVERED, BOUNCED, COMPLAINED, FAILED, SKIPPED
+  resendEmailId          String?
+  attempts               Int      @default(1)
+  lastError              String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([orderId, createdAt])
+  @@index([adminUserId, createdAt])
+}
+
+model OrderShipment {
+  id                String   @id @default(cuid())
+  orderId           String
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  carrier           String
+  trackingNumber    String?
+  trackingUrl       String?
+  shippedAt         String?
+  estimatedDelivery String?
+  itemsJson         String   @default("[]") // JSON array of shipped line items
+  pickupLocation    String?
+  pickupHours       String?
+  delayReason       String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([orderId, createdAt])
+}
+
+model OrderUpdatePreview {
+  id               String    @id @default(cuid())
+  orderId          String
+  updateKey        String
+  adminUserId      String
+  type             String
+  subtype          String
+  payloadJson      String
+  renderedHtml     String
+  renderedText     String
+  renderedHtmlHash String
+  attachmentsJson  String    @default("[]")
+  expiresAt        DateTime
+  consumedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([orderId, expiresAt])
 }

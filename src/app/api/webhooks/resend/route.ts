@@ -66,16 +66,51 @@ export async function POST(request: Request) {
     const mappedStatus = EVENT_TO_STATUS[type];
 
     if (resendId && mappedStatus) {
-      await (prisma as any).emailLog.updateMany({
-        where: { resendId },
-        data: {
-          status: mappedStatus,
-          lastError:
-            mappedStatus === 'BOUNCED' || mappedStatus === 'FAILED'
-              ? String(event?.data?.bounce?.message || type).slice(0, 500)
-              : undefined,
-        },
-      });
+      const bounceMessage =
+        mappedStatus === 'BOUNCED' || mappedStatus === 'FAILED'
+          ? String(event?.data?.bounce?.message || type).slice(0, 500)
+          : undefined;
+
+      await Promise.all([
+        (prisma as any).emailLog.updateMany({
+          where: { resendId },
+          data: {
+            status: mappedStatus,
+            lastError: bounceMessage,
+          },
+        }),
+        (prisma as any).orderUpdate.updateMany({
+          where: { resendEmailId: resendId },
+          data: {
+            status: mappedStatus,
+            lastError: bounceMessage,
+          },
+        }),
+      ]);
+
+      // On hard bounce, flag the order's email so admins are alerted before emailing again
+      if (mappedStatus === 'BOUNCED') {
+        const [matchingLog, matchingUpdate] = await Promise.all([
+          (prisma as any).emailLog.findFirst({
+            where: { resendId, recipientRole: 'customer' },
+            select: { orderId: true },
+          }),
+          (prisma as any).orderUpdate.findFirst({
+            where: { resendEmailId: resendId, isTest: false },
+            select: { orderId: true },
+          }),
+        ]);
+        const targetOrderId = matchingUpdate?.orderId || matchingLog?.orderId;
+        if (targetOrderId) {
+          await prisma.order.update({
+            where: { id: targetOrderId },
+            data: {
+              emailBounced: true,
+              emailBounceReason: bounceMessage || 'Hard bounce reported by mail provider',
+            },
+          });
+        }
+      }
     }
 
     return NextResponse.json({ received: true });

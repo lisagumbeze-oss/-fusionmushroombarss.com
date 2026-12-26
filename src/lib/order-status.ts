@@ -49,6 +49,22 @@ export interface UpdateOrderStatusOptions {
   trackingNumber?: string;
   trackingUrl?: string;
   forceResend?: boolean;
+  /**
+   * 'auto' (default): sends the standard automatic customer status email.
+   * 'linked-update': suppresses the automatic status email because an admin manual update
+   *   email is serving as the single customer email for this status transition.
+   */
+  emailMode?: 'auto' | 'linked-update';
+  linkedUpdateId?: string;
+}
+
+export function getCanonicalStatusEmailKey(orderId: string, status: OrderStatus | string): string {
+  return `${orderId}:${status.trim().toLowerCase()}:customer`;
+}
+
+export function getAllowedNextStatuses(from: string): OrderStatus[] {
+  const f = from.toUpperCase() as OrderStatus;
+  return ALLOWED_TRANSITIONS[f] || [];
 }
 
 /**
@@ -113,7 +129,12 @@ export async function updateOrderStatus(
   });
 
   // Dispatch CUSTOMER-ONLY email for all post-creation status changes
-  if (newStatus !== 'PENDING' && updated.customerEmail) {
+  // unless suppressed by a linked manual admin order update (prevents double emails).
+  if (
+    options.emailMode !== 'linked-update' &&
+    newStatus !== 'PENDING' &&
+    updated.customerEmail
+  ) {
     const customerStatus = newStatus as CustomerOrderStatus;
     const html = await renderEmail(
       OrderStatusEmail({
@@ -137,7 +158,7 @@ export async function updateOrderStatus(
     );
 
     await sendIdempotentEmail({
-      idempotencyKey: `${updated.id}:${newStatus.toLowerCase()}:customer`,
+      idempotencyKey: getCanonicalStatusEmailKey(updated.id, newStatus),
       orderId: updated.id,
       eventType: newStatus.toLowerCase(),
       recipientRole: 'customer',
@@ -151,5 +172,11 @@ export async function updateOrderStatus(
     });
   }
 
-  return { ok: true as const, order: updated, status: newStatus };
+  return {
+    ok: true as const,
+    order: updated,
+    status: newStatus,
+    canonicalEmailKey: getCanonicalStatusEmailKey(updated.id, newStatus),
+    automaticEmailSuppressed: options.emailMode === 'linked-update',
+  };
 }

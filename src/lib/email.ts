@@ -76,6 +76,12 @@ export async function renderEmail(component: ReactElement) {
     return render(component);
 }
 
+export interface EmailAttachment {
+    filename: string;
+    content: Buffer | string;
+    contentType?: string;
+}
+
 export async function sendEmail(options: {
     from: string;
     to: string | string[];
@@ -84,6 +90,7 @@ export async function sendEmail(options: {
     text?: string;
     replyTo?: string;
     idempotencyKey?: string;
+    attachments?: EmailAttachment[];
 }) {
     if (!isEmailEnabled()) {
         return { skipped: true as const, disabled: true as const };
@@ -112,6 +119,11 @@ export async function sendEmail(options: {
             html: options.html,
             text: options.text || htmlToPlainText(options.html),
             replyTo: options.replyTo,
+            attachments: options.attachments?.map((a) => ({
+                filename: a.filename,
+                content: a.content,
+                contentType: a.contentType,
+            })),
         },
         options.idempotencyKey ? { idempotencyKey: options.idempotencyKey } : undefined,
     );
@@ -135,6 +147,8 @@ export async function sendIdempotentEmail(params: {
     template: string;
     subject: string;
     html: string;
+    text?: string;
+    attachments?: EmailAttachment[];
     forceResend?: boolean;
 }) {
     const toList = Array.isArray(params.to) ? params.to : [params.to];
@@ -171,6 +185,8 @@ export async function sendIdempotentEmail(params: {
                 replyTo: params.replyTo,
                 subject: params.subject,
                 html: params.html,
+                text: params.text,
+                attachments: params.attachments,
                 idempotencyKey: key,
             });
 

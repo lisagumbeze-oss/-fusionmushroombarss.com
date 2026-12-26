@@ -1,24 +1,58 @@
 'use client';
-import { useState } from 'react';
-import { Search, X, Eye, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Search, X, Eye, Trash2, Mail } from 'lucide-react';
 import styles from '../admin.module.css';
-
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
+import OrderUpdateComposer from './OrderUpdateComposer';
+import OrderCommunicationsPanel from './OrderCommunicationsPanel';
 
 export default function OrdersTable({ 
     orders, 
     updateStatusAction,
-    deleteOrderAction
+    deleteOrderAction,
+    orderUpdatesEnabled = true,
 }: { 
     orders: any[], 
     updateStatusAction: (formData: FormData) => void,
-    deleteOrderAction: (formData: FormData) => void
+    deleteOrderAction: (formData: FormData) => void,
+    orderUpdatesEnabled?: boolean,
 }) {
+    const router = useRouter();
     const searchParams = useSearchParams();
     const initialEmail = searchParams.get('email') || '';
     const [searchTerm, setSearchTerm] = useState(initialEmail);
     const [statusFilter, setStatusFilter] = useState('ALL');
     const [selectedOrder, setSelectedOrder] = useState<any>(null);
+
+    // Order communications & composer state
+    const [commsData, setCommsData] = useState<any>(null);
+    const [commsLoading, setCommsLoading] = useState(false);
+    const [composerOpen, setComposerOpen] = useState(false);
+
+    const loadOrderComms = useCallback(async (orderId: string) => {
+        if (!orderUpdatesEnabled) return;
+        setCommsLoading(true);
+        try {
+            const res = await fetch(`/api/admin/orders/${orderId}/updates`);
+            if (res.ok) {
+                const data = await res.json();
+                setCommsData(data);
+            }
+        } catch {
+            // Keep drawer usable even if comms fetch fails
+        } finally {
+            setCommsLoading(false);
+        }
+    }, [orderUpdatesEnabled]);
+
+    useEffect(() => {
+        if (selectedOrder?.id) {
+            loadOrderComms(selectedOrder.id);
+        } else {
+            setCommsData(null);
+            setComposerOpen(false);
+        }
+    }, [selectedOrder?.id, loadOrderComms]);
 
     const filteredOrders = orders.filter(order => {
         const matchesSearch = order.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -30,6 +64,11 @@ export default function OrdersTable({
         return matchesSearch && matchesStatus;
     });
 
+    const openOrderAndComposer = (order: any) => {
+        setSelectedOrder(order);
+        setComposerOpen(true);
+    };
+
     return (
         <section className={styles.card}>
             <div className={styles.cardHeader} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '1.5rem' }}>
@@ -39,8 +78,8 @@ export default function OrdersTable({
                 </div>
                 
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: '1rem' }}>
-                    <div style={{ display: 'flex', gap: '0.5rem' }}>
-                        {['ALL', 'PENDING', 'PROCESSING', 'COMPLETED', 'CANCELLED'].map(status => (
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        {['ALL', 'PENDING', 'PAID', 'PROCESSING', 'SHIPPED', 'COMPLETED', 'CANCELLED'].map(status => (
                             <button
                                 key={status}
                                 onClick={() => setStatusFilter(status)}
@@ -113,6 +152,15 @@ export default function OrdersTable({
                                             >
                                                 <Eye size={16} />
                                             </button>
+                                            {orderUpdatesEnabled && (
+                                                <button
+                                                    onClick={() => openOrderAndComposer(order)}
+                                                    style={{ padding: '0.5rem', background: 'rgba(168,85,247,0.2)', border: '1px solid rgba(168,85,247,0.4)', borderRadius: '4px', cursor: 'pointer', color: '#e9d5ff' }}
+                                                    title="Send update to customer"
+                                                >
+                                                    <Mail size={16} />
+                                                </button>
+                                            )}
                                             <form action={(formData) => {
                                                 if (confirm('Permanently delete this order?')) {
                                                     deleteOrderAction(formData);
@@ -136,41 +184,71 @@ export default function OrdersTable({
                 )}
             </div>
 
-            {/* Slide-out Modal */}
+            {/* Slide-out Order Detail Drawer */}
             {selectedOrder && (
                 <>
-                    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 90 }} onClick={() => setSelectedOrder(null)} />
+                    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: 90 }} onClick={() => setSelectedOrder(null)} />
                     <div style={{ 
-                        position: 'fixed', right: 0, top: 0, bottom: 0, width: '400px', maxWidth: '100%', 
+                        position: 'fixed', right: 0, top: 0, bottom: 0, width: '560px', maxWidth: '100%', 
                         background: '#111', borderLeft: '1px solid rgba(255,255,255,0.1)', zIndex: 100, 
-                        padding: '2rem', overflowY: 'auto', display: 'flex', flexDirection: 'column' 
+                        padding: '1.75rem', overflowY: 'auto', display: 'flex', flexDirection: 'column' 
                     }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                            <h2 style={{ fontSize: '1.25rem', margin: 0 }}>Order Detail</h2>
-                            <button onClick={() => setSelectedOrder(null)} style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer' }}>
-                                <X size={24} />
-                            </button>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', gap: '0.75rem', flexWrap: 'wrap' }}>
+                            <div>
+                                <h2 style={{ fontSize: '1.25rem', margin: 0 }}>
+                                    Order #{selectedOrder.id.slice(-6).toUpperCase()}
+                                </h2>
+                                <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                                    Status: {commsData?.order?.status || selectedOrder.status}
+                                </span>
+                            </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                {orderUpdatesEnabled && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setComposerOpen(true)}
+                                        style={{
+                                            padding: '0.55rem 0.95rem',
+                                            borderRadius: '8px',
+                                            background: '#a855f7',
+                                            border: 'none',
+                                            color: '#fff',
+                                            fontWeight: 700,
+                                            fontSize: '0.82rem',
+                                            cursor: 'pointer',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '0.45rem',
+                                        }}
+                                    >
+                                        <Mail size={15} /> Send update to customer
+                                    </button>
+                                )}
+                                <button onClick={() => setSelectedOrder(null)} style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer' }}>
+                                    <X size={24} />
+                                </button>
+                            </div>
                         </div>
 
-                        <div style={{ marginBottom: '1.5rem' }}>
-                            <h3 style={{ color: '#aaa', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Customer</h3>
-                            <p style={{ margin: '0.25rem 0' }}>{selectedOrder.customerName}</p>
-                            <p style={{ margin: '0.25rem 0', color: '#aaa' }}>{selectedOrder.customerEmail}</p>
-                            <p style={{ margin: '0.25rem 0', color: '#aaa' }}>{selectedOrder.customerPhone || 'N/A'}</p>
+                        <div style={{ marginBottom: '1.25rem' }}>
+                            <h3 style={{ color: '#aaa', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Customer</h3>
+                            <p style={{ margin: '0.2rem 0' }}>{selectedOrder.customerName}</p>
+                            <p style={{ margin: '0.2rem 0', color: '#aaa' }}>{selectedOrder.customerEmail}</p>
+                            <p style={{ margin: '0.2rem 0', color: '#aaa' }}>{selectedOrder.customerPhone || 'N/A'}</p>
                         </div>
 
-                        <div style={{ marginBottom: '1.5rem' }}>
-                            <h3 style={{ color: '#aaa', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Shipping Address</h3>
-                            <p style={{ margin: '0.25rem 0' }}>{selectedOrder.shippingAddress}</p>
+                        <div style={{ marginBottom: '1.25rem' }}>
+                            <h3 style={{ color: '#aaa', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Shipping Address</h3>
+                            <p style={{ margin: '0.2rem 0' }}>{selectedOrder.shippingAddress}</p>
                         </div>
 
-                        <div style={{ marginBottom: '1.5rem' }}>
-                            <h3 style={{ color: '#aaa', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Payment</h3>
-                            <p style={{ margin: '0.25rem 0' }}>Method: <strong>{selectedOrder.paymentMethod.name}</strong></p>
+                        <div style={{ marginBottom: '1.25rem' }}>
+                            <h3 style={{ color: '#aaa', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Payment</h3>
+                            <p style={{ margin: '0.2rem 0' }}>Method: <strong>{selectedOrder.paymentMethod?.name || 'Manual'}</strong></p>
                         </div>
 
-                        <div style={{ marginBottom: '1.5rem' }}>
-                            <h3 style={{ color: '#aaa', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Items</h3>
+                        <div style={{ marginBottom: '1.25rem' }}>
+                            <h3 style={{ color: '#aaa', fontSize: '0.85rem', marginBottom: '0.4rem' }}>Items</h3>
                             <div style={{ background: 'rgba(0,0,0,0.3)', padding: '1rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)' }}>
                                 {selectedOrder.items.map((item: any) => (
                                     <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontSize: '0.9rem' }}>
@@ -185,23 +263,66 @@ export default function OrdersTable({
                             </div>
                         </div>
 
-                        <div style={{ marginTop: 'auto', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1.5rem' }}>
-                            <h3 style={{ color: '#aaa', fontSize: '0.9rem', marginBottom: '1rem' }}>Update Status</h3>
+                        <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1.25rem' }}>
+                            <h3 style={{ color: '#aaa', fontSize: '0.85rem', marginBottom: '0.75rem' }}>Update Status</h3>
                             <form action={updateStatusAction} style={{ display: 'flex', gap: '0.5rem' }}>
                                 <input type="hidden" name="orderId" value={selectedOrder.id} />
-                                <select name="status" defaultValue={selectedOrder.status} className={styles.statusSelect} style={{ background: 'rgba(0,0,0,0.5)', color: 'white', padding: '0.75rem', border: '1px solid rgba(255,255,255,0.2)', flex: 1, borderRadius: '4px' }}>
+                                <select name="status" defaultValue={selectedOrder.status} className={styles.statusSelect} style={{ background: 'rgba(0,0,0,0.5)', color: 'white', padding: '0.7rem', border: '1px solid rgba(255,255,255,0.2)', flex: 1, borderRadius: '4px' }}>
                                     <option value="PENDING">Pending</option>
+                                    <option value="PAID">Paid</option>
                                     <option value="PROCESSING">Processing</option>
+                                    <option value="SHIPPED">Shipped</option>
+                                    <option value="DELIVERED">Delivered</option>
                                     <option value="COMPLETED">Completed</option>
                                     <option value="CANCELLED">Cancelled</option>
+                                    <option value="REFUNDED">Refunded</option>
+                                    <option value="PARTIALLY_REFUNDED">Partially Refunded</option>
                                 </select>
-                                <button type="submit" className={styles.updateBtn} style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '0.75rem 1rem', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
+                                <button type="submit" className={styles.updateBtn} style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '0.7rem 1rem', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
                                     Save
                                 </button>
                             </form>
                         </div>
+
+                        {/* Customer Communications Panel */}
+                        {orderUpdatesEnabled && (
+                            <OrderCommunicationsPanel
+                                orderId={selectedOrder.id}
+                                customerPhone={selectedOrder.customerPhone}
+                                emailBounced={commsData?.order?.emailBounced}
+                                emailBounceReason={commsData?.order?.emailBounceReason}
+                                shipments={commsData?.order?.shipments || []}
+                                awaitingCustomerNote={commsData?.order?.awaitingCustomerNote}
+                                timeline={commsData?.timeline || []}
+                                loading={commsLoading}
+                                onRefresh={() => loadOrderComms(selectedOrder.id)}
+                            />
+                        )}
                     </div>
                 </>
+            )}
+
+            {/* Admin Order Update Composer Modal */}
+            {composerOpen && selectedOrder && (
+                <OrderUpdateComposer
+                    order={commsData?.order || selectedOrder}
+                    allowedNextStatuses={commsData?.allowedNextStatuses || ['PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'COMPLETED', 'CANCELLED']}
+                    carriers={commsData?.carriers || [
+                        { id: 'usps', name: 'USPS', trackingUrlPattern: 'https://tools.usps.com/go/TrackConfirmAction?tLabels={tracking}' },
+                        { id: 'ups', name: 'UPS', trackingUrlPattern: 'https://www.ups.com/track?tracknum={tracking}' },
+                        { id: 'fedex', name: 'FedEx', trackingUrlPattern: 'https://www.fedex.com/fedextrack/?trknbr={tracking}' },
+                        { id: 'dhl', name: 'DHL Express', trackingUrlPattern: 'https://www.dhl.com/en/express/tracking.html?AWB={tracking}' },
+                        { id: 'other', name: 'Other Carrier', trackingUrlPattern: null },
+                    ]}
+                    paymentMethods={commsData?.paymentMethods || []}
+                    adminPermissions={commsData?.admin?.permissions || ['orders:email_customer', 'orders:confirm_payment']}
+                    adminEmail={commsData?.admin?.email || 'sales@fusionmushroombarss.com'}
+                    onClose={() => setComposerOpen(false)}
+                    onSent={() => {
+                        loadOrderComms(selectedOrder.id);
+                        router.refresh();
+                    }}
+                />
             )}
         </section>
     );

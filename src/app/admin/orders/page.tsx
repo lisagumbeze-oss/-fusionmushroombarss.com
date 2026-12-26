@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma';
 import styles from '../admin.module.css';
 import { revalidatePath } from 'next/cache';
 import { updateOrderStatus as transitionOrderStatus } from '@/lib/order-status';
+import { isAdminOrderUpdatesEnabled } from '@/lib/admin-auth';
 import OrdersTable from './OrdersTable';
 
 export const metadata = {
@@ -59,7 +60,8 @@ export default async function OrdersPage() {
                 <OrdersTable 
                     orders={orders} 
                     updateStatusAction={updateOrderStatus} 
-                    deleteOrderAction={deleteOrder} 
+                    deleteOrderAction={deleteOrder}
+                    orderUpdatesEnabled={isAdminOrderUpdatesEnabled()}
                 />
             )}
         </div>
