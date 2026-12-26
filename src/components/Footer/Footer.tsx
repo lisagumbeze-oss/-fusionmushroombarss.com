@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Footer.module.css';
 import LegalModal from '../Legal/LegalModal';
+import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 
 export default function Footer() {
     const [legalType, setLegalType] = useState<'terms' | 'privacy' | 'refund' | null>(null);
@@ -41,10 +42,19 @@ export default function Footer() {
                         <Image src="/images_transparent.png" alt="Fusion Shroom Bars Logo" width={180} height={45} />
                     </div>
                     <p>Official Fusion Shroom Bars. Gourmet psychedelic edibles infused with high-quality magic mushrooms.</p>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '1rem' }}>
+                        <WhatsAppButton
+                            type="general"
+                            location="footer"
+                            size="circle"
+                            ariaLabel="Chat with Fusion Shroom Bars on WhatsApp"
+                        />
+                    </div>
                 </div>
                 <div className={styles.column}>
                     <h4>QUICK LINKS</h4>
                     <Link href="/shop" className={styles.footerLink}>Shop Products</Link>
+                    <Link href="/wholesale" className={styles.footerLink}>Wholesale &amp; Bulk Orders</Link>
                     <Link href="/about" className={styles.footerLink}>About Us</Link>
                     <Link href="/blog" className={styles.footerLink}>Read the Blog</Link>
                     <Link href="/faq" className={styles.footerLink}>FAQ</Link>

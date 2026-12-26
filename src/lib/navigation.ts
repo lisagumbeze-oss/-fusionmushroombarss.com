@@ -53,6 +53,7 @@ export function buildMainNavigation(shopCategories: string[] = []): NavItem[] {
         ...categoryLinks,
       ],
     },
+    { label: 'Wholesale', href: '/wholesale' },
     {
       label: 'Learn',
       children: [

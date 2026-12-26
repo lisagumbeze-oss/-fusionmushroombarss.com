@@ -38,6 +38,7 @@ model Order {
   
   items           LineItem[]
   pointsEarned    Int      @default(0)
+  socialProofOptOut Boolean @default(false)
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -222,4 +223,46 @@ model NewsletterSubscriber {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model WholesaleInvoice {
+  id              String   @id @default(cuid())
+  invoiceNumber   String   @unique
+  token           String   @unique
+  status          String   @default("GENERATED") // GENERATED, EMAILED, CONVERTED, EXPIRED
+  currency        String   @default("USD")
+  itemsJson       String   // JSON snapshot of selected items, prices, tiers, attributes
+  totalUnits      Int
+  retailSubtotal  Float
+  tierSavings     Float
+  netSubtotal     Float
+  shippingAmount  Float?
+  grandTotal      Float
+  buyerName       String?
+  buyerCompany    String?
+  buyerEmail      String?
+  buyerPhone      String?
+  buyerAddress    String?
+  buyerTaxId      String?
+  buyerPoNumber   String?
+  buyerNotes      String?
+  notifyStore     Boolean  @default(false)
+  validUntil      DateTime
+  emailedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model WholesaleInquiry {
+  id                String   @id @default(cuid())
+  name              String
+  email             String
+  phone             String?
+  company           String?
+  productInterest   String?
+  estimatedQuantity String?
+  message           String
+  status            String   @default("NEW") // NEW, CONTACTED, CLOSED
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }

@@ -11,6 +11,7 @@ import { Reveal } from '@/components/Reveal';
 import ProductCard from '@/components/ProductCard/ProductCard';
 import DosageConcierge from '@/components/DosageConcierge/DosageConcierge';
 import BentoGrid from '@/components/BentoGrid/BentoGrid';
+import { WHOLESALE_CONFIG } from '@/lib/wholesale';
 
 export async function generateMetadata(): Promise<Metadata> {
     const fallback: Metadata = {
@@ -166,6 +167,74 @@ export default async function Home() {
 
             <section className={styles.bentoSection}>
                 <BentoGrid />
+            </section>
+
+            <section
+                style={{
+                    background: '#111315',
+                    color: '#ffffff',
+                    padding: '3.5rem 1.5rem',
+                    borderBlock: '1px solid rgba(255,255,255,0.08)',
+                }}
+            >
+                <div
+                    className="container"
+                    style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '1.5rem',
+                    }}
+                >
+                    <div style={{ maxWidth: '38rem' }}>
+                        <span
+                            style={{
+                                fontFamily: 'var(--font-label)',
+                                fontSize: '0.6875rem',
+                                letterSpacing: '0.2em',
+                                textTransform: 'uppercase',
+                                color: 'var(--primary-light)',
+                                display: 'block',
+                                marginBottom: '0.5rem',
+                            }}
+                        >
+                            Wholesale &amp; Bulk Orders
+                        </span>
+                        <h2
+                            style={{
+                                fontFamily: 'var(--font-heading)',
+                                fontSize: 'var(--text-h2)',
+                                color: '#ffffff',
+                                marginBottom: '0.5rem',
+                            }}
+                        >
+                            Save up to {WHOLESALE_CONFIG.topDiscountPercent}% per unit on bulk orders
+                        </h2>
+                        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem' }}>
+                            Mix and match {WHOLESALE_CONFIG.moq}+ units across any products. Download or email an instant PDF proforma invoice before checkout.
+                        </p>
+                    </div>
+                    <Link
+                        href="/wholesale"
+                        style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            padding: '0.95rem 1.75rem',
+                            background: 'var(--primary)',
+                            color: '#ffffff',
+                            borderRadius: '6px',
+                            fontWeight: 600,
+                            fontSize: '0.8125rem',
+                            letterSpacing: '0.06em',
+                            textTransform: 'uppercase',
+                        }}
+                    >
+                        Open wholesale builder
+                        <ArrowRight size={16} />
+                    </Link>
+                </div>
             </section>
 
             <section className={styles.seoSection}>

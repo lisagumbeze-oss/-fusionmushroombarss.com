@@ -3,6 +3,11 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 import { Product } from '@/types/product';
+import {
+  WHOLESALE_CONFIG,
+  WholesaleTier,
+  calculateWholesaleOrder,
+} from '@/lib/wholesale';
 
 export interface CartItem extends Product {
   quantity: number;
@@ -21,6 +26,8 @@ interface CartContextType {
   subtotal: number;
   discountAmount: number;
   bulkDiscountAmount: number;
+  appliedTier: WholesaleTier;
+  nextTier: { tier: WholesaleTier; unitsNeeded: number } | null;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -94,55 +101,42 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setAppliedCoupon(coupon);
   };
 
-  const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
-  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
-  
-  // Tiered Bulk Pricing Logic
-  let bulkDiscountAmount = 0;
-  if (settings?.bulk) {
-    const { tier1Qty, tier1Discount, tier2Qty, tier2Discount } = settings.bulk;
-    if (cartCount >= tier2Qty) {
-      bulkDiscountAmount = subtotal * tier2Discount;
-    } else if (cartCount >= tier1Qty) {
-      bulkDiscountAmount = subtotal * tier1Discount;
-    }
-  } else {
-    // Fallback if settings not loaded yet
-    if (cartCount >= 10) {
-      bulkDiscountAmount = subtotal * 0.20;
-    } else if (cartCount >= 5) {
-      bulkDiscountAmount = subtotal * 0.10;
-    }
-  }
+  const wholesaleSummary = calculateWholesaleOrder(
+    cart.map((item) => ({ product: item, quantity: item.quantity }))
+  );
+  const subtotal = wholesaleSummary.retailSubtotal;
+  const cartCount = wholesaleSummary.totalUnits;
+  const bulkDiscountAmount = wholesaleSummary.tierSavings;
 
   let couponDiscountAmount = 0;
-  if (appliedCoupon) {
+  if (appliedCoupon && (WHOLESALE_CONFIG.stackCouponsWithBulk || bulkDiscountAmount === 0)) {
+    const couponBase = Math.max(0, subtotal - bulkDiscountAmount);
     if (appliedCoupon.type === 'PERCENTAGE') {
-      // Coupon applies to the subtotal AFTER bulk discount or just the subtotal? 
-      // Usually it's stackable or applies to the subtotal. Let's make it stackable on subtotal.
-      couponDiscountAmount = subtotal * (appliedCoupon.discount / 100);
+      couponDiscountAmount = Number((couponBase * (appliedCoupon.discount / 100)).toFixed(2));
     } else {
       couponDiscountAmount = appliedCoupon.discount;
     }
   }
 
-  const discountAmount = bulkDiscountAmount + couponDiscountAmount;
-  const cartTotal = Math.max(0, subtotal - discountAmount);
+  const discountAmount = Number((bulkDiscountAmount + couponDiscountAmount).toFixed(2));
+  const cartTotal = Math.max(0, Number((subtotal - discountAmount).toFixed(2)));
 
   return (
-    <CartContext.Provider value={{ 
-      cart, 
-      addToCart, 
-      removeFromCart, 
-      updateQuantity, 
-      clearCart, 
+    <CartContext.Provider value={{
+      cart,
+      addToCart,
+      removeFromCart,
+      updateQuantity,
+      clearCart,
       applyCoupon,
       appliedCoupon,
-      cartCount, 
+      cartCount,
       cartTotal,
       subtotal,
       discountAmount,
-      bulkDiscountAmount
+      bulkDiscountAmount,
+      appliedTier: wholesaleSummary.appliedTier,
+      nextTier: wholesaleSummary.nextTier,
     }}>
       {children}
     </CartContext.Provider>

@@ -10,7 +10,8 @@ import { Product } from '@/types/product';
 import styles from './shop.module.css';
 import { Reveal } from '@/components/Reveal';
 import Link from 'next/link';
-import { CircleHelp, BookOpen, FlaskConical, Mail } from 'lucide-react';
+import { CircleHelp, BookOpen, FlaskConical, Mail, ArrowRight } from 'lucide-react';
+import { WHOLESALE_CONFIG } from '@/lib/wholesale';
 
 export async function generateMetadata(): Promise<Metadata> {
   const fallback: Metadata = {
@@ -161,6 +162,46 @@ export default async function Shop({
 
       {/* Shop content */}
       <div className={styles.shopContainer} id="products">
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+            padding: '1rem 1.25rem',
+            marginBottom: '1.5rem',
+            borderRadius: '10px',
+            background: '#111315',
+            color: '#ffffff',
+          }}
+        >
+          <div style={{ fontSize: '0.9rem' }}>
+            <strong style={{ color: 'var(--primary-light)' }}>Buying in bulk?</strong> Mix &amp;
+            match {WHOLESALE_CONFIG.moq}+ units and save up to{' '}
+            {WHOLESALE_CONFIG.topDiscountPercent}% per unit with instant proforma PDF invoices.
+          </div>
+          <Link
+            href="/wholesale"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              padding: '0.55rem 1rem',
+              background: 'var(--primary)',
+              color: '#ffffff',
+              borderRadius: '6px',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              minHeight: '38px',
+            }}
+          >
+            See wholesale pricing <ArrowRight size={14} />
+          </Link>
+        </div>
+
         <Reveal>
           <ShopFilters categories={categories as string[]} />
         </Reveal>

@@ -7,6 +7,7 @@ import { Star, Heart, ArrowRight } from 'lucide-react';
 import AddToCartButton from '@/components/AddToCartButton';
 import ProductWhatsAppButton from '@/components/ProductWhatsAppButton/ProductWhatsAppButton';
 import ProductStockStatus from '@/components/ProductStockStatus/ProductStockStatus';
+import { WHOLESALE_CONFIG } from '@/lib/wholesale';
 import { useWishlist } from '@/context/WishlistContext';
 import { motion } from 'framer-motion';
 import { useToast } from '@/context/ToastContext';
@@ -111,6 +112,19 @@ export default function ProductCard({ product, index = 0, variant = 'default' }:
           <h3 className={styles.title}>{product.name}</h3>
         </Link>
 
+        <div
+          style={{
+            fontFamily: 'var(--font-label)',
+            fontSize: '0.625rem',
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            color: 'var(--primary-dark)',
+            marginBottom: '0.35rem',
+          }}
+        >
+          Buy {WHOLESALE_CONFIG.moq}+ · Save up to {WHOLESALE_CONFIG.topDiscountPercent}%
+        </div>
+
         <div className={styles.priceRow}>
           <div className={styles.price}>
             {product.regularPrice && (
@@ -126,10 +140,11 @@ export default function ProductCard({ product, index = 0, variant = 'default' }:
             <div className={styles.actionRow}>
               <ProductWhatsAppButton
                 product={{
+                  id: product.id,
                   name: product.name,
                   slug: product.slug,
-                  price: product.price,
                 }}
+                location="product_card"
                 className={styles.whatsappBtn}
               />
               <AddToCartButton product={product} className={styles.cartBtn} />
@@ -141,10 +156,20 @@ export default function ProductCard({ product, index = 0, variant = 'default' }:
         )}
 
         {isFeatured && (
-          <Link href={`/shop/${product.slug}`} className={styles.featuredLink}>
-            View details
-            <ArrowRight size={14} />
-          </Link>
+          <div className={styles.featuredRow}>
+            <Link href={`/shop/${product.slug}`} className={styles.featuredLink}>
+              View details
+              <ArrowRight size={14} />
+            </Link>
+            <ProductWhatsAppButton
+              product={{
+                id: product.id,
+                name: product.name,
+                slug: product.slug,
+              }}
+              location="product_card_featured"
+            />
+          </div>
         )}
       </div>
     </motion.article>
