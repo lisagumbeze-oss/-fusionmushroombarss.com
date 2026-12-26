@@ -1,38 +1,38 @@
 {
-  "updatedAt": "2026-12-26T19:58:48.306Z",
+  "updatedAt": "2026-12-26T20:27:54.696Z",
   "weeks": 12,
   "entries": [
     {
       "week": 1,
-      "publishDate": "2026-12-28",
+      "publishDate": "2026-12-26",
       "title": "Complete Buying Guide: Fusion Mushroom Bars",
       "primaryKeyword": "fusion mushroom bars",
       "contentType": "buying-guide",
       "targetPage": "/",
-      "status": "scheduled",
-      "url": null,
+      "status": "published",
+      "url": "/blog/fusion-mushroom-bars-buying-guide",
       "quarantineReason": null
     },
     {
       "week": 1,
-      "publishDate": "2026-12-30",
+      "publishDate": "2026-12-26",
       "title": "How to Choose & Use: Fusion Mushroom Bar",
       "primaryKeyword": "fusion mushroom bars",
       "contentType": "how-to",
       "targetPage": "/",
-      "status": "scheduled",
-      "url": null,
+      "status": "published",
+      "url": "/blog/fusion-mushroom-bar-how-to",
       "quarantineReason": null
     },
     {
       "week": 1,
-      "publishDate": "2027-01-01",
+      "publishDate": "2026-12-26",
       "title": "Comparison & Quality Standards: Fusion Bars Mushroom",
       "primaryKeyword": "fusion mushroom bars",
       "contentType": "comparison",
       "targetPage": "/",
-      "status": "scheduled",
-      "url": null,
+      "status": "published",
+      "url": "/blog/fusion-bars-mushroom-comparison",
       "quarantineReason": null
     },
     {

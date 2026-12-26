@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T19:58:48.279Z",
+  "updatedAt": "2026-12-26T20:27:54.600Z",
   "mode": "provided",
   "keywordsHash": "82f11e7d395e9adc",
   "totalTopics": 51,
@@ -19,9 +19,9 @@
       "slug": "fusion-mushroom-bars-buying-guide",
       "targetPage": "/",
       "priority": 1,
-      "status": "scheduled",
-      "publishAt": "2026-12-28",
-      "url": null,
+      "status": "published",
+      "publishAt": "2026-12-26",
+      "url": "/blog/fusion-mushroom-bars-buying-guide",
       "quarantineReason": null
     },
     {
@@ -39,9 +39,9 @@
       "slug": "fusion-mushroom-bar-how-to",
       "targetPage": "/",
       "priority": 1,
-      "status": "scheduled",
-      "publishAt": "2026-12-30",
-      "url": null,
+      "status": "published",
+      "publishAt": "2026-12-26",
+      "url": "/blog/fusion-mushroom-bar-how-to",
       "quarantineReason": null
     },
     {
@@ -59,9 +59,9 @@
       "slug": "fusion-bars-mushroom-comparison",
       "targetPage": "/",
       "priority": 1,
-      "status": "scheduled",
-      "publishAt": "2027-01-01",
-      "url": null,
+      "status": "published",
+      "publishAt": "2026-12-26",
+      "url": "/blog/fusion-bars-mushroom-comparison",
       "quarantineReason": null
     },
     {
