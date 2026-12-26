@@ -76,6 +76,7 @@ export default function CheckoutForm({
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState('');
+  const [socialProofOptOut, setSocialProofOptOut] = useState(false);
   const [region, setRegion] = useState<'LOCAL' | 'INTERNATIONAL'>('LOCAL');
   const [shippingOption, setShippingOption] = useState<{ id: string; name: string; price: number } | null>(null);
 
@@ -211,6 +212,7 @@ export default function CheckoutForm({
       shippingPrice: shippingOption!.price,
       totalAmount: total,
       paymentMethodId: selectedMethod,
+      socialProofOptOut,
       items: cart.map((item) => ({
         productId: item.id,
         productName: item.name,
@@ -606,6 +608,26 @@ export default function CheckoutForm({
                     </p>
                   </div>
                 )}
+
+                <label
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.6rem',
+                    marginTop: '1rem',
+                    fontSize: '0.85rem',
+                    color: 'var(--foreground-muted, #4b515c)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={socialProofOptOut}
+                    onChange={(e) => setSocialProofOptOut(e.target.checked)}
+                    style={{ marginTop: '0.2rem', accentColor: 'var(--primary, #9a6b32)' }}
+                  />
+                  <span>Do not include my purchase in public recent-order notices</span>
+                </label>
 
               </div>
             )}

@@ -1,39 +1,67 @@
+/* Positioned directly to the left of, and adjacent to, the BackToTop button */
 .button {
   position: fixed;
-  left: var(--floating-widget-left);
-  bottom: var(--floating-widget-bottom);
-  width: var(--chat-bubble-size);
-  height: var(--chat-bubble-size);
+  right: calc(
+    var(--floating-widget-right) +
+      (var(--chat-bubble-size) - var(--back-to-top-size)) / 2 +
+      var(--back-to-top-size) +
+      var(--floating-widget-gap)
+  );
+  bottom: calc(
+    var(--floating-widget-bottom) + var(--chat-bubble-size) + var(--floating-widget-gap)
+  );
+  width: var(--back-to-top-size);
+  height: var(--back-to-top-size);
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
-  border: var(--floating-btn-border);
-  background: var(--floating-btn-gradient);
-  color: var(--on-primary);
+  border: 1px solid #0e7367;
+  background: #128c7e;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9000;
   box-shadow: var(--floating-btn-shadow);
+  text-decoration: none;
   transition:
-    transform 0.3s var(--ease-out-expo, cubic-bezier(0.23, 1, 0.32, 1)),
-    box-shadow 0.3s ease;
-  min-width: unset;
-  min-height: unset;
+    transform 0.25s var(--ease-out-expo, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
 }
 
 .button:hover {
-  opacity: 1;
+  background: #0e7367;
   transform: translateY(-3px) scale(1.05);
   box-shadow: var(--floating-btn-shadow-hover);
 }
 
+.button:focus-visible {
+  outline: 2px solid #0e7367;
+  outline-offset: 2px;
+}
+
 .icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--on-primary);
+  width: 1.35rem;
+  height: 1.35rem;
+  color: #ffffff;
+  display: block;
 }
 
 @media (max-width: 768px) {
   .button {
-    bottom: var(--floating-widget-bottom-mobile);
+    bottom: calc(
+      var(--floating-widget-bottom-mobile) + var(--chat-bubble-size) + var(--floating-widget-gap)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
   }
 }

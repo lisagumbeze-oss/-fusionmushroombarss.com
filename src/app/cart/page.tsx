@@ -8,6 +8,7 @@ import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { Reveal } from '@/components/Reveal';
 import PaymentMethodIcon from '@/components/checkout/PaymentMethodIcon';
+import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 import { Trash2, ShoppingBag, Loader2, ArrowRight, CircleHelp, BookOpen } from 'lucide-react';
 
 export default function CartPage() {
@@ -275,6 +276,34 @@ export default function CartPage() {
                                     Proceed to checkout
                                     <ArrowRight size={18} />
                                 </Link>
+
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        gap: '0.75rem',
+                                        marginTop: '0.85rem',
+                                        padding: '0.65rem 0.85rem',
+                                        borderRadius: '10px',
+                                        background: 'var(--surface, #f7f7f5)',
+                                        border: '1px solid var(--surface-border, rgba(17, 19, 21, 0.08))',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '0.85rem', color: 'var(--foreground-muted, #4b515c)' }}>
+                                        Need help with your cart?
+                                    </span>
+                                    <WhatsAppButton
+                                        type="cart"
+                                        location="cart"
+                                        cartItems={cart.map((item) => ({
+                                            slug: item.slug,
+                                            id: item.id,
+                                            quantity: item.quantity,
+                                        }))}
+                                        size="compact"
+                                    />
+                                </div>
 
                                 <div className={styles.secureCheckout}>
                                     <span>Secure checkout</span>

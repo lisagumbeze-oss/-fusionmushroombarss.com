@@ -17,6 +17,8 @@ import BackToTop from "@/components/BackToTop/BackToTop";
 import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 import WhatsAppFloat from "@/components/WhatsAppFloat/WhatsAppFloat";
 import SmartsuppPosition from "@/components/SmartsuppPosition/SmartsuppPosition";
+import { WhatsAppProvider } from "@/context/WhatsAppContext";
+import { isWhatsAppEnabled } from "@/lib/whatsapp-server";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fusionmushroombarss.com"),
@@ -108,6 +110,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const whatsappEnabled = isWhatsAppEnabled();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -126,20 +130,22 @@ export default function RootLayout({
           <ScrollToTop />
         </Suspense>
         <GoogleAnalytics ga_id="G-403953413" />
-        <ToastProvider>
-          <WishlistProvider>
-            <RecentlyViewedProvider>
-              <CartProvider>
-                <LayoutWrapper>
-                  {children}
-                </LayoutWrapper>
-              </CartProvider>
-            </RecentlyViewedProvider>
-          </WishlistProvider>
-        </ToastProvider>
-        
-        <BackToTop />
-        <WhatsAppFloat />
+        <WhatsAppProvider enabled={whatsappEnabled}>
+          <ToastProvider>
+            <WishlistProvider>
+              <RecentlyViewedProvider>
+                <CartProvider>
+                  <LayoutWrapper>
+                    {children}
+                  </LayoutWrapper>
+                </CartProvider>
+              </RecentlyViewedProvider>
+            </WishlistProvider>
+          </ToastProvider>
+          
+          <BackToTop />
+          <WhatsAppFloat />
+        </WhatsAppProvider>
         <SmartsuppPosition />
         
         {/* Smartsupp Live Chat script */}

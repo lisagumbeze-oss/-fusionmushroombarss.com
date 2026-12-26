@@ -6,6 +6,7 @@ import { useCart } from '@/context/CartContext';
 import styles from './CartDropdown.module.css';
 import Image from 'next/image';
 import { ShoppingCart, X, Trash2 } from 'lucide-react';
+import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 
 export default function CartDropdown() {
   const { cart, cartCount, cartTotal, removeFromCart, updateQuantity } = useCart();
@@ -91,6 +92,31 @@ export default function CartDropdown() {
                 <Link href="/checkout" onClick={() => setIsOpen(false)} className={`${styles.checkoutBtn} premium-gradient`}>
                   CHECKOUT
                 </Link>
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                  marginTop: '0.65rem',
+                  paddingTop: '0.65rem',
+                  borderTop: '1px solid var(--surface-border, rgba(17, 19, 21, 0.08))',
+                }}
+              >
+                <span style={{ fontSize: '0.8rem', color: 'var(--foreground-muted, #4b515c)' }}>
+                  Need help?
+                </span>
+                <WhatsAppButton
+                  type="cart"
+                  location="mini_cart"
+                  cartItems={cart.map((item) => ({
+                    slug: item.slug,
+                    id: item.id,
+                    quantity: item.quantity,
+                  }))}
+                  size="compact"
+                />
               </div>
             </div>
           )}

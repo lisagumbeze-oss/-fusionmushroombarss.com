@@ -6,6 +6,8 @@ import { FAQAccordion } from '@/components/FAQAccordion';
 import { Reveal } from '@/components/Reveal';
 import Link from 'next/link';
 import { ArrowRight, Mail, ShoppingBag, BookOpen, FlaskConical } from 'lucide-react';
+import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
+import { isWhatsAppEnabled } from '@/lib/whatsapp-server';
 
 export async function generateMetadata(): Promise<Metadata> {
     const fallback: Metadata = {
@@ -147,10 +149,19 @@ export default function FAQPage() {
                             Our support team is available around the clock. Reach out anytime
                             or explore more resources below.
                         </p>
-                        <Link href="/contact" className={`${styles.heroCta} btn-shine`}>
-                            Contact us 24/7
-                            <ArrowRight size={18} />
-                        </Link>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                            <Link href="/contact" className={`${styles.heroCta} btn-shine`}>
+                                Contact us 24/7
+                                <ArrowRight size={18} />
+                            </Link>
+                            <WhatsAppButton
+                                type="general"
+                                location="faq"
+                                size="circle"
+                                enabledOverride={isWhatsAppEnabled()}
+                                ariaLabel="Ask a question on WhatsApp"
+                            />
+                        </div>
                     </Reveal>
                     <Reveal delay={0.2}>
                         <div className={styles.crossLinks}>

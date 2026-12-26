@@ -6,6 +6,7 @@ import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import MobileBottomNav from "@/components/MobileBottomNav/MobileBottomNav";
 import ScrollProgress from "@/components/ScrollProgress";
+import SocialProof from "@/components/SocialProof/SocialProof";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -23,6 +24,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
         <main key={pathname} className="route-enter">{children}</main>
         <Footer />
         <MobileBottomNav />
+        <SocialProof />
       </LazyMotion>
     </MotionConfig>
   );

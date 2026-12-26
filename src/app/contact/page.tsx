@@ -4,6 +4,7 @@ import React from 'react';
 import styles from './page.module.css';
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
+import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 import {
     Mail,
     MapPin,
@@ -166,6 +167,22 @@ export default function ContactPage() {
                                     </Reveal>
                                 );
                             })}
+                            <Reveal delay={0.3}>
+                                <div className={styles.infoCard}>
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+                                        <div>
+                                            <h3>Instant chat</h3>
+                                            <p>Message our team directly on WhatsApp</p>
+                                        </div>
+                                        <WhatsAppButton
+                                            type="general"
+                                            location="contact"
+                                            size="circle"
+                                            ariaLabel="Chat with us on WhatsApp"
+                                        />
+                                    </div>
+                                </div>
+                            </Reveal>
                         </div>
 
                         <Reveal delay={0.2}>

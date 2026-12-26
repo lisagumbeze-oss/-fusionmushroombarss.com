@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma';
+import { signOrderToken } from '@/lib/whatsapp-server';
 import OrderSuccessClient from './OrderSuccessClient';
 
 export const dynamic = 'force-dynamic';
@@ -22,9 +23,12 @@ export default async function OrderSuccessPage({
       })
     : null;
 
+  const orderToken = order ? signOrderToken(order.id) : null;
+
   return (
     <OrderSuccessClient
       orderId={orderId}
+      orderToken={orderToken}
       paymentMethod={order?.paymentMethod ?? null}
       totalAmount={order?.totalAmount}
       status={order?.status}
