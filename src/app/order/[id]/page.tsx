@@ -1,8 +1,17 @@
 export const dynamic = 'force-dynamic';
 
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
 import { verifyOrderViewToken } from '@/lib/order-updates';
+
+export const metadata: Metadata = {
+  title: 'Order Status | Official Fusion Mushroom Bars',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function CustomerOrderViewPage({
   params,

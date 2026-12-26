@@ -84,6 +84,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://fusionmushroombarss.com',
+    types: {
+      'application/rss+xml': 'https://fusionmushroombarss.com/blog/rss.xml',
+    },
   },
 };
 

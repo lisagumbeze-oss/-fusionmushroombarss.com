@@ -117,8 +117,35 @@ export default async function Shop({
     { value: '48h', label: 'Dispatch' },
   ];
 
+  const shopPageJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://fusionmushroombarss.com/shop#webpage',
+        url: 'https://fusionmushroombarss.com/shop',
+        name: 'Shop Official Fusion Mushroom Bars',
+        description:
+          'Explore authentic lab-tested Fusion Mushroom Chocolate Bars, Neau Tropics, gummies, and vapes.',
+        isPartOf: { '@id': 'https://fusionmushroombarss.com/#website' },
+        about: { '@id': 'https://fusionmushroombarss.com/#store' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fusionmushroombarss.com' },
+          { '@type': 'ListItem', position: 2, name: 'Shop', item: 'https://fusionmushroombarss.com/shop' },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className={styles.shopPage}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(shopPageJsonLd) }}
+      />
       {/* Editorial Hero */}
       <section className={styles.editorialHero}>
         <div className={`grain-overlay ${styles.heroGrain}`} aria-hidden />

@@ -79,9 +79,34 @@ const CROSS_LINKS = [
     { href: '/contact', icon: Mail, label: 'Contact us' },
 ];
 
+const aboutPageJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'AboutPage',
+            '@id': 'https://fusionmushroombarss.com/about#webpage',
+            url: 'https://fusionmushroombarss.com/about',
+            name: 'About Official Fusion Mushroom Bars',
+            isPartOf: { '@id': 'https://fusionmushroombarss.com/#website' },
+            about: { '@id': 'https://fusionmushroombarss.com/#organization' },
+        },
+        {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fusionmushroombarss.com' },
+                { '@type': 'ListItem', position: 2, name: 'About', item: 'https://fusionmushroombarss.com/about' },
+            ],
+        },
+    ],
+};
+
 export default function AboutPage() {
     return (
         <div className={styles.aboutPage}>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageJsonLd) }}
+            />
             {/* Editorial Hero */}
             <section className={styles.editorialHero}>
                 <div className={`grain-overlay ${styles.heroGrain}`} aria-hidden />

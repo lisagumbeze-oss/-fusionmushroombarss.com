@@ -6,6 +6,10 @@ const SHARED_DISALLOW = [
   '/api/',
   '/checkout/',
   '/checkout',
+  '/cart',
+  '/wishlist',
+  '/order/',
+  '/debug-blog',
   '/go/whatsapp',
   '/private/',
 ];
