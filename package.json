@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prices:dry-run": "node scripts/price-cut.js dry-run",
+    "prices:apply": "node scripts/price-cut.js apply",
+    "prices:rollback": "node scripts/price-cut.js rollback"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",

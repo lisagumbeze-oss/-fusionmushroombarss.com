@@ -1,0 +1,25 @@
+{
+  "mode": "permanent",
+  "minPercent": 10,
+  "maxPercent": 15,
+  "stepPercent": 0.5,
+  "distribution": "uniform",
+  "seed": "fusion-cut-2026-12-26-a7f3e9b2",
+  "marginFloorPercent": 10,
+  "rounding": {
+    "strategy": "preserveEnding",
+    "endings": [".99", ".00"],
+    "increment": 0
+  },
+  "onSaleProducts": "adjustBoth",
+  "groupBy": "familyKey",
+  "excludeCategories": [],
+  "excludeProducts": [],
+  "minimumPrice": 1,
+  "showPriceDropBadge": false,
+  "showStrikethrough": false,
+  "scheduled": {
+    "start": null,
+    "end": null
+  }
+}
