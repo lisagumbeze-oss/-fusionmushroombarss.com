@@ -1,10 +1,8 @@
 .button {
   position: fixed;
-  right: calc(
-    var(--floating-widget-right) + (var(--chat-bubble-size) - var(--back-to-top-size)) / 2
-  );
+  left: var(--floating-widget-left);
   bottom: calc(
-    var(--floating-widget-bottom) + var(--chat-bubble-size) + var(--floating-widget-gap)
+    var(--floating-widget-bottom) + var(--back-to-top-size) + var(--floating-widget-gap)
   );
   width: var(--back-to-top-size);
   height: var(--back-to-top-size);
@@ -46,7 +44,7 @@
 @media (max-width: 768px) {
   .button {
     bottom: calc(
-      var(--floating-widget-bottom-mobile) + var(--chat-bubble-size) + var(--floating-widget-gap)
+      var(--floating-widget-bottom-mobile) + var(--back-to-top-size) + var(--floating-widget-gap)
     );
   }
 }

@@ -1,6 +1,6 @@
 const MOBILE_BOTTOM_NAV_FALLBACK = 65;
-const MOBILE_WIDGET_GAP = 12;
-const MOBILE_EXTRA_BUFFER = 16;
+const MOBILE_WIDGET_GAP = 16;
+const MOBILE_EXTRA_BUFFER = 20;
 
 function getSafeAreaInsetBottom(): number {
   if (typeof document === 'undefined') return 0;

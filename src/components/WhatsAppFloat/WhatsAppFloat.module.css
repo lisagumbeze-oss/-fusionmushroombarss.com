@@ -1,15 +1,8 @@
-/* Positioned directly to the left of, and adjacent to, the BackToTop button */
+/* Positioned at bottom-left, neatly below BackToTop */
 .button {
   position: fixed;
-  right: calc(
-    var(--floating-widget-right) +
-      (var(--chat-bubble-size) - var(--back-to-top-size)) / 2 +
-      var(--back-to-top-size) +
-      var(--floating-widget-gap)
-  );
-  bottom: calc(
-    var(--floating-widget-bottom) + var(--chat-bubble-size) + var(--floating-widget-gap)
-  );
+  left: var(--floating-widget-left);
+  bottom: var(--floating-widget-bottom);
   width: var(--back-to-top-size);
   height: var(--back-to-top-size);
   min-width: 44px;
@@ -50,9 +43,7 @@
 
 @media (max-width: 768px) {
   .button {
-    bottom: calc(
-      var(--floating-widget-bottom-mobile) + var(--chat-bubble-size) + var(--floating-widget-gap)
-    );
+    bottom: var(--floating-widget-bottom-mobile);
   }
 }
 

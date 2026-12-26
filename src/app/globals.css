@@ -766,3 +766,14 @@ button:active:not(:disabled) {
   border-radius: 1rem;
   margin: 2.5rem 0;
 }
+
+/* Keep Smartsupp live chat cleanly above the mobile bottom navigation bar */
+@media (max-width: 768px) {
+  #chat-application,
+  #smartsupp-widget-container,
+  [id^="smartsupp-widget"] {
+    bottom: calc(
+      var(--mobile-bottom-nav-height, 65px) + env(safe-area-inset-bottom, 0px) + 18px
+    ) !important;
+  }
+}
