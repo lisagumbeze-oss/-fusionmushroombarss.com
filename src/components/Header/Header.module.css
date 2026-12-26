@@ -82,7 +82,7 @@
 .navLink:hover,
 .navLinkActive {
     color: var(--foreground);
-    background: rgba(155, 77, 255, 0.1);
+    background: var(--surface);
 }
 
 .navDropdown {
@@ -113,7 +113,7 @@
 .navDropdownOpen .navDropdownTrigger,
 .navDropdownActive .navDropdownTrigger {
     color: var(--foreground);
-    background: rgba(155, 77, 255, 0.1);
+    background: var(--surface);
 }
 
 .navDropdownChevron {
@@ -154,7 +154,7 @@
 
 .navDropdownLink:hover,
 .navDropdownLinkActive {
-    background: rgba(155, 77, 255, 0.14);
+    background: var(--surface);
 }
 
 .navDropdownLinkFeatured {
@@ -179,7 +179,7 @@
 
 .navDropdownLink:hover .navDropdownLinkLabel,
 .navDropdownLinkActive .navDropdownLinkLabel {
-    color: var(--on-primary);
+    color: var(--primary);
 }
 
 .actions {
@@ -267,25 +267,26 @@
 }
 
 .searchToggle:hover {
-    background: rgba(155, 77, 255, 0.12);
-    color: var(--primary-light);
+    background: var(--surface);
+    color: var(--primary);
 }
 
 .mobileMenuBtn {
     display: none;
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    background: #111315;
     color: var(--on-primary);
-    border: none;
+    border: 1px solid rgba(17, 19, 21, 0.12);
     cursor: pointer;
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 0.55rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 8px 20px rgba(155, 77, 255, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 4px 14px rgba(17, 19, 21, 0.14);
 }
 
 .mobileMenuBtn:hover {
+    background: var(--primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px rgba(155, 77, 255, 0.35);
+    box-shadow: 0 8px 20px rgba(17, 19, 21, 0.2);
 }
 
 .mobileNavBackdrop {
@@ -293,7 +294,7 @@
     position: fixed;
     inset: 0;
     top: 80px;
-    background: rgba(26, 16, 40, 0.35);
+    background: rgba(17, 19, 21, 0.35);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: none;
@@ -348,7 +349,7 @@
 }
 
 .mobileNavClose:hover {
-    background: rgba(155, 77, 255, 0.15);
+    background: var(--surface-hover);
 }
 
 .mobileNavList {
@@ -376,8 +377,8 @@
 
 .mobileNavLink:hover,
 .mobileNavLinkActive {
-    background: rgba(155, 77, 255, 0.12);
-    color: var(--primary-light);
+    background: var(--surface);
+    color: var(--primary);
 }
 
 .mobileNavSection {
@@ -405,7 +406,7 @@
 
 .mobileNavToggle:hover,
 .mobileNavToggleActive {
-    background: rgba(155, 77, 255, 0.08);
+    background: var(--surface);
 }
 
 .mobileNavChevron {
@@ -421,7 +422,7 @@
 .mobileSubmenu {
     overflow: hidden;
     padding: 0 0.5rem 0.5rem 1rem;
-    border-left: 2px solid rgba(155, 77, 255, 0.35);
+    border-left: 2px solid rgba(var(--primary-rgb), 0.35);
     margin-left: 1rem;
 }
 
@@ -436,7 +437,7 @@
 
 .mobileSubmenuLink:hover,
 .mobileSubmenuLinkActive {
-    background: rgba(155, 77, 255, 0.1);
+    background: var(--surface);
 }
 
 .mobileSubmenuLabel {

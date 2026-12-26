@@ -4,8 +4,8 @@
   "description": "Authentic Fusion Shroom Bars and Neau Tropics. Premium psilocybin-infused Belgian chocolate.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf6f2",
-  "theme_color": "#8668a3",
+  "background_color": "#ffffff",
+  "theme_color": "#111315",
   "icons": [
     {
       "src": "/logo.png",

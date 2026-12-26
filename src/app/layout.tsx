@@ -141,8 +141,8 @@ export default function RootLayout({
         <Script id="smartsupp-chat" strategy="afterInteractive">
           {`
             var _smartsupp = _smartsupp || {};
-            _smartsupp.key = '066c33c30d5a0cddcfb7a8750f96fe6b77709e72';
-            _smartsupp.color = '#8668a3';
+            _smartsupp.key = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
+            _smartsupp.color = '#111315';
             if (window.matchMedia('(max-width: 768px)').matches) {
               var nav = 65;
               var gap = 12;

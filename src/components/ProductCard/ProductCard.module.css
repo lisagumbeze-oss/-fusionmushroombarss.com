@@ -1,9 +1,9 @@
 .productCard {
-  background: var(--surface);
+  background: var(--background-elevated);
   border: 1px solid var(--surface-border);
-  border-radius: 20px;
+  border-radius: 14px;
   overflow: hidden;
-  transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -16,8 +16,8 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.4s ease;
-  box-shadow: inset 0 0 0 1px rgba(155, 77, 255, 0.2);
+  transition: opacity 0.35s ease;
+  box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.22);
 }
 
 .productCard:hover::after {
@@ -25,10 +25,10 @@
 }
 
 .productCard:hover {
-  transform: translateY(-8px);
-  background: var(--surface-hover);
+  transform: translateY(-4px);
+  background: var(--background-elevated);
   border-color: var(--surface-border-strong);
-  box-shadow: var(--shadow-elevated), 0 0 32px var(--primary-glow);
+  box-shadow: var(--shadow-elevated);
 }
 
 /* Featured — homepage editorial cards */
@@ -92,12 +92,14 @@
 .quickAddBtn {
   width: 100%;
   padding: 0.85rem 1rem;
-  background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--secondary)) !important;
+  background: #111315 !important;
   color: var(--on-primary) !important;
-  font-size: 0.8125rem !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
   font-weight: 600 !important;
-  border-radius: 100px !important;
-  border: 1px solid rgba(155, 77, 255, 0.4) !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   min-height: 44px !important;
 }
 
@@ -336,7 +338,7 @@
 
 .cartBtn {
   width: 100%;
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--secondary) 100%);
+  background: #111315;
   color: var(--on-primary);
   font-size: 0.75rem;
   font-weight: 600;

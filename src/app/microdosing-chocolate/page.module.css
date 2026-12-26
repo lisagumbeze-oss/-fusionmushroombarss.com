@@ -22,7 +22,7 @@
     transform: translateX(-50%);
     width: min(90vw, 700px);
     height: min(90vw, 700px);
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 68%);
+    background: radial-gradient(circle, rgba(17, 19, 21, 0.12) 0%, transparent 68%);
     pointer-events: none;
     z-index: 0;
     animation: nebulaDrift 20s ease-in-out infinite;
@@ -47,7 +47,7 @@
     transform: translateX(-50%);
     width: 360px;
     height: 360px;
-    border: 1px solid rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(17, 19, 21, 0.10);
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
@@ -58,7 +58,7 @@
     content: '';
     position: absolute;
     inset: 20%;
-    border: 1px dashed rgba(124, 58, 237, 0.07);
+    border: 1px dashed rgba(17, 19, 21, 0.07);
     border-radius: 50%;
 }
 
@@ -191,8 +191,8 @@
 
 .heroCta:hover {
     transform: translateY(-3px);
-    box-shadow: 0 16px 48px rgba(124, 58, 237, 0.35);
-    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 16px 48px rgba(17, 19, 21, 0.22);
+    border-color: rgba(var(--primary-rgb), 0.5);
 }
 
 .heroCta:hover svg { transform: translateX(4px); }
@@ -204,7 +204,7 @@
     text-transform: uppercase;
     color: var(--foreground-muted);
     text-decoration: none;
-    border-bottom: 1px solid rgba(124, 58, 237, 0.35);
+    border-bottom: 1px solid rgba(17, 19, 21, 0.22);
     padding-bottom: 2px;
     transition: color 0.25s ease, border-color 0.25s ease;
 }
@@ -216,7 +216,7 @@
 
 /* ── Marquee ── */
 .marqueeContainer {
-    background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--secondary));
+    background: #111315;
     color: var(--on-primary);
     padding: 1.125rem 0;
     overflow: hidden;
@@ -240,12 +240,12 @@
 
 .marqueeContainer::before {
     left: 0;
-    background: linear-gradient(90deg, var(--primary-dark), transparent);
+    background: linear-gradient(90deg, #111315, transparent);
 }
 
 .marqueeContainer::after {
     right: 0;
-    background: linear-gradient(270deg, var(--secondary), transparent);
+    background: linear-gradient(270deg, #111315, transparent);
 }
 
 .marqueeContent {
@@ -276,7 +276,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(124, 58, 237, 0.06) 0%, transparent 65%);
+    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(17, 19, 21, 0.06) 0%, transparent 65%);
     pointer-events: none;
 }
 

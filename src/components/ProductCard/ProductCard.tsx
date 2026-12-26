@@ -97,8 +97,8 @@ export default function ProductCard({ product, index = 0, variant = 'default' }:
                   <Star
                     key={i}
                     size={11}
-                    fill={i < Math.round(avgRating) ? '#9b4dff' : 'transparent'}
-                    color={i < Math.round(avgRating) ? '#9b4dff' : '#444'}
+                    fill={i < Math.round(avgRating) ? '#9a6b32' : 'transparent'}
+                    color={i < Math.round(avgRating) ? '#9a6b32' : '#c4c7ce'}
                   />
                 ))}
               </div>

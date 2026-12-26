@@ -9,9 +9,9 @@
   text-align: center;
   padding: 2.5rem 2rem;
   border-radius: 1.25rem;
-  border: 1px solid rgba(155, 77, 255, 0.25);
-  background: linear-gradient(145deg, rgba(var(--primary-rgb), 0.06), rgba(255, 255, 255, 0.95));
-  backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border-strong);
+  background: var(--background-elevated);
+  box-shadow: var(--shadow-elevated);
 }
 
 .iconRing {
@@ -66,17 +66,17 @@
   align-items: center;
   justify-content: center;
   padding: 0.35rem;
-  background: rgba(155, 77, 255, 0.12);
-  border: 1px solid rgba(155, 77, 255, 0.25);
+  background: rgba(var(--primary-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-rgb), 0.25);
   border-radius: 0.375rem;
-  color: var(--primary-light);
+  color: var(--primary);
   cursor: pointer;
   min-height: auto;
   min-width: auto;
 }
 
 .copyRefBtn:hover {
-  background: rgba(155, 77, 255, 0.2);
+  background: rgba(var(--primary-rgb), 0.18);
   color: var(--foreground);
 }
 
@@ -117,8 +117,8 @@
   width: 2rem;
   height: 2rem;
   border-radius: 0.5rem;
-  background: rgba(155, 77, 255, 0.12);
-  color: var(--primary-light);
+  background: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary);
   flex-shrink: 0;
 }
 
