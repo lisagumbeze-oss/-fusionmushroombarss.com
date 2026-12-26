@@ -305,17 +305,62 @@ export default async function Home() {
                 <div className={styles.seoInner}>
                     <Reveal>
                         <h2 className={styles.seoTitle}>
-                            The premier destination for Fusion mushroom bars
+                            Quick guide to Official Fusion Mushroom Bars
                         </h2>
                     </Reveal>
-                    <Reveal delay={0.15}>
+                    <Reveal delay={0.1}>
                         <p className={styles.seoText}>
-                            When you <strong>buy Fusion bars online</strong>, you expect the highest quality and most reliable experience. Official Fusion Shroom Bars represent the gold standard in <strong>magic mushroom chocolate bars</strong> and <strong>psilocybin gummies</strong>. Our proprietary extraction processes ensure that each artisanal chocolate square and gummy provides a precise, consistent, and elevated journey.
+                            <strong>Official Fusion Mushroom Bars</strong> (fusionmushroombarss.com) are triple lab-tested Belgian chocolate bars, precision-dosed mushroom gummies, and High Tolerance 6g collaboration editions shipped discreetly from Los Angeles, CA across the US, Canada, UK, Australia, and Europe within 48 hours.
                         </p>
+                    </Reveal>
+                    <Reveal delay={0.2}>
+                        <div style={{ overflowX: 'auto', margin: '1.75rem 0' }}>
+                            <table
+                                style={{
+                                    width: '100%',
+                                    borderCollapse: 'collapse',
+                                    textAlign: 'left',
+                                    fontSize: '0.9rem',
+                                    background: '#ffffff',
+                                    border: '1px solid var(--surface-border)',
+                                }}
+                            >
+                                <tbody>
+                                    <tr style={{ borderBottom: '1px solid var(--surface-border)' }}>
+                                        <th style={{ padding: '0.75rem 1rem', color: 'var(--foreground)', width: '34%' }}>Official Storefront</th>
+                                        <td style={{ padding: '0.75rem 1rem', color: 'var(--foreground-muted)' }}>fusionmushroombarss.com (Headquarters: Los Angeles, CA)</td>
+                                    </tr>
+                                    <tr style={{ borderBottom: '1px solid var(--surface-border)' }}>
+                                        <th style={{ padding: '0.75rem 1rem', color: 'var(--foreground)' }}>Product Lines</th>
+                                        <td style={{ padding: '0.75rem 1rem', color: 'var(--foreground-muted)' }}>Fusion Chocolate Bars (4g &amp; 6g High Tolerance), Mushroom Gummies, Fusion x Whole Melt Disposables, Wholesale Boxes</td>
+                                    </tr>
+                                    <tr style={{ borderBottom: '1px solid var(--surface-border)' }}>
+                                        <th style={{ padding: '0.75rem 1rem', color: 'var(--foreground)' }}>Retail &amp; Bulk Pricing</th>
+                                        <td style={{ padding: '0.75rem 1rem', color: 'var(--foreground-muted)' }}>Single units from $17–$40 · Wholesale tiers (6–100+ units) save 10%–30% · Automatic -10% Bitcoin payment discount</td>
+                                    </tr>
+                                    <tr>
+                                        <th style={{ padding: '0.75rem 1rem', color: 'var(--foreground)' }}>Quality &amp; Dispatch</th>
+                                        <td style={{ padding: '0.75rem 1rem', color: 'var(--foreground-muted)' }}>Triple lab-tested for purity &amp; potency · 48-hour discreet temperature-safe shipping</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </Reveal>
                     <Reveal delay={0.3}>
                         <p className={styles.seoText}>
-                            Whether you are looking for the profound effects of the <strong>Fusion x Whole Melt disposables</strong> or prefer the rich flavor of our premium shroom chocolate edibles, our products are rigorously lab-tested for purity and potency. Experience the difference of authentic Fusion chocolate today.
+                            Looking to compare dosages, verify authenticity, or check ingredients? Read our{' '}
+                            <Link href="/mushroom-chocolate-bars" style={{ color: 'var(--primary)', textDecoration: 'underline', minHeight: 'auto', minWidth: 'auto', display: 'inline' }}>
+                                Mushroom Chocolate Bars Guide
+                            </Link>
+                            , browse{' '}
+                            <Link href="/faq" style={{ color: 'var(--primary)', textDecoration: 'underline', minHeight: 'auto', minWidth: 'auto', display: 'inline' }}>
+                                Authenticity &amp; Ingredients FAQ
+                            </Link>
+                            , or build a volume order on our{' '}
+                            <Link href="/wholesale" style={{ color: 'var(--primary)', textDecoration: 'underline', minHeight: 'auto', minWidth: 'auto', display: 'inline' }}>
+                                Wholesale page
+                            </Link>
+                            .
                         </p>
                     </Reveal>
                 </div>

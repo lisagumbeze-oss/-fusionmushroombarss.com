@@ -75,9 +75,81 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
     const ingredients = product.ingredients ? JSON.parse(product.ingredients) : null;
     const isOnSale = !!(product.regularPrice && product.regularPrice > product.price);
+    const approvedReviews = (product.reviews || []).filter((r: any) => !r.status || r.status === 'APPROVED');
+    const reviewCount = approvedReviews.length;
+    const avgRating =
+        reviewCount > 0
+            ? Number(
+                  (
+                      approvedReviews.reduce((sum: number, r: any) => sum + Number(r.rating || 5), 0) /
+                      reviewCount
+                  ).toFixed(2)
+              )
+            : null;
+    const absoluteImage = product.image?.startsWith('http')
+        ? product.image
+        : `https://fusionmushroombarss.com${product.image?.startsWith('/') ? product.image : `/${product.image || 'images/hero-fusion-luxury.jpg'}`}`;
+
+    const productJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Product',
+                '@id': `https://fusionmushroombarss.com/shop/${product.slug}#product`,
+                name: product.name,
+                description: (product.seoDescription || product.description || '').slice(0, 500),
+                sku: product.slug,
+                image: [absoluteImage],
+                category: product.category,
+                brand: {
+                    '@type': 'Brand',
+                    name: 'Fusion Mushroom Bars',
+                },
+                offers: {
+                    '@type': 'Offer',
+                    url: `https://fusionmushroombarss.com/shop/${product.slug}`,
+                    priceCurrency: 'USD',
+                    price: Number(product.price).toFixed(2),
+                    availability:
+                        product.stock > 0
+                            ? 'https://schema.org/InStock'
+                            : 'https://schema.org/OutOfStock',
+                    seller: {
+                        '@id': 'https://fusionmushroombarss.com/#organization',
+                    },
+                },
+                ...(reviewCount > 0 && avgRating
+                    ? {
+                          aggregateRating: {
+                              '@type': 'AggregateRating',
+                              ratingValue: avgRating,
+                              reviewCount,
+                          },
+                      }
+                    : {}),
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fusionmushroombarss.com' },
+                    { '@type': 'ListItem', position: 2, name: 'Shop', item: 'https://fusionmushroombarss.com/shop' },
+                    {
+                        '@type': 'ListItem',
+                        position: 3,
+                        name: product.name,
+                        item: `https://fusionmushroombarss.com/shop/${product.slug}`,
+                    },
+                ],
+            },
+        ],
+    };
 
     return (
         <div className={styles.productPage}>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+            />
             <RecentlyViewedTracker product={product as any} />
 
             <div className={styles.splitLayout}>

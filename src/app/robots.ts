@@ -1,35 +1,39 @@
 import { MetadataRoute } from 'next';
 
+const SHARED_DISALLOW = [
+  '/admin/',
+  '/admin',
+  '/api/',
+  '/checkout/',
+  '/checkout',
+  '/go/whatsapp',
+  '/private/',
+];
+
 export default function robots(): MetadataRoute.Robots {
-    return {
-        rules: [
-            {
-                userAgent: '*',
-                allow: '/',
-                disallow: [
-                    '/admin/',
-                    '/admin',
-                    '/api/',
-                    '/checkout/',
-                    '/checkout',
-                    '/go/whatsapp',
-                    '/_next/',
-                    '/private/',
-                ],
-            },
-            {
-                // Googlebot-specific: allow everything that's public
-                userAgent: 'Googlebot',
-                allow: '/',
-                disallow: [
-                    '/admin/',
-                    '/api/',
-                    '/checkout/',
-                    '/go/whatsapp',
-                    '/_next/',
-                ],
-            },
+  return {
+    rules: [
+      {
+        userAgent: '*',
+        allow: ['/', '/_next/static/'],
+        disallow: SHARED_DISALLOW,
+      },
+      {
+        // Classic & AI search retrieval crawlers explicitly allowed for public indexable content
+        userAgent: [
+          'Googlebot',
+          'Bingbot',
+          'OAI-SearchBot',
+          'ChatGPT-User',
+          'PerplexityBot',
+          'Perplexity-User',
+          'Claude-SearchBot',
+          'Claude-User',
         ],
-        sitemap: 'https://fusionmushroombarss.com/sitemap.xml',
-    };
+        allow: ['/', '/_next/static/'],
+        disallow: SHARED_DISALLOW,
+      },
+    ],
+    sitemap: 'https://fusionmushroombarss.com/sitemap.xml',
+  };
 }

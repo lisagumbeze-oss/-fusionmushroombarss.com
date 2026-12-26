@@ -1,0 +1,39 @@
+{
+  "createdAt": "2026-12-26",
+  "domain": "https://fusionmushroombarss.com",
+  "engines": [
+    "Google AI Overviews",
+    "ChatGPT Search",
+    "Perplexity",
+    "Gemini",
+    "Claude",
+    "Microsoft Copilot"
+  ],
+  "prompts": [
+    { "id": 1, "intent": "informational", "prompt": "What are Fusion Mushroom Bars?", "targetUrl": "/" },
+    { "id": 2, "intent": "commercial", "prompt": "Fusion mushroom bars review — are they worth it?", "targetUrl": "/faq" },
+    { "id": 3, "intent": "trust", "prompt": "Are Fusion mushroom bars real or fake?", "targetUrl": "/faq" },
+    { "id": 4, "intent": "trust", "prompt": "How to spot fake Fusion mushroom chocolate bars", "targetUrl": "/buy-shroom-bars" },
+    { "id": 5, "intent": "informational", "prompt": "What are the ingredients in Fusion mushroom chocolate bars?", "targetUrl": "/faq" },
+    { "id": 6, "intent": "informational", "prompt": "Fusion mushroom bar dosage guide for beginners", "targetUrl": "/mushroom-chocolate-bars" },
+    { "id": 7, "intent": "informational", "prompt": "How strong are Fusion mushroom bars 6g?", "targetUrl": "/faq" },
+    { "id": 8, "intent": "commercial", "prompt": "What are High Tolerance x Fusion mushroom bars?", "targetUrl": "/faq" },
+    { "id": 9, "intent": "transactional", "prompt": "Where to buy authentic Fusion mushroom bars online", "targetUrl": "/buy-shroom-bars" },
+    { "id": 10, "intent": "transactional", "prompt": "How much do Fusion mushroom bars cost?", "targetUrl": "/shop" },
+    { "id": 11, "intent": "local", "prompt": "Official Fusion mushroom bars store Los Angeles", "targetUrl": "/contact" },
+    { "id": 12, "intent": "informational", "prompt": "Are Fusion mushroom bars legal?", "targetUrl": "/faq" },
+    { "id": 13, "intent": "informational", "prompt": "How to microdose with Fusion mushroom chocolate", "targetUrl": "/microdosing-chocolate" },
+    { "id": 14, "intent": "commercial", "prompt": "Fusion mushroom bars vs Neau Tropics chocolate", "targetUrl": "/neau-tropics" },
+    { "id": 15, "intent": "commercial", "prompt": "Fusion mushroom bars vs mushroom gummies", "targetUrl": "/blog/shroom-bars-vs-gummies" },
+    { "id": 16, "intent": "transactional", "prompt": "Wholesale bulk Fusion mushroom bars pricing", "targetUrl": "/wholesale" },
+    { "id": 17, "intent": "transactional", "prompt": "Can I get a proforma invoice before buying Fusion bars in bulk?", "targetUrl": "/wholesale" },
+    { "id": 18, "intent": "commercial", "prompt": "Best Fusion mushroom chocolate bar flavors", "targetUrl": "/shop?category=Chocolate%20Bars" },
+    { "id": 19, "intent": "commercial", "prompt": "Fusion x Whole Melt disposables review", "targetUrl": "/shop?category=Vapes" },
+    { "id": 20, "intent": "transactional", "prompt": "Fusion mushroom bars discount or Bitcoin payment discount", "targetUrl": "/deals" },
+    { "id": 21, "intent": "informational", "prompt": "Are Fusion mushroom bars lab tested?", "targetUrl": "/about" },
+    { "id": 22, "intent": "informational", "prompt": "How should I store Fusion mushroom chocolate bars?", "targetUrl": "/faq" },
+    { "id": 23, "intent": "informational", "prompt": "Does Fusion Mushroom Bars ship internationally to UK, Canada, and Australia?", "targetUrl": "/faq" },
+    { "id": 24, "intent": "commercial", "prompt": "Are there dairy-free or vegan Fusion mushroom chocolate bars?", "targetUrl": "/faq" },
+    { "id": 25, "intent": "navigational", "prompt": "What is the official website for Fusion Mushroom Bars?", "targetUrl": "/" }
+  ]
+}

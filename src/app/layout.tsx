@@ -87,22 +87,69 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
+const siteGraphJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Official Fusion Shroom Bars",
-  "url": "https://fusionmushroombarss.com",
-  "logo": "https://fusionmushroombarss.com/logo.png", // Assuming logo.png exists
-  "sameAs": [
-    "https://twitter.com/fusionshroombar", // Placeholders
-    "https://instagram.com/officialfusionshroombar"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "",
-    "contactType": "customer service",
-    "email": "sales@fusionmushroombarss.com"
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://fusionmushroombarss.com/#organization",
+      "name": "Official Fusion Mushroom Bars",
+      "alternateName": ["Fusion Shroom Bars", "Fusion Chocolate Bars"],
+      "url": "https://fusionmushroombarss.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fusionmushroombarss.com/logo.png"
+      },
+      "email": "sales@fusionmushroombarss.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6736 S Sherbourne Dr",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "postalCode": "90056",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "sales@fusionmushroombarss.com",
+        "availableLanguage": "English"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fusionmushroombarss.com/#website",
+      "url": "https://fusionmushroombarss.com",
+      "name": "Official Fusion Mushroom Bars",
+      "publisher": { "@id": "https://fusionmushroombarss.com/#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://fusionmushroombarss.com/shop?search={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Store",
+      "@id": "https://fusionmushroombarss.com/#store",
+      "name": "Official Fusion Mushroom Bars",
+      "url": "https://fusionmushroombarss.com",
+      "image": "https://fusionmushroombarss.com/images/hero-fusion-luxury.jpg",
+      "email": "sales@fusionmushroombarss.com",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6736 S Sherbourne Dr",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "postalCode": "90056",
+        "addressCountry": "US"
+      },
+      "areaServed": ["US", "CA", "GB", "AU", "EU"]
+    }
+  ]
 };
 
 export default function RootLayout({
@@ -122,7 +169,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphJsonLd) }}
         />
       </head>
       <body className="bg-background text-foreground">
