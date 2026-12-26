@@ -135,7 +135,16 @@
 .articleBody {
   font-size: 1.0625rem;
   line-height: 1.88;
-  color: var(--foreground-muted);
+  color: #374151;
+}
+
+/* Override any legacy dark-theme inline styles or light Tailwind classes stored in blog HTML */
+.articleBody :is(p, li, span, div, td) {
+  color: #374151 !important;
+}
+
+.articleBody :is(h1, h2, h3, h4, h5, h6, strong, b, th) {
+  color: #111315 !important;
 }
 
 .articleBody > p:first-of-type::first-letter {
@@ -145,13 +154,13 @@
   line-height: 0.82;
   padding-right: 0.65rem;
   padding-top: 0.2rem;
-  color: var(--primary);
+  color: var(--primary) !important;
   font-weight: 600;
 }
 
 .articleBody :is(h2, h3, h4) {
   font-family: var(--font-heading);
-  color: var(--foreground);
+  color: #111315 !important;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.22;
@@ -175,7 +184,7 @@
 
 .articleBody strong,
 .articleBody b {
-  color: var(--foreground);
+  color: #111315 !important;
   font-weight: 600;
 }
 
@@ -189,7 +198,7 @@
 }
 
 .articleBody a {
-  color: var(--primary-dark);
+  color: var(--primary-dark) !important;
   text-decoration: underline;
   text-underline-offset: 3px;
   min-height: auto;
@@ -198,20 +207,24 @@
 }
 
 .articleBody a:hover {
-  color: var(--foreground);
+  color: #111315 !important;
 }
 
 .articleBody blockquote {
   margin: 2.25rem 0;
   padding: 1.5rem 1.75rem;
-  background: var(--surface);
+  background: var(--surface) !important;
   border-left: 3px solid var(--primary);
   border-radius: 0 10px 10px 0;
   font-family: var(--font-heading);
   font-size: 1.3rem;
   font-style: italic;
   line-height: 1.6;
-  color: var(--foreground);
+  color: #111315 !important;
+}
+
+.articleBody blockquote :is(p, span) {
+  color: #111315 !important;
 }
 
 .articleBody img {
