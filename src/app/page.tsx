@@ -18,12 +18,24 @@ import { WHOLESALE_CONFIG } from '@/lib/wholesale';
 
 export async function generateMetadata(): Promise<Metadata> {
     const fallback: Metadata = {
-        title: "Official Fusion Shroom Bars | Elevated Experiences",
-        description: "The gold standard of psilocybin edibles. Experience focus, energy, and wellness with premium Fusion Chocolate Bars.",
+        title: {
+            absolute: "Fusion Mushroom Bars | Official Lab-Tested Chocolate Bars",
+        },
+        description:
+            "Shop authentic Fusion Mushroom Bars—triple lab-tested Belgian chocolate bars, gummies & wholesale tiers. Automatic 10% Bitcoin discount & 48h discreet shipping.",
         openGraph: {
-            title: "Fusion | Elevated Mushroom Experiences",
-            description: "Artisanal Belgian chocolate infused with pure psilocybin extract.",
-            images: ["/images/hero-fusion-luxury.jpg"],
+            title: "Fusion Mushroom Bars | Official Lab-Tested Chocolate Bars",
+            description:
+                "Shop authentic Fusion Mushroom Bars—triple lab-tested Belgian chocolate bars, gummies & wholesale tiers. Automatic 10% Bitcoin discount & 48h discreet shipping.",
+            url: "https://fusionmushroombarss.com",
+            images: ["/og-image.jpg"],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: "Fusion Mushroom Bars | Official Lab-Tested Chocolate Bars",
+            description:
+                "Shop authentic Fusion Mushroom Bars—triple lab-tested Belgian chocolate bars, gummies & wholesale tiers. 48h discreet shipping.",
+            images: ["/og-image.jpg"],
         },
     };
     return await getPageMetadata("/", fallback);

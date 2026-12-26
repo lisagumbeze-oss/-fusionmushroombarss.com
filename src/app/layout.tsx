@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://fusionmushroombarss.com"),
   manifest: '/manifest.json',
   title: {
-    default: "Official Fusion Shroom Bars | Authentic Fusion Mushroom Chocolate",
-    template: "%s | Official Fusion Shroom Bars"
+    default: "Fusion Mushroom Bars | Official Lab-Tested Chocolate Bars",
+    template: "%s | Fusion Mushroom Bars"
   },
-  description: "The Official Fusion Shroom Bars website. Experience the gold standard of fusion mushroom chocolate bars and gummies. Authentic psilocybin edibles for focus and wellness. Shipping to USA, UK, Canada, Australia, and Europe.",
+  description: "Shop authentic Fusion Mushroom Bars—triple lab-tested Belgian chocolate bars, gummies & wholesale tiers. Automatic 10% Bitcoin discount & 48h discreet shipping.",
   keywords: [
     "fusion bars", "fusion shroom bars", "fusion mushroom bars", "neau tropics", 
     "fusion chocolate bar", "fusion shroom bar", "fusion chocolate", "buy neau tropics", 
@@ -53,22 +53,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://fusionmushroombarss.com",
-    siteName: "Official Fusion Shroom Bars",
-    title: "Official Fusion Shroom Bars | Premium Magic Mushroom Chocolate & Gummies",
-    description: "The Gold Standard in Mushroom Infusions. Gourmet chocolate and gummies with premium psilocybin extract.",
+    siteName: "Official Fusion Mushroom Bars",
+    title: "Fusion Mushroom Bars | Official Lab-Tested Chocolate Bars",
+    description: "Shop authentic Fusion Mushroom Bars—triple lab-tested Belgian chocolate bars, gummies & wholesale tiers. Automatic 10% Bitcoin discount & 48h discreet shipping.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Official Fusion Shroom Bars",
+        alt: "Official Fusion Mushroom Bars",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Official Fusion Shroom Bars | Premium Magic Mushroom Chocolate",
-    description: "Premium mushroom-infused chocolate and gummies. Worldwide shipping.",
+    title: "Fusion Mushroom Bars | Official Lab-Tested Chocolate Bars",
+    description: "Shop authentic Fusion Mushroom Bars—triple lab-tested Belgian chocolate bars, gummies & wholesale tiers. 48h discreet shipping.",
     images: ["/og-image.jpg"],
   },
   robots: {
