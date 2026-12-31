@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
 import { verifyOrderViewToken } from '@/lib/order-updates';
+import { signOrderToken, isWhatsAppEnabled, isTelegramEnabled } from '@/lib/contact-channels-server';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 
 export const metadata: Metadata = {
   title: 'Order Status | Official Fusion Mushroom Bars',
@@ -60,6 +62,9 @@ export default async function CustomerOrderViewPage({
   }
 
   const shortId = order.id.slice(-6).toUpperCase();
+  const orderToken = signOrderToken(order.id);
+  const waEnabled = isWhatsAppEnabled();
+  const tgEnabled = isTelegramEnabled();
 
   return (
     <main style={{ maxWidth: 760, margin: '60px auto', padding: '0 20px 80px' }}>
@@ -127,13 +132,35 @@ export default async function CustomerOrderViewPage({
         </div>
       </section>
 
-      <p style={{ fontSize: 14, color: '#4b515c' }}>
-        Need help with your order? Reply to any order email or visit our{' '}
-        <Link href="/contact" style={{ color: '#9a6b32', textDecoration: 'underline' }}>
-          support page
-        </Link>
-        .
-      </p>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+          padding: '1rem 1.25rem',
+          borderRadius: 12,
+          background: '#f7f7f5',
+          border: '1px solid #e5e5e2',
+        }}
+      >
+        <p style={{ fontSize: 14, color: '#4b515c', margin: 0 }}>
+          Need help with your order? Reply to any order email, visit our{' '}
+          <Link href="/contact" style={{ color: '#9a6b32', textDecoration: 'underline' }}>
+            support page
+          </Link>
+          , or chat with us directly:
+        </p>
+        <ContactChannelIcons
+          type="order"
+          location="order"
+          orderToken={orderToken}
+          size="compact"
+          whatsappEnabledOverride={waEnabled}
+          telegramEnabledOverride={tgEnabled}
+        />
+      </div>
     </main>
   );
 }

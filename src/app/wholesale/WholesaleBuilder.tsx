@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
+import { useContactChannels } from '@/context/ContactChannelsContext';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import {
   WHOLESALE_CONFIG,
   WholesaleProductInput,
@@ -34,6 +36,7 @@ export default function WholesaleBuilder({ products, categories }: WholesaleBuil
   const searchParams = useSearchParams();
   const { addToCart } = useCart();
   const { showToast } = useToast();
+  const { setPageContext } = useContactChannels();
 
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [search, setSearch] = useState('');
@@ -108,6 +111,32 @@ export default function WholesaleBuilder({ products, categories }: WholesaleBuil
       .map((p) => ({ product: p, quantity: quantities[p.id] }));
     return calculateWholesaleOrder(entries);
   }, [products, quantities]);
+
+  const wholesaleItems = useMemo(
+    () =>
+      products
+        .filter((p) => (quantities[p.id] || 0) > 0)
+        .map((p) => ({
+          slug: p.slug,
+          id: p.id,
+          quantity: quantities[p.id],
+        })),
+    [products, quantities]
+  );
+
+  useEffect(() => {
+    setPageContext({
+      type: 'wholesale',
+      cartItems: wholesaleItems.length > 0 ? wholesaleItems : undefined,
+      category:
+        wholesaleItems.length === 0 && selectedCategory !== 'All'
+          ? selectedCategory
+          : undefined,
+      pagePath: '/wholesale',
+      pageTitle: 'Wholesale & Bulk Orders',
+    });
+    return () => setPageContext(null);
+  }, [setPageContext, wholesaleItems, selectedCategory]);
 
   const setProductQty = (product: WholesaleProductInput, nextRaw: number) => {
     const maxStock = product.stock ?? 999;
@@ -511,6 +540,33 @@ export default function WholesaleBuilder({ products, categories }: WholesaleBuil
                 Export items as Excel / CSV
               </button>
             )}
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.65rem',
+                marginTop: '0.5rem',
+                paddingTop: '0.75rem',
+                borderTop: '1px solid var(--surface-border)',
+              }}
+            >
+              <span style={{ fontSize: '0.8rem', color: 'var(--foreground-muted)' }}>
+                Ask about this bulk quote
+              </span>
+              <ContactChannelIcons
+                type="wholesale"
+                location="wholesale"
+                cartItems={wholesaleItems.length > 0 ? wholesaleItems : undefined}
+                category={
+                  wholesaleItems.length === 0 && selectedCategory !== 'All'
+                    ? selectedCategory
+                    : undefined
+                }
+                size="compact"
+              />
+            </div>
           </div>
 
           <div className={styles.srOnly} aria-live="polite">

@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
-import ProductWhatsAppButton from '@/components/ProductWhatsAppButton/ProductWhatsAppButton';
+import { useContactChannels } from '@/context/ContactChannelsContext';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import ProductStockStatus from '@/components/ProductStockStatus/ProductStockStatus';
 import {
     WHOLESALE_TIERS,
@@ -18,9 +19,22 @@ export default function AddToCartSection({ product }: { product: any }) {
     const [quantity, setQuantity] = useState(1);
     const { addToCart } = useCart();
     const { showToast } = useToast();
+    const { setPageContext } = useContactChannels();
     const [added, setAdded] = useState(false);
 
     const [isSubscribing, setIsSubscribing] = useState(false);
+
+    useEffect(() => {
+        setPageContext({
+            type: 'product',
+            product: product.slug || product.id,
+            productName: product.name,
+            category: product.category,
+            variant: isSubscribing ? 'subscribe' : undefined,
+            quantity,
+        });
+        return () => setPageContext(null);
+    }, [setPageContext, product.slug, product.id, product.name, product.category, isSubscribing, quantity]);
 
     const handleAddToCart = () => {
         const finalProduct = isSubscribing ? { ...product, price: product.price * 0.85 } : product;
@@ -184,19 +198,7 @@ export default function AddToCartSection({ product }: { product: any }) {
                 <button type="button" onClick={() => setQuantity(quantity + 1)}>+</button>
             </div>
 
-            <div className={styles.ctaRow}>
-                <ProductWhatsAppButton
-                    product={{
-                        id: product.id,
-                        name: product.name,
-                        slug: product.slug,
-                    }}
-                    quantity={quantity}
-                    variantLabel={isSubscribing ? 'subscribe' : undefined}
-                    variant="detail"
-                    location="product_page"
-                    className={styles.whatsappBtn}
-                />
+            <div className={styles.ctaRow} style={{ gridTemplateColumns: '1fr' }}>
                 <button
                     type="button"
                     className={`${styles.addToCartBtn} btn-shine ${added ? styles.added : ''}`}
@@ -204,6 +206,20 @@ export default function AddToCartSection({ product }: { product: any }) {
                 >
                     {added ? 'Added to cart ✓' : 'Add to cart'}
                 </button>
+            </div>
+
+            <div style={{ marginTop: '0.75rem' }}>
+                <ContactChannelIcons
+                    type="product"
+                    location="product_page"
+                    productSlug={product.slug || product.id}
+                    productName={product.name}
+                    category={product.category}
+                    variant={isSubscribing ? 'subscribe' : undefined}
+                    quantity={quantity}
+                    size="detail"
+                    caption="Ask about this product"
+                />
             </div>
 
             <div style={{ marginTop: '0.75rem', textAlign: 'center' }}>

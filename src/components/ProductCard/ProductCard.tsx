@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Star, Heart, ArrowRight } from 'lucide-react';
 import AddToCartButton from '@/components/AddToCartButton';
-import ProductWhatsAppButton from '@/components/ProductWhatsAppButton/ProductWhatsAppButton';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import ProductStockStatus from '@/components/ProductStockStatus/ProductStockStatus';
 import { WHOLESALE_CONFIG } from '@/lib/wholesale';
 import { useWishlist } from '@/context/WishlistContext';
@@ -136,19 +136,18 @@ export default function ProductCard({ product, index = 0, variant = 'default' }:
 
         {!isFeatured && (
           <div className={styles.actions}>
-            <ProductStockStatus stock={product.stock} align="right" />
-            <div className={styles.actionRow}>
-              <ProductWhatsAppButton
-                product={{
-                  id: product.id,
-                  name: product.name,
-                  slug: product.slug,
-                }}
-                location="product_card"
-                className={styles.whatsappBtn}
+            <div className={styles.cardUtilityRow}>
+              <ContactChannelIcons
+                type="product"
+                location="shop_card"
+                productSlug={product.slug || product.id}
+                productName={product.name}
+                category={product.category}
+                size="card"
               />
-              <AddToCartButton product={product} className={styles.cartBtn} />
+              <ProductStockStatus stock={product.stock} align="right" />
             </div>
+            <AddToCartButton product={product} className={styles.cartBtn} />
             <Link href={`/shop/${product.slug}`} className={styles.viewBtn}>
               View
             </Link>
@@ -161,13 +160,13 @@ export default function ProductCard({ product, index = 0, variant = 'default' }:
               View details
               <ArrowRight size={14} />
             </Link>
-            <ProductWhatsAppButton
-              product={{
-                id: product.id,
-                name: product.name,
-                slug: product.slug,
-              }}
+            <ContactChannelIcons
+              type="product"
               location="product_card_featured"
+              productSlug={product.slug || product.id}
+              productName={product.name}
+              category={product.category}
+              size="card"
             />
           </div>
         )}

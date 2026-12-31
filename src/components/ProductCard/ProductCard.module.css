@@ -311,6 +311,14 @@
   gap: 0.5rem;
 }
 
+.cardUtilityRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
 .actionRow {
   display: grid;
   grid-template-columns: auto 1fr;

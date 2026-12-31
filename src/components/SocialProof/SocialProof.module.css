@@ -1,8 +1,8 @@
 .container {
   position: fixed;
-  bottom: var(--floating-widget-bottom, 1.25rem);
-  left: var(--floating-widget-left, 1.25rem);
-  z-index: 8900;
+  bottom: calc(var(--floating-bottom-offset, 16px) + env(safe-area-inset-bottom, 0px));
+  left: var(--floating-dock-clearance, 80px);
+  z-index: 880;
   display: flex;
   align-items: stretch;
   width: min(330px, calc(100vw - 2.5rem));
@@ -145,17 +145,31 @@
   color: var(--foreground, #111315);
 }
 
-/* Mobile: sit cleanly above MobileBottomNav, reserving right clearance for Smartsupp */
+/* Mobile: sit cleanly above MobileBottomNav and clear of left dock + right Smartsupp */
 @media (max-width: 768px) {
   .container {
-    bottom: var(--floating-widget-bottom-mobile, 5.25rem);
-    left: 0.75rem;
-    width: min(300px, calc(100vw - var(--chat-bubble-size, 3.5rem) - 2.5rem));
+    bottom: calc(
+      var(--mobile-bottom-nav-height, 65px) + env(safe-area-inset-bottom, 0px) +
+        var(--floating-bottom-offset, 12px)
+    );
+    left: 68px;
+    width: min(290px, calc(100vw - 68px - var(--chat-bubble-size, 3.5rem) - 1.5rem));
   }
 
   .closeBtn {
     width: 32px;
     height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    bottom: calc(
+      var(--mobile-bottom-nav-height, 65px) + env(safe-area-inset-bottom, 0px) +
+        var(--floating-bottom-offset, 12px) + 156px
+    );
+    left: 12px;
+    width: min(310px, calc(100vw - 24px));
   }
 }
 

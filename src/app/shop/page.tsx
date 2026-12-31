@@ -6,6 +6,7 @@ import prisma from '@/lib/prisma';
 import ShopFilters from './ShopFilters';
 import Pagination from './Pagination';
 import ProductCard from '@/components/ProductCard/ProductCard';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import { Product } from '@/types/product';
 import styles from './shop.module.css';
 import { Reveal } from '@/components/Reveal';
@@ -263,6 +264,16 @@ export default async function Shop({
                 <Link href="/shop" className={styles.resetLink}>
                   View all products
                 </Link>
+                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1.25rem' }}>
+                  <ContactChannelIcons
+                    type="general"
+                    location="empty_search"
+                    pagePath="/shop"
+                    pageTitle="Shop Search"
+                    size="compact"
+                    caption="Can't find what you need? Chat with us"
+                  />
+                </div>
               </div>
             )}
           </>

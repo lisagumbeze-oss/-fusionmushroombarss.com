@@ -9,8 +9,8 @@ import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
 import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import Link from 'next/link';
 import { ArrowRight, Mail, ShoppingBag, BookOpen, FlaskConical } from 'lucide-react';
-import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
-import { isWhatsAppEnabled } from '@/lib/whatsapp-server';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
+import { isWhatsAppEnabled, isTelegramEnabled } from '@/lib/contact-channels-server';
 
 export async function generateMetadata(): Promise<Metadata> {
     const fallback: Metadata = {
@@ -159,12 +159,14 @@ export default function FAQPage() {
                                 Contact us 24/7
                                 <ArrowRight size={18} />
                             </Link>
-                            <WhatsAppButton
+                            <ContactChannelIcons
                                 type="general"
                                 location="faq"
-                                size="circle"
-                                enabledOverride={isWhatsAppEnabled()}
-                                ariaLabel="Ask a question on WhatsApp"
+                                pagePath="/faq"
+                                pageTitle="FAQ"
+                                size="compact"
+                                whatsappEnabledOverride={isWhatsAppEnabled()}
+                                telegramEnabledOverride={isTelegramEnabled()}
                             />
                         </div>
                     </Reveal>

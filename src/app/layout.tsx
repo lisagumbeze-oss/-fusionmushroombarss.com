@@ -13,12 +13,13 @@ import { ToastProvider } from "@/context/ToastContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { RecentlyViewedProvider } from "@/context/RecentlyViewedContext";
 import GeoDelivery from "@/components/GeoDelivery/GeoDelivery";
-import BackToTop from "@/components/BackToTop/BackToTop";
 import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
-import WhatsAppFloat from "@/components/WhatsAppFloat/WhatsAppFloat";
 import SmartsuppPosition from "@/components/SmartsuppPosition/SmartsuppPosition";
 import { WhatsAppProvider } from "@/context/WhatsAppContext";
-import { isWhatsAppEnabled } from "@/lib/whatsapp-server";
+import { ContactChannelsProvider } from "@/context/ContactChannelsContext";
+import ContactIconSprite from "@/components/ContactChannels/ContactIconSprite";
+import FloatingContactDock from "@/components/ContactChannels/FloatingContactDock";
+import { getContactPublicConfig } from "@/lib/contact-channels-server";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fusionmushroombarss.com"),
@@ -160,7 +161,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const whatsappEnabled = isWhatsAppEnabled();
+  const contactConfig = getContactPublicConfig();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -176,26 +177,28 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-background text-foreground">
+        <ContactIconSprite />
         <Suspense fallback={null}>
           <ScrollToTop />
         </Suspense>
         <GoogleAnalytics ga_id="G-403953413" />
-        <WhatsAppProvider enabled={whatsappEnabled}>
-          <ToastProvider>
-            <WishlistProvider>
-              <RecentlyViewedProvider>
-                <CartProvider>
-                  <LayoutWrapper>
-                    {children}
-                  </LayoutWrapper>
-                </CartProvider>
-              </RecentlyViewedProvider>
-            </WishlistProvider>
-          </ToastProvider>
-          
-          <BackToTop />
-          <WhatsAppFloat />
-        </WhatsAppProvider>
+        <ContactChannelsProvider config={contactConfig}>
+          <WhatsAppProvider enabled={contactConfig.whatsappEnabled}>
+            <ToastProvider>
+              <WishlistProvider>
+                <RecentlyViewedProvider>
+                  <CartProvider>
+                    <LayoutWrapper>
+                      {children}
+                    </LayoutWrapper>
+                  </CartProvider>
+                </RecentlyViewedProvider>
+              </WishlistProvider>
+            </ToastProvider>
+
+            <FloatingContactDock />
+          </WhatsAppProvider>
+        </ContactChannelsProvider>
         <SmartsuppPosition />
         
         {/* Smartsupp Live Chat script */}

@@ -10,6 +10,8 @@ const SHARED_DISALLOW = [
   '/wishlist',
   '/order/',
   '/debug-blog',
+  '/contact/whatsapp',
+  '/contact/telegram',
   '/go/whatsapp',
   '/private/',
 ];

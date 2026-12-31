@@ -57,6 +57,20 @@ export function EmailLayout({ preview, eyebrow, title, children }: EmailLayoutPr
                             <Link href="https://fusionmushroombarss.com/contact" style={footerLinkStyle}>
                                 Contact
                             </Link>
+                            {' · '}
+                            <Link
+                                href="https://fusionmushroombarss.com/contact/whatsapp?type=general"
+                                style={footerLinkStyle}
+                            >
+                                WhatsApp
+                            </Link>
+                            {' · '}
+                            <Link
+                                href="https://fusionmushroombarss.com/contact/telegram?type=general"
+                                style={footerLinkStyle}
+                            >
+                                Telegram
+                            </Link>
                         </Text>
                     </Section>
                 </Container>

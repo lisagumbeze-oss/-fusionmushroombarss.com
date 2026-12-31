@@ -6,7 +6,7 @@ import Link from 'next/link';
 import styles from './Footer.module.css';
 import LegalModal from '../Legal/LegalModal';
 import BrandLogo from '../BrandLogo';
-import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 
 export default function Footer() {
     const [legalType, setLegalType] = useState<'terms' | 'privacy' | 'refund' | null>(null);
@@ -43,11 +43,10 @@ export default function Footer() {
                     </div>
                     <p>Official Fusion Mushroom Bars. Triple lab-tested Belgian chocolate bars, precision-dosed gummies, and direct wholesale supply.</p>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '1rem' }}>
-                        <WhatsAppButton
+                        <ContactChannelIcons
                             type="general"
                             location="footer"
-                            size="circle"
-                            ariaLabel="Chat with Fusion Shroom Bars on WhatsApp"
+                            size="compact"
                         />
                     </div>
                 </div>

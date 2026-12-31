@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './cart.module.css';
@@ -8,7 +8,8 @@ import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { Reveal } from '@/components/Reveal';
 import PaymentMethodIcon from '@/components/checkout/PaymentMethodIcon';
-import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
+import { useContactChannels } from '@/context/ContactChannelsContext';
 import { Trash2, ShoppingBag, Loader2, ArrowRight, CircleHelp, BookOpen } from 'lucide-react';
 
 export default function CartPage() {
@@ -25,6 +26,19 @@ export default function CartPage() {
         cartCount,
     } = useCart();
     const { showToast } = useToast();
+    const { setPageContext } = useContactChannels();
+
+    useEffect(() => {
+        setPageContext({
+            type: 'cart',
+            cartItems: cart.map((item) => ({
+                slug: item.slug,
+                id: item.id,
+                quantity: item.quantity,
+            })),
+        });
+        return () => setPageContext(null);
+    }, [setPageContext, cart]);
 
     const [promoInput, setPromoInput] = useState('');
     const [isApplying, setIsApplying] = useState(false);
@@ -291,9 +305,9 @@ export default function CartPage() {
                                     }}
                                 >
                                     <span style={{ fontSize: '0.85rem', color: 'var(--foreground-muted, #4b515c)' }}>
-                                        Need help with your cart?
+                                        Need help with your order?
                                     </span>
-                                    <WhatsAppButton
+                                    <ContactChannelIcons
                                         type="cart"
                                         location="cart"
                                         cartItems={cart.map((item) => ({

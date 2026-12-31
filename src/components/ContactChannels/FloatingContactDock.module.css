@@ -1,0 +1,164 @@
+.sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: -1;
+}
+
+.dock {
+  position: fixed;
+  bottom: calc(var(--floating-bottom-offset, 16px) + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Physical left property by default, including RTL */
+.sideLeft {
+  left: 16px;
+  right: auto;
+}
+
+.sideRight {
+  right: 16px;
+  left: auto;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dockBtn {
+  width: 46px;
+  height: 46px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(17, 19, 21, 0.2);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.dockBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(17, 19, 21, 0.26);
+}
+
+.dockBtn:active {
+  transform: translateY(0);
+}
+
+.dockBtn:focus-visible {
+  outline: 2px solid var(--primary, #9a6b32);
+  outline-offset: 2px;
+}
+
+.glyph {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* Brand colors with >= 3:1 contrast against both light/dark surfaces and white glyph */
+.style_brand.whatsapp {
+  background: #1b8f45;
+  color: #ffffff;
+}
+
+.style_brand.telegram {
+  background: #0088cc;
+  color: #ffffff;
+}
+
+.style_mono.whatsapp,
+.style_mono.telegram {
+  background: #111315;
+  color: #ffffff;
+}
+
+.style_themed.whatsapp,
+.style_themed.telegram {
+  background: var(--primary, #9a6b32);
+  color: #ffffff;
+}
+
+/* Reserved slot so the dock never jumps when Back to top fades in/out */
+.backToTopSlot {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backToTop {
+  background: #111315;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.backToTopVisible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.backToTopHidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Mobile: sit cleanly above MobileBottomNav and respect safe-area insets */
+@media (max-width: 768px) {
+  .dock {
+    bottom: calc(
+      var(--mobile-bottom-nav-height, 65px) + env(safe-area-inset-bottom, 0px) +
+        var(--floating-bottom-offset, 12px)
+    );
+    gap: 8px;
+  }
+
+  .sideLeft {
+    left: 12px;
+  }
+
+  .sideRight {
+    right: 12px;
+  }
+
+  .dockBtn,
+  .backToTopSlot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .glyph {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dockBtn {
+    transition: none;
+  }
+  .dockBtn:hover,
+  .dockBtn:active {
+    transform: none;
+  }
+}

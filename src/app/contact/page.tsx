@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
 import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
 import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
-import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import {
     Mail,
     MapPin,
@@ -172,18 +172,17 @@ export default function ContactPage() {
                             })}
                             <Reveal delay={0.3}>
                                 <div className={styles.infoCard}>
-                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-                                        <div>
-                                            <h3>Instant chat</h3>
-                                            <p>Message our team directly on WhatsApp</p>
-                                        </div>
-                                        <WhatsAppButton
-                                            type="general"
-                                            location="contact"
-                                            size="circle"
-                                            ariaLabel="Chat with us on WhatsApp"
-                                        />
-                                    </div>
+                                    <h3>Instant chat</h3>
+                                    <p style={{ marginBottom: '0.85rem' }}>
+                                        Message our support team directly on WhatsApp or Telegram
+                                    </p>
+                                    <ContactChannelIcons
+                                        type="general"
+                                        location="contact_page"
+                                        pagePath="/contact"
+                                        pageTitle="Contact Us"
+                                        size="labeled"
+                                    />
                                 </div>
                             </Reveal>
                         </div>

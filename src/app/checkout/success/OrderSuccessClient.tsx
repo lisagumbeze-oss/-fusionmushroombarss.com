@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ShieldCheck, Mail, Copy, Package, CreditCard, Truck, Loader2, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/context/ToastContext';
 import { isBitcoinPaymentMethod } from '@/lib/bitcoin-payment';
-import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import styles from './success.module.css';
 
 interface PaymentMethodInfo {
@@ -166,12 +166,11 @@ export default function OrderSuccessClient({
             <Mail size={16} />
             Questions? Contact us
           </Link>
-          <WhatsAppButton
+          <ContactChannelIcons
             type={orderToken ? 'order' : 'general'}
             location="order_confirmation"
             orderToken={orderToken || undefined}
-            size="circle"
-            ariaLabel={orderToken ? `Ask about order #${orderRef} on WhatsApp` : 'Chat on WhatsApp'}
+            size="compact"
           />
         </div>
       </div>

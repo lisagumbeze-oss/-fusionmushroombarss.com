@@ -43,6 +43,8 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
           <p>We never sell or share your data with third parties for marketing purposes.</p>
           <h3>4. Cookies</h3>
           <p>We use essential cookies to maintain your shopping cart and session data.</p>
+          <h3>5. Messaging Channels</h3>
+          <p>If you contact us through WhatsApp or Telegram, your account name and number are visible to us and handled under those services&apos; terms.</p>
         </>
       )
     },
@@ -63,7 +65,13 @@ export default function LegalModal({ isOpen, onClose, type }: LegalModalProps) {
   }[type];
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
+    <div
+      className={styles.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={content.title}
+      onClick={onClose}
+    >
       <div className={`${styles.modal} glass-morphism`} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <h2>{content.title}</h2>

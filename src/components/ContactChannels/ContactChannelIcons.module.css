@@ -1,0 +1,188 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.wrap_card {
+  min-height: 44px;
+  justify-content: flex-start;
+}
+
+.wrap_detail {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: var(--surface, #f7f7f5);
+  border: 1px solid var(--surface-border, rgba(17, 19, 21, 0.08));
+  min-height: 54px;
+}
+
+.wrap_labeled {
+  width: 100%;
+  gap: 0.65rem;
+}
+
+.caption {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground-muted, #4b515c);
+  line-height: 1.3;
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary, #9a6b32);
+  outline-offset: 2px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Visual circle/rounded badge inside a 44px touch target */
+.visual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(17, 19, 21, 0.14);
+}
+
+.glyph {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* Card size: 44px minimum touch area, 36px visual badge */
+.card {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.card .visual {
+  width: 36px;
+  height: 36px;
+}
+
+.card .glyph {
+  width: 18px;
+  height: 18px;
+}
+
+/* Detail / Compact icon-only buttons: 44px touch target */
+.detail,
+.compact {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.detail .visual,
+.compact .visual {
+  width: 40px;
+  height: 40px;
+}
+
+.detail .glyph,
+.compact .glyph {
+  width: 20px;
+  height: 20px;
+}
+
+/* Labeled buttons for Contact & Wholesale inquiry pages */
+.labeled {
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(17, 19, 21, 0.12);
+}
+
+.labeled .visual {
+  width: auto;
+  height: auto;
+  box-shadow: none;
+  background: transparent !important;
+}
+
+.labeled .glyph {
+  width: 19px;
+  height: 19px;
+}
+
+.labelText {
+  line-height: 1.2;
+}
+
+/* Brand color style (WCAG >= 3:1 contrast against both white surface and white glyph) */
+.style_brand.whatsapp .visual,
+.style_brand.whatsapp.labeled {
+  background: #1b8f45;
+  color: #ffffff;
+}
+
+.style_brand.telegram .visual,
+.style_brand.telegram.labeled {
+  background: #0088cc;
+  color: #ffffff;
+}
+
+/* Mono style */
+.style_mono .visual,
+.style_mono.labeled {
+  background: #111315;
+  color: #ffffff;
+}
+
+/* Themed style */
+.style_themed .visual,
+.style_themed.labeled {
+  background: var(--primary, #9a6b32);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

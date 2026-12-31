@@ -6,7 +6,7 @@ import { useCart } from '@/context/CartContext';
 import styles from './CartDropdown.module.css';
 import Image from 'next/image';
 import { ShoppingCart, X, Trash2 } from 'lucide-react';
-import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 
 export default function CartDropdown() {
   const { cart, cartCount, cartTotal, removeFromCart, updateQuantity } = useCart();
@@ -107,7 +107,7 @@ export default function CartDropdown() {
                 <span style={{ fontSize: '0.8rem', color: 'var(--foreground-muted, #4b515c)' }}>
                   Need help?
                 </span>
-                <WhatsAppButton
+                <ContactChannelIcons
                   type="cart"
                   location="mini_cart"
                   cartItems={cart.map((item) => ({

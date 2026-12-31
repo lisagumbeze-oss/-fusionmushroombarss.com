@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 
 export const metadata: Metadata = {
   title: 'Page Not Found (404) | Official Fusion Mushroom Bars',
@@ -108,6 +109,17 @@ export default function NotFound() {
         >
           Seasonal Deals
         </Link>
+      </div>
+
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '28px' }}>
+        <ContactChannelIcons
+          type="general"
+          location="not_found"
+          pagePath="/404"
+          pageTitle="Page Not Found"
+          size="compact"
+          caption="Need help finding a product?"
+        />
       </div>
 
       <nav

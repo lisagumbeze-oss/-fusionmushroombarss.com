@@ -79,6 +79,8 @@
 
   /* Floating widgets */
   --mobile-bottom-nav-height: 65px;
+  --floating-bottom-offset: 16px;
+  --floating-dock-clearance: 80px;
   --floating-widget-right: 1.25rem;
   --floating-widget-left: 1.25rem;
   --floating-widget-bottom: 1.25rem;

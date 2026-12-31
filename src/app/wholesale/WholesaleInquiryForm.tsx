@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Send, CheckCircle2, MessageCircle } from 'lucide-react';
-import { buildWhatsAppRedirectHref } from '@/lib/whatsapp';
+import { Send, CheckCircle2 } from 'lucide-react';
+import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import { useToast } from '@/context/ToastContext';
 import styles from './wholesale.module.css';
 
@@ -43,8 +43,6 @@ export default function WholesaleInquiryForm() {
     }
   };
 
-  const waUrl = buildWhatsAppRedirectHref({ type: 'wholesale' });
-
   return (
     <div id="large-order-inquiry" className={styles.inquiryGrid}>
       <div>
@@ -54,15 +52,13 @@ export default function WholesaleInquiryForm() {
           Need recurring distributor supply, custom flavor assortments, or freight shipping? Reach
           out to our wholesale desk directly for tailored pricing and lead times.
         </p>
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.secondaryBtn}
-        >
-          <MessageCircle size={18} />
-          Chat with Wholesale on WhatsApp
-        </a>
+        <ContactChannelIcons
+          type="wholesale"
+          location="wholesale"
+          pagePath="/wholesale"
+          pageTitle="Wholesale & Bulk Orders"
+          size="labeled"
+        />
       </div>
 
       <form className={styles.inquiryForm} onSubmit={handleSubmit}>

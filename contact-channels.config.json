@@ -1,0 +1,42 @@
+{
+  "enabled": true,
+  "linkMode": "server",
+  "brandName": "Fusion Mushroom Bars",
+  "whatsapp": {
+    "enabled": true
+  },
+  "telegram": {
+    "enabled": true
+  },
+  "dock": {
+    "side": "left",
+    "backToTop": true,
+    "showAfterScrollPx": 300
+  },
+  "iconStyle": "brand",
+  "showPriceInMessage": true,
+  "messageTemplates": {
+    "product": {
+      "en": "Hello {Brand}, I'm interested in this product:\n{ProductName}{VariantLine}{QtyLine}{PriceLine}{SkuLine}\n{Url}\nIs it available?"
+    },
+    "out_of_stock": {
+      "en": "Hello {Brand}, please let me know when {ProductName} is back in stock.\n{Url}"
+    },
+    "cart": {
+      "en": "Hello {Brand}, I need help with my cart:\n{Items}{TotalLine}\n{Url}"
+    },
+    "wholesale": {
+      "en": "Hello {Brand}, I'd like a wholesale quote:\n{Selection}\n{Url}"
+    },
+    "order": {
+      "en": "Hello {Brand}, I have a question about my order #{OrderRef}."
+    },
+    "general": {
+      "en": "Hello {Brand}, I have a question regarding {PageContext}."
+    }
+  },
+  "excludePages": [
+    "/admin"
+  ],
+  "telegramClipboardFallback": false
+}
