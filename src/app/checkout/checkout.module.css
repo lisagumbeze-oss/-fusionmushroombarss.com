@@ -539,6 +539,27 @@
   margin-bottom: 0;
 }
 
+.cryptoGuideLinkWrap {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+  color: var(--foreground-muted);
+}
+
+.cryptoGuideLink {
+  display: inline;
+  min-height: auto;
+  min-width: auto;
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cryptoGuideLink:hover {
+  color: var(--foreground);
+}
+
 .bitcoinAddress {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.875rem;

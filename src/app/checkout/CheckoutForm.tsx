@@ -631,6 +631,19 @@ export default function CheckoutForm({
                         ? 'Place your order first, send BTC to the address above, then click "I have Paid" on the confirmation page.'
                         : 'Place your order first, then send payment. We process orders once payment is confirmed.'}
                     </p>
+                    {isBitcoinSelected && (
+                      <p className={styles.cryptoGuideLinkWrap}>
+                        New to Bitcoin?{' '}
+                        <Link
+                          href="/how-to-pay-with-crypto"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.cryptoGuideLink}
+                        >
+                          Read our step-by-step crypto payment guide →
+                        </Link>
+                      </p>
+                    )}
                   </div>
                 )}
 

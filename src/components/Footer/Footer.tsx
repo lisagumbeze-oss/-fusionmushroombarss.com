@@ -63,6 +63,7 @@ export default function Footer() {
                 </div>
                 <div className={styles.column}>
                     <h4>GUIDES & REVIEWS</h4>
+                    <Link href="/how-to-pay-with-crypto" className={styles.footerLink}>How to Pay with Crypto</Link>
                     <Link href="/mushroom-chocolate-bars" className={styles.footerLink}>Mushroom Chocolate Guide</Link>
                     <Link href="/buy-shroom-bars" className={styles.footerLink}>How to Buy Shroom Bars</Link>
                     <Link href="/microdosing-chocolate" className={styles.footerLink}>Microdosing Protocol</Link>

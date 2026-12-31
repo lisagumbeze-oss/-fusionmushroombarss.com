@@ -31,6 +31,11 @@ export const guideLinks: NavLink[] = [
     href: '/neau-tropics',
     description: 'In-depth product review',
   },
+  {
+    label: 'How to Pay with Crypto',
+    href: '/how-to-pay-with-crypto',
+    description: 'Bitcoin payment guide (10% off)',
+  },
 ];
 
 export function buildMainNavigation(shopCategories: string[] = []): NavItem[] {
