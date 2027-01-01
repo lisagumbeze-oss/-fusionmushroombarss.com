@@ -132,7 +132,6 @@ async function buildTruthfulFallbacks(): Promise<SocialProofNotice[]> {
   const activeProducts = await prisma.product.findMany({
     where: {
       isActive: true,
-      stock: { gt: 0 },
     },
     include: {
       reviews: {
@@ -175,26 +174,7 @@ async function buildTruthfulFallbacks(): Promise<SocialProofNotice[]> {
     }
   }
 
-  // 2. Real low stock (only when true: 1 <= stock <= 5)
-  if (fallbacks.lowStock) {
-    const lowStock = eligibleProducts
-      .filter((p) => p.stock > 0 && p.stock <= 5)
-      .slice(0, 3);
-
-    for (const p of lowStock) {
-      notices.push({
-        type: 'low_stock',
-        productId: p.id,
-        productName: p.name,
-        productImage: p.image,
-        productUrl: `/shop/${p.slug}`,
-        productKind: p.category.toLowerCase() === 'wholesale' ? 'wholesale' : 'retail',
-        locationLabel: '',
-        timeBucket: '',
-        metaLabel: `Only ${p.stock} left in stock`,
-      });
-    }
-  }
+  // 2. Low-stock notices disabled (unlimited inventory)
 
   // 3. Real new arrivals (most recently added active in-stock products)
   if (fallbacks.newArrival) {
@@ -337,7 +317,7 @@ export async function getSocialProofPayload(): Promise<SocialProofPayload> {
         // One notice per order per session, picking first eligible distinct product
         for (const item of order.items) {
           const product = item.product;
-          if (!product || !product.isActive || product.stock <= 0) continue;
+          if (!product || !product.isActive) continue;
           if (isExcludedCategory(product.category)) continue;
           if (isExcludedProduct(product.id, product.slug)) continue;
           if (seenProductIds.has(product.id)) continue;

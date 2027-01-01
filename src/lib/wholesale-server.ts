@@ -84,12 +84,6 @@ export async function validateAndPriceSelection(
     if (!prod) {
       return { error: `Product ${productId} is no longer available.`, status: 400 };
     }
-    if (prod.stock < quantity) {
-      return {
-        error: `Requested quantity (${quantity}) for "${prod.name}" exceeds available stock (${prod.stock}).`,
-        status: 400,
-      };
-    }
     entries.push({ product: prod, quantity });
   }
 

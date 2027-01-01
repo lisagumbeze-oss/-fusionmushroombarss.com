@@ -139,11 +139,7 @@ export default function WholesaleBuilder({ products, categories }: WholesaleBuil
   }, [setPageContext, wholesaleItems, selectedCategory]);
 
   const setProductQty = (product: WholesaleProductInput, nextRaw: number) => {
-    const maxStock = product.stock ?? 999;
-    const clamped = Math.max(0, Math.min(maxStock, Math.floor(nextRaw || 0)));
-    if (nextRaw > maxStock) {
-      showToast(`Only ${maxStock} units of ${product.name} in stock.`, 'error');
-    }
+    const clamped = Math.max(0, Math.floor(nextRaw || 0));
     setQuantities((prev) => {
       const next = { ...prev };
       if (clamped <= 0) delete next[product.id];
@@ -337,7 +333,7 @@ export default function WholesaleBuilder({ products, categories }: WholesaleBuil
                       <div className={styles.productMeta}>
                         {product.category}
                         {product.weight ? ` · ${product.weight}` : ''}
-                        {product.stock != null ? ` · ${product.stock} in stock` : ''}
+                        {' · In stock'}
                       </div>
                     </div>
                     <div className={styles.priceCol}>
@@ -358,7 +354,6 @@ export default function WholesaleBuilder({ products, categories }: WholesaleBuil
                       <input
                         type="number"
                         min={0}
-                        max={product.stock ?? 999}
                         value={qty}
                         onChange={(e) => setProductQty(product, parseInt(e.target.value, 10) || 0)}
                         className={styles.qtyInput}

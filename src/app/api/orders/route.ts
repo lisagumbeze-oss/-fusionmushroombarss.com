@@ -88,16 +88,7 @@ export async function POST(request: Request) {
                         throw new Error(`Product ${item.productName} not found`);
                     }
 
-                    if (product.stock < item.quantity) {
-                        throw new Error(`Insufficient stock for ${product.name}. Only ${product.stock} left.`);
-                    }
-
                     dbProducts.set(product.id, product);
-
-                    await tx.product.update({
-                        where: { id: item.productId },
-                        data: { stock: { decrement: item.quantity } },
-                    });
                 }
             }
 

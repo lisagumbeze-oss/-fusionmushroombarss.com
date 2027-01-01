@@ -53,7 +53,7 @@ export function buildProductQuestions(product: ProductQaInput): QuestionAnswer[]
     question: `Where can I buy authentic ${shortName} online?`,
     answer: `You can order authentic ${shortName} directly from ${facts.brand.name} at ${facts.brand.website}. ${facts.shipping.dispatchTime} from our Los Angeles, CA hub, with delivery to ${facts.shipping.areas.join(
       ', '
-    )}. ${product.stock > 0 ? `Currently in stock (${product.stock} units available).` : 'Currently out of stock.'}`,
+    )}. Currently in stock and ready to ship.`,
   };
 
   const qUse: QuestionAnswer = {

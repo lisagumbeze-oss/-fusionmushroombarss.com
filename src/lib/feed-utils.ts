@@ -17,7 +17,7 @@ export function buildGoogleMerchantXml(products: Product[], origin: string): str
         const link = `${origin}/shop/${product.slug}`;
         const imageLink = product.image.startsWith('http') ? product.image : `${origin}${product.image}`;
         const price = `${product.price.toFixed(2)} USD`;
-        const availability = product.stock > 0 ? 'in stock' : 'out of stock';
+        const availability = 'in stock';
         const brand = 'Fusion';
         const category = xmlEscape(product.category || 'Candy & Chocolate');
 
@@ -55,7 +55,7 @@ export function buildGoogleMerchantCsv(products: Product[], origin: string): str
         const link = `${origin}/shop/${product.slug}`;
         const imageLink = product.image.startsWith('http') ? product.image : `${origin}${product.image}`;
         const price = `${product.price.toFixed(2)} USD`;
-        const availability = product.stock > 0 ? 'in stock' : 'out of stock';
+        const availability = 'in stock';
         const brand = '"Fusion"';
         const category = `"${(product.category || 'Candy & Chocolate').replace(/"/g, '""')}"`;
 

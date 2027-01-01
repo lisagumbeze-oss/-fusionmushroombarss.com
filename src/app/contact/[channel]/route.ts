@@ -204,14 +204,6 @@ export async function GET(
     const product = await lookupProduct(searchParams.get('p'));
     if (!product) {
       message = buildContactMessage({ kind: 'general', pagePath, pageTitle }, channel);
-    } else if (product.stock <= 0) {
-      message = buildContactMessage(
-        {
-          kind: 'out_of_stock',
-          product: { name: product.name, slug: product.slug },
-        },
-        channel
-      );
     } else {
       const variantParam = (searchParams.get('v') || '').trim().toLowerCase();
       const variantLabel = KNOWN_VARIANTS[variantParam] || null;

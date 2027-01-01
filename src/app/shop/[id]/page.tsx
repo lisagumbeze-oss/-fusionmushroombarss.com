@@ -115,10 +115,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                     url: `https://fusionmushroombarss.com/shop/${product.slug}`,
                     priceCurrency: 'USD',
                     price: Number(product.price).toFixed(2),
-                    availability:
-                        product.stock > 0
-                            ? 'https://schema.org/InStock'
-                            : 'https://schema.org/OutOfStock',
+                    availability: 'https://schema.org/InStock',
                     seller: {
                         '@id': 'https://fusionmushroombarss.com/#organization',
                     },

@@ -126,7 +126,7 @@ export function buildProductQuickAnswer(product: {
       product.weight ? ` (${product.weight})` : ''
     } available directly from Official Fusion Mushroom Bars at ${formatUsd(
       product.price
-    )} per unit (${product.stock > 0 ? 'in stock' : 'currently out of stock'}). Orders dispatch discreetly within 48 hours, include an automatic ${BITCOIN_DISCOUNT_PERCENT}% Bitcoin checkout discount, and drop to ${formatUsd(
+    )} per unit (in stock). Orders dispatch discreetly within 48 hours, include an automatic ${BITCOIN_DISCOUNT_PERCENT}% Bitcoin checkout discount, and drop to ${formatUsd(
       bulkUnit
     )}/unit at 6+ mix-and-match units.`,
     linkHref: '/wholesale',

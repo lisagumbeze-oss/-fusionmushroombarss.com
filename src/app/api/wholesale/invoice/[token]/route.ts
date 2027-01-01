@@ -47,13 +47,11 @@ export async function GET(
 
     for (const line of savedLines) {
       const prod = liveMap.get(line.productId);
-      if (!prod || prod.stock <= 0) {
+      if (!prod) {
         stockAdjusted = true;
         continue;
       }
-      const safeQty = Math.min(line.quantity, prod.stock);
-      if (safeQty !== line.quantity) stockAdjusted = true;
-      restoredItems.push({ productId: prod.id, quantity: safeQty });
+      restoredItems.push({ productId: prod.id, quantity: line.quantity });
     }
 
     const liveSummary = calculateWholesaleOrder(
