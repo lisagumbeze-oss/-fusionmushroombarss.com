@@ -59,7 +59,7 @@ export async function GET(request: NextRequest) {
   const payload = await getSocialProofPayload();
 
   const headers: Record<string, string> = {
-    'Cache-Control': 'public, max-age=60, s-maxage=180',
+    'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
     'X-Robots-Tag': 'noindex, nofollow',
   };
 

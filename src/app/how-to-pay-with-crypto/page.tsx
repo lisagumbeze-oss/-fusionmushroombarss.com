@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { BITCOIN_DISCOUNT_PERCENT } from '@/lib/bitcoin-payment';
 import HowToPayCryptoClient from './HowToPayCryptoClient';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: `How to Buy & Pay with Crypto (Save ${BITCOIN_DISCOUNT_PERCENT}%)`,
   description: `Step-by-step guide to buying and paying with Bitcoin (BTC) on Fusion Mushroom Bars via MoonPay, buy.bitcoin.com, or Coinbase. Automatic ${BITCOIN_DISCOUNT_PERCENT}% OFF at checkout.`,

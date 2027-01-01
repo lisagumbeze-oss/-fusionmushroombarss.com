@@ -12,6 +12,8 @@ import { ArrowRight, Mail, ShoppingBag, BookOpen, FlaskConical } from 'lucide-re
 import ContactChannelIcons from '@/components/ContactChannels/ContactChannelIcons';
 import { isWhatsAppEnabled, isTelegramEnabled } from '@/lib/contact-channels-server';
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
     const fallback: Metadata = {
         title: 'Frequently Asked Questions | Official Fusion Shroom Bars',

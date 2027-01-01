@@ -8,6 +8,8 @@ import QuickAnswer from '@/components/QuickAnswer/QuickAnswer';
 import { STATIC_QUICK_ANSWERS } from '@/lib/quick-answer';
 import { ArrowRight, FlaskConical, Award, ShieldCheck, Search, BookOpen, Mail } from 'lucide-react';
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
     const fallback: Metadata = {
         title: 'About Official Fusion Shroom Bars | Our Story & Standards',

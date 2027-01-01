@@ -8,7 +8,9 @@ export async function GET() {
         const methods = await prisma.manualPaymentMethod.findMany({
             orderBy: { createdAt: 'desc' },
         });
-        return NextResponse.json(methods);
+        return NextResponse.json(methods, {
+            headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+        });
     } catch (error) {
         console.error('Error fetching payment methods:', error);
         return NextResponse.json({ error: 'Failed to fetch payment methods' }, { status: 500 });
