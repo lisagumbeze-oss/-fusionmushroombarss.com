@@ -6,7 +6,6 @@ import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import { CartProvider } from "@/context/CartContext";
-import Script from "next/script";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { ToastProvider } from "@/context/ToastContext";
@@ -200,42 +199,6 @@ export default function RootLayout({
           </WhatsAppProvider>
         </ContactChannelsProvider>
         <SmartsuppPosition />
-        
-        {/* Smartsupp Live Chat script */}
-        <Script
-          id="smartsupp-chat"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window._smartsupp = window._smartsupp || {};
-              window._smartsupp.key = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
-              window._smartsupp.color = '#111315';
-              if (window.matchMedia('(max-width: 768px)').matches) {
-                var nav = 65;
-                var gap = 12;
-                var buffer = 16;
-                var safe = 0;
-                try {
-                  var probe = document.createElement('div');
-                  probe.style.cssText = 'position:fixed;bottom:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none;';
-                  document.body.appendChild(probe);
-                  safe = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
-                  document.body.removeChild(probe);
-                } catch (e) {}
-                window._smartsupp.offsetY = Math.ceil(nav + safe + gap + buffer);
-              }
-              window.smartsupp||(function(d) {
-                var s,c,o=window.smartsupp=function(){ o._.push(arguments)};o._=[];
-                s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-                c.type='text/javascript';c.charset='utf-8';c.async=true;
-                c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
-              })(document);
-            `,
-          }}
-        />
-        <noscript>
-          Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a>
-        </noscript>
       </body>
     </html>
   );
