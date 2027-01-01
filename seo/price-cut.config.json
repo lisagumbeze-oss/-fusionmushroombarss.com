@@ -4,7 +4,7 @@
   "maxPercent": 15,
   "stepPercent": 0.5,
   "distribution": "uniform",
-  "seed": "fusion-cut-2026-12-26-a7f3e9b2",
+  "seed": "fusion-cut-2027-01-01-round2",
   "marginFloorPercent": 10,
   "rounding": {
     "strategy": "preserveEnding",

@@ -18,7 +18,7 @@ export const products: Product[] = [
     {
         "id": "laughing-gas-x-fusion",
         "name": "LAUGHING GAS X FUSION - Fusion Mushroom Bars",
-        "price": 26.99,
+        "price": 22.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "LAUGHING GAS X FUSION, LAUGHING GAS X FUSION,Tremendous Fusion Bars,Fusion bar,fusion mushroom bars,fusion shroom bars,Rainbow Runtz Fusion Bar,White Truffle Fusion Bar,Coco Fusion Bar,fusion x laughing gas,Rainbow Runtz,White Truffle,Tremendous",
@@ -34,7 +34,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bars-key-lime-pie",
         "name": "Fusion Bars key Lime Pie - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bars key Lime Pie",
@@ -50,7 +50,7 @@ export const products: Product[] = [
     {
         "id": "a-box-of-fusion-gummies",
         "name": "A Box of Fusion Gummies - Fusion Mushroom Bars",
-        "price": 27,
+        "price": 23,
         "regularPrice": null,
         "category": "Gummies",
         "description": "A Box of Fusion Gummies,fusion mushroom bars,fusion shroom bars,mushroom gummy,polkadot gummies,fusion bars,fusion chocolate bar,mushroom bites gummies,mushroom.gummies",
@@ -65,7 +65,7 @@ export const products: Product[] = [
     {
         "id": "neau-tropics-magic-mushroom-chocolate-bars",
         "name": "Neau Tropics Magic Mushroom Chocolate Bars",
-        "price": 29.99,
+        "price": 25.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Neau Tropics Magic Mushroom Chocolate Bars,neau tropics chocolate bar,neau tropics,Neau Tropics Chocolate,Neau Tropics gummies,Fusion bar,fusion mushroom bars,fusion shroom bars",
@@ -81,7 +81,7 @@ export const products: Product[] = [
     {
         "id": "fusion-x-whole-melt-extract-box-of-10",
         "name": "Fusion X Whole Melt Extract Box of 10 - Fusion Mushroom Bars",
-        "price": 171,
+        "price": 149,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "Fusion X Whole Melt Extract Box of 10",
@@ -97,7 +97,7 @@ export const products: Product[] = [
     {
         "id": "fusion-x-whole-melt-50-stacks-box",
         "name": "Fusion X Whole Melt 50 stacks box - Fusion Mushroom Bars",
-        "price": 792,
+        "price": 697,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "Fusion X Whole Melt 50 stacks box",
@@ -113,7 +113,7 @@ export const products: Product[] = [
     {
         "id": "fusion-x-whole-melt-wholesale-2000-mg-vaporizer",
         "name": "Fusion X Whole Melt Wholesale 2000 MG Vaporizer | Bulk Extracts",
-        "price": 3356,
+        "price": 2886,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "Get the Fusion X Whole Melt Wholesale 2000 MG Vaporizer at wholesale price — powerful, portable, and infused with premium whole melt extracts. Fusion Shroom Bars approved.",
@@ -129,8 +129,8 @@ export const products: Product[] = [
     {
         "id": "almond-crush-fusion-magic-mushroom-bar",
         "name": "Almond Crush Fusion Magic Mushroom Bar",
-        "price": 25.99,
-        "regularPrice": 34.99,
+        "price": 22.99,
+        "regularPrice": 25.99,
         "category": "Chocolate Bars",
         "description": "Fusion Bars Almond Crush is a masterpiece of Belgian confectionery and psilocybin extraction. Pure and potent.",
         "image": "/images/products/almond-crush.png",
@@ -142,7 +142,7 @@ export const products: Product[] = [
     {
         "id": "birthday-cake-fusion-magic-mushroom-bar",
         "name": "Birthday Cake Fusion Magic Mushroom Bar",
-        "price": 25.99,
+        "price": 22.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Sweet and celebratory. Fusion Birthday Cake bars are the perfect way to elevate any occasion.",
@@ -155,7 +155,7 @@ export const products: Product[] = [
     {
         "id": "mimosa-haze-fusion-x-whole-melt",
         "name": "Mimosa Haze Fusion X Whole Melt - Fusion Mushroom Bars",
-        "price": 22,
+        "price": 19,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "Mimosa Haze Fusion X Whole Melt, fusion mimosa haze, mimosa haze whole melt",
@@ -171,7 +171,7 @@ export const products: Product[] = [
     {
         "id": "super-limon-haze-fusion-x-wholemelt",
         "name": "Super Limon Haze Fusion X Wholemelt | 2G Live Diamond Extracts",
-        "price": 22,
+        "price": 19,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "Feel the zesty rush of Super Limon Haze Fusion X Wholemelt — packed with 2 grams of Live Diamond for elevated potency and bold citrus flavor. This premium extract combines the energizing profile of Super Limon Haze with the power of Fusion X Whole Melt Extracts, delivering a smooth and flavorful ride. Whether you're chasing creativity or a clean cerebral lift, this is your go-to for premium quality and unforgettable experience. Proudly part of the Fusion Mushroom Bars collection. More from the Fusion X collection: 🔹 Fusion X Whole Melt Extract Box of 10 🔹 Fusion X Whole Melt 50 Stacks Box 🔹 Fusion X Whole Melt Wholesale 🔹 Mimosa Haze Fusion X Whole Melt 🔹 Fusion X Whole Melt Wholesale Price / 2000 MG Vaporizer 🔹 Visit the Fusion Mushroom Bars homepage for more Fusion Shroom Bars.",
@@ -187,7 +187,7 @@ export const products: Product[] = [
     {
         "id": "a-box-of-10-fusion-gummies",
         "name": "A Box of 10 Fusion Gummies - Fusion Mushroom Bars",
-        "price": 171,
+        "price": 150,
         "regularPrice": null,
         "category": "Gummies",
         "description": "A Box of 10 Fusion Gummies",
@@ -202,7 +202,7 @@ export const products: Product[] = [
     {
         "id": "fusion-x-whole-melt-wholesale",
         "name": "Fusion X Whole Melt Wholesale - Fusion Mushroom Bars",
-        "price": 1290,
+        "price": 1148,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "Fusion X Whole Melt Wholesale",
@@ -218,7 +218,7 @@ export const products: Product[] = [
     {
         "id": "fusion-cactus-cooler-gummies",
         "name": "Fusion Cactus Cooler Gummies - Fusion Mushroom Bars",
-        "price": 30,
+        "price": 26,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Cactus Cooler Gummies",
@@ -233,7 +233,7 @@ export const products: Product[] = [
     {
         "id": "fusion-cherry-lime-gummies",
         "name": "Fusion Cherry Lime Gummies - Fusion Mushroom Bars",
-        "price": 31,
+        "price": 27,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Cherry Lime Gummies",
@@ -248,7 +248,7 @@ export const products: Product[] = [
     {
         "id": "fusion-gummies-berry-citrus",
         "name": "Fusion Gummies Berry Citrus - Fusion Mushroom Bars",
-        "price": 30,
+        "price": 27,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Gummies Berry Citrus",
@@ -263,7 +263,7 @@ export const products: Product[] = [
     {
         "id": "fusion-gummies-grape-slushe",
         "name": "Fusion Gummies Grape Slushe - Fusion Mushroom Bars",
-        "price": 31,
+        "price": 27,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Gummies Grape Slushe",
@@ -278,7 +278,7 @@ export const products: Product[] = [
     {
         "id": "fusion-gummies-hawaiian-punch",
         "name": "Fusion Gummies Hawaiian Punch - Fusion Mushroom Bars",
-        "price": 31,
+        "price": 27,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Gummies Hawaiian Punch",
@@ -293,7 +293,7 @@ export const products: Product[] = [
     {
         "id": "fusion-gummies-lavender-lemonade",
         "name": "Fusion Gummies Lavender Lemonade - Fusion Mushroom Bars",
-        "price": 31,
+        "price": 27,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Gummies Lavender Lemonade",
@@ -308,7 +308,7 @@ export const products: Product[] = [
     {
         "id": "fusion-gummies-raspberry-goji",
         "name": "Fusion Gummies Raspberry Goji - Fusion Mushroom Bars",
-        "price": 30,
+        "price": 26,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Gummies Raspberry Goji",
@@ -323,7 +323,7 @@ export const products: Product[] = [
     {
         "id": "fusion-gummies-sour-apple",
         "name": "Fusion Gummies Sour Apple - Fusion Mushroom Bars",
-        "price": 31,
+        "price": 27,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Gummies Sour Apple",
@@ -338,7 +338,7 @@ export const products: Product[] = [
     {
         "id": "fusion-gummies-watermelon",
         "name": "Fusion Gummies Watermelon - Fusion Mushroom Bars",
-        "price": 30,
+        "price": 26,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Gummies Watermelon",
@@ -353,7 +353,7 @@ export const products: Product[] = [
     {
         "id": "fusion-passion-fruit-gummies",
         "name": "Fusion Passion Fruit Gummies",
-        "price": 30,
+        "price": 26,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Passion Fruit Gummies,fusion mushroom bars,fusion shroom bars",
@@ -368,7 +368,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-cinnamon-toast",
         "name": "Fusion Bar Cinnamon Toast - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Cinnamon Toast",
@@ -384,7 +384,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-kit-cats",
         "name": "Fusion Bar Kit Cats - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Kit Cats, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -400,7 +400,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-pretzel-sea-salt",
         "name": "Fusion Bar Pretzel Sea Salt - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Pretzel Sea Salt",
@@ -416,7 +416,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-twixy",
         "name": "Fusion Bar Twixy - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Twixy",
@@ -432,7 +432,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-thin-mint",
         "name": "Fusion Bar Thin Mint - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Thin Mint, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -448,7 +448,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-rocky-rodeo",
         "name": "Fusion Bar Rocky Rodeo - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Rocky Rodeo, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -464,7 +464,7 @@ export const products: Product[] = [
     {
         "id": "strawberries-and-cream",
         "name": "Strawberries and Cream - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Strawberries and Cream, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -480,7 +480,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-nurdz",
         "name": "Fusion Bar Nurdz - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Nurdz, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -496,7 +496,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-milk-chocolate",
         "name": "Fusion Bar Milk Chocolate - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Milk Chocolate,mushroom chocolate bar,shroom bars,shroom chocolate bar,psilocybin chocolate,Fusion bar,fusion mushroom bars,fusion shroom bars Fusion Bar Milk Chocolate, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -512,7 +512,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-matcha",
         "name": "Fusion Bar Matcha - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Matcha,shroom choclate bar,1up mushroom chocolate,Fusion bar,fusion mushroom bars,fusion shroom bars",
@@ -528,7 +528,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-em-and-ems",
         "name": "Fusion Bar Em and Ems - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Em and Ems, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -544,7 +544,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-fruit-loops",
         "name": "Fusion Bar Fruit Loops - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Fruit Loops, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -560,7 +560,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-ferrari-rocher",
         "name": "Fusion Bar Ferrari Rocher - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Ferrari Rocher, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -576,7 +576,7 @@ export const products: Product[] = [
     {
         "id": "fusion-crunch",
         "name": "Fusion Crunch - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Crunch, Fusion Crunch, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -592,7 +592,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-cookie-dough",
         "name": "Fusion Bar Cookie Dough - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Cookie Dough, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -608,7 +608,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-kapn-krunch",
         "name": "Fusion Bar KapN krunch - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar KapN krunch, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -624,7 +624,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-birthday-cake",
         "name": "Fusion Bar Birthday Cake - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Birthday Cake",
@@ -640,7 +640,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bars-banana-chocolate",
         "name": "Fusion Bars Banana Chocolate - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bars Banana Chocolate, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -656,7 +656,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bars-almond-crush",
         "name": "Fusion Bars Almond Crush - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bars Almond Crush Fusion Bars Almond Crush,Almond Crush Fusion Bars,fusion bar,fusion mushroom bars,fusion shroom bars",
@@ -672,7 +672,7 @@ export const products: Product[] = [
     {
         "id": "nerds-fusion-bars",
         "name": "Nerds Fusion Bars - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Nerds Fusion Bars Nerds Fusion Bars",
@@ -688,7 +688,7 @@ export const products: Product[] = [
     {
         "id": "fusion-100-bars-boutique-box",
         "name": "Fusion 100 Bars Boutique Box 10 Flavors-official fusion bar",
-        "price": 1174,
+        "price": 1004,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion 100 Bars Boutique Box 10 Flavors are the ultimate indulgence for the adventurous chocolate lover! Fusion 100 Bars Boutique Box",
@@ -704,7 +704,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-horchata",
         "name": "Fusion Bar Horchata - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Horchata, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -720,7 +720,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-cotton-candy",
         "name": "Fusion Bar Cotton Candy - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Cotton Candy, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -736,7 +736,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-heath",
         "name": "Fusion Bar Heath - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Heath, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -752,7 +752,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-lemon-blueberry",
         "name": "Fusion Bar Lemon Blueberry - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Lemon Blueberry,",
@@ -768,7 +768,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-peanut-butter",
         "name": "Fusion Bar Peanut butter - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Peanut butter, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -784,7 +784,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bars-peanut-butter",
         "name": "Fusion Bars Peanut Butter - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bars Peanut Butter are the ultimate indulgence for the adventurous chocolate lover!",
@@ -800,7 +800,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bars-mocha",
         "name": "Fusion Bars Mocha - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion bar, fusion mushroom bars, fusion shroom bars, Fusion Bars Mocha",
@@ -816,7 +816,7 @@ export const products: Product[] = [
     {
         "id": "fusion-mushroom-bars-wholesale",
         "name": "Fusion Mushroom Bars Wholesale - Fusion Mushroom Bars",
-        "price": 26,
+        "price": 23,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "Fusion Mushroom Bars Wholesale",
@@ -832,7 +832,7 @@ export const products: Product[] = [
     {
         "id": "fusion-mushroom-chocolate-bar",
         "name": "Fusion Mushroom Chocolate Bar - Fusion Chocolate Bar Single Box",
-        "price": 175.99,
+        "price": 156.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "A box Contains 10 Bars fusion mushroom chocolate bar",
@@ -848,7 +848,7 @@ export const products: Product[] = [
     {
         "id": "magic-mushroom-chocolates",
         "name": "Magic Mushroom Chocolates - Fusion Chocolate Bar",
-        "price": 27,
+        "price": 23,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "We have over 30 different fusion bars, A box Contains 10 Bars. There is definitely something for everyone. Our Bulk Fusion Bar Chocolate are quite unique from other mushroom chocolate bars due to their healing factor and intense trip. Fusion bars though we are still new in the market but are currently among the top 5 most sort after mushroom chocolate bars. This is speaks well of the quality of our Fusion bars. Magic Mushroom Chocolates",
@@ -864,7 +864,7 @@ export const products: Product[] = [
     {
         "id": "neau-tropics-gummies",
         "name": "Neau Tropics Gummies - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion bar, fusion mushroom bars, fusion shroom bars, Neau Tropics Chocolate, Neau Tropics gummies, neau tropics, neau tropics chocolate bar",
@@ -879,7 +879,7 @@ export const products: Product[] = [
     {
         "id": "raspberry-dark-chocolate",
         "name": "Raspberry Dark Chocolate - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Raspberry Dark Chocolate, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -895,7 +895,7 @@ export const products: Product[] = [
     {
         "id": "fusion-mushroom-gummies",
         "name": "Fusion Mushroom Gummies - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Gummies",
         "description": "Fusion Mushroom Gummies",
@@ -910,7 +910,7 @@ export const products: Product[] = [
     {
         "id": "fusion-bar-red-velvet",
         "name": "Fusion Bar Red Velvet - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Red Velvet, Fusion bar, fusion mushroom bars, fusion shroom bars",
@@ -926,7 +926,7 @@ export const products: Product[] = [
     {
         "id": "wholesale-deals-on-fusion-100-bars-box-of-10-flavors",
         "name": "Wholesale Deals on Fusion 100 Bars Box of 10 Flavors - Fusion Mushroom Bars",
-        "price": 1174,
+        "price": 1004,
         "regularPrice": null,
         "category": "Wholesale",
         "description": "We have 3 design boutique boxes of 10 flavors each making a total of 30 flavors. Here we have the100 bars Boutique Box of 10 flavors. Wholesale Deals on Fusion 100 Bars Box of 10 Flavors,shroom chocolate packaging,psilocybin mushroom chocolate bar,Fusion bar,fusion mushroom bars,fusion shroom bars",
@@ -942,7 +942,7 @@ export const products: Product[] = [
     {
         "id": "fusion-cookies-and-cream",
         "name": "Fusion Cookies and Cream - Fusion Mushroom Bars",
-        "price": 21.99,
+        "price": 18.99,
         "regularPrice": null,
         "category": "Chocolate Bars",
         "description": "Fusion Bar Cookies and Cream, Fusion bar, fusion mushroom bars, fusion shroom bars, Fusion Cookies and Cream",

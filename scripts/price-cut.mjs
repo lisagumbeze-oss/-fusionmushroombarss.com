@@ -24,11 +24,17 @@ function loadConfig() {
   return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
 }
 
-function loadLedger() {
-  if (!fs.existsSync(LEDGER_PATH)) {
+function getLedgerPath(seed) {
+  return String(seed || '').includes('round2')
+    ? path.join(SEO_DIR, 'price-adjustments-round2.json')
+    : LEDGER_PATH;
+}
+
+function loadLedger(ledgerPath = LEDGER_PATH) {
+  if (!fs.existsSync(ledgerPath)) {
     return { adjustments: {} };
   }
-  return JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
+  return JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
 }
 
 // Deterministic sha256(seed + "::" + groupKey) -> [0, 1)
@@ -101,7 +107,7 @@ function readLocalProductsMap() {
   return map;
 }
 
-function updateLocalProductsTs(priceBySlug) {
+function updateLocalProductsTs(priceBySlug, regularPriceBySlug = new Map()) {
   if (!fs.existsSync(LOCAL_PRODUCTS_PATH)) return 0;
   let src = fs.readFileSync(LOCAL_PRODUCTS_PATH, 'utf8');
   let updated = 0;
@@ -111,6 +117,13 @@ function updateLocalProductsTs(priceBySlug) {
     if (re.test(src)) {
       src = src.replace(re, `$1${newPrice}`);
       updated += 1;
+    }
+    const newReg = regularPriceBySlug.get(slug);
+    if (newReg != null) {
+      const reReg = new RegExp(`("id":\\s*"${escapedSlug}"[\\s\\S]*?"regularPrice":\\s*)([0-9]+(?:\\.[0-9]+)?)`, 'm');
+      if (reReg.test(src)) {
+        src = src.replace(reReg, `$1${newReg}`);
+      }
     }
   }
   fs.writeFileSync(LOCAL_PRODUCTS_PATH, src, 'utf8');
@@ -122,22 +135,24 @@ async function buildPlan(prisma, config) {
     orderBy: [{ category: 'asc' }, { name: 'asc' }],
   });
 
-  const ledger = loadLedger();
+  const ledgerPath = getLedgerPath(config.seed);
+  const ledger = loadLedger(ledgerPath);
   const localMap = readLocalProductsMap();
   const rows = [];
 
   for (const p of products) {
     const flags = [];
-    const existingAdj = ledger.adjustments?.[p.id];
+    const rawAdj = ledger.adjustments?.[p.id];
+    const existingAdj = rawAdj && rawAdj.seed === config.seed ? rawAdj : null;
 
-    // Idempotency: ALWAYS calculate from stored originalPrice if previously adjusted
+    // Idempotency: ALWAYS calculate from stored originalPrice if previously adjusted for THIS seed
     const basePrice = existingAdj ? Number(existingAdj.originalPrice) : Number(p.price);
     const baseRegularPrice =
       existingAdj && existingAdj.originalRegularPrice !== undefined
         ? existingAdj.originalRegularPrice
         : p.regularPrice;
 
-    if (existingAdj && existingAdj.seed === config.seed) {
+    if (existingAdj) {
       flags.push('already_adjusted_in_db');
     }
 
@@ -223,7 +238,7 @@ async function buildPlan(prisma, config) {
     });
   }
 
-  return { rows, ledger, localCount: localMap.size };
+  return { rows, ledger, ledgerPath, localCount: localMap.size };
 }
 
 function summarize(rows, localCount) {
@@ -276,7 +291,11 @@ async function runDryRun(prisma, config) {
   const { rows, localCount } = await buildPlan(prisma, config);
   const stats = summarize(rows, localCount);
   const dateStr = new Date().toISOString().slice(0, 10);
-  const csvPath = path.join(SEO_DIR, `price-cut-preview-${dateStr}.csv`);
+  const isRound2 = String(config.seed || '').includes('round2');
+  const csvPath = path.join(
+    SEO_DIR,
+    isRound2 ? `price-cut-preview-round2-${dateStr}.csv` : `price-cut-preview-${dateStr}.csv`
+  );
 
   const header = [
     'id',
@@ -334,7 +353,7 @@ async function runDryRun(prisma, config) {
 }
 
 async function runApply(prisma, config) {
-  const { rows, ledger } = await buildPlan(prisma, config);
+  const { rows, ledger, ledgerPath } = await buildPlan(prisma, config);
   const toApplyDb = rows.filter((r) => !r.skipped && !r.flags.includes('already_adjusted_in_db'));
   const localOutOfSync = rows.filter((r) => !r.skipped && r.flags.includes('local_file_out_of_sync'));
 
@@ -344,14 +363,20 @@ async function runApply(prisma, config) {
   }
 
   const ts = new Date().toISOString().replace(/[:.]/g, '-');
-  const adjustmentId = `adj-${ts}`;
-  const backupPath = path.join(SEO_DIR, `price-backup-${ts}.json`);
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const isRound2 = String(config.seed || '').includes('round2');
+  const adjustmentId = isRound2 ? `adj-round2-${ts}` : `adj-${ts}`;
+  const backupPath = path.join(
+    SEO_DIR,
+    isRound2 ? `price-backup-round2-${dateStr}.json` : `price-backup-${ts}.json`
+  );
 
   const backup = {
     adjustmentId,
     createdAt: new Date().toISOString(),
     seed: config.seed,
     mode: config.mode,
+    ledgerPath: path.relative(ROOT, ledgerPath),
     localProductsSnapshot: fs.existsSync(LOCAL_PRODUCTS_PATH)
       ? fs.readFileSync(LOCAL_PRODUCTS_PATH, 'utf8')
       : null,
@@ -388,7 +413,12 @@ async function runApply(prisma, config) {
   }
 
   const priceBySlug = new Map(rows.filter((r) => !r.skipped).map((r) => [r.product.slug, r.newPrice]));
-  const updatedLocal = updateLocalProductsTs(priceBySlug);
+  const regularPriceBySlug = new Map(
+    rows
+      .filter((r) => !r.skipped && r.newRegularPrice != null)
+      .map((r) => [r.product.slug, r.newRegularPrice])
+  );
+  const updatedLocal = updateLocalProductsTs(priceBySlug, regularPriceBySlug);
 
   const appliedAt = new Date().toISOString();
   ledger.adjustments = ledger.adjustments || {};
@@ -412,7 +442,7 @@ async function runApply(prisma, config) {
   }
   ledger.lastAdjustmentId = adjustmentId;
   ledger.lastBackupPath = path.relative(ROOT, backupPath);
-  fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2), 'utf8');
 
   console.log(`Applied ${updatedDb} DB updates and ${updatedLocal} local file updates.`);
   console.log(`Rollback command: node scripts/price-cut.mjs --rollback "${path.relative(ROOT, backupPath)}"`);
@@ -447,12 +477,15 @@ async function runRollback(prisma, backupArg) {
     fs.writeFileSync(LOCAL_PRODUCTS_PATH, backup.localProductsSnapshot, 'utf8');
   }
 
-  if (fs.existsSync(LEDGER_PATH)) {
-    const ledger = loadLedger();
+  const targetLedgerPath = backup.ledgerPath
+    ? path.join(ROOT, backup.ledgerPath)
+    : getLedgerPath(backup.seed);
+  if (fs.existsSync(targetLedgerPath)) {
+    const ledger = loadLedger(targetLedgerPath);
     for (const item of backup.products) {
       delete ledger.adjustments[item.id];
     }
-    fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2), 'utf8');
+    fs.writeFileSync(targetLedgerPath, JSON.stringify(ledger, null, 2), 'utf8');
   }
 
   console.log(`Rolled back ${restored} products from ${backupPath}.`);
