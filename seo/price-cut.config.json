@@ -16,7 +16,7 @@
   "excludeCategories": [],
   "excludeProducts": [],
   "minimumPrice": 1,
-  "showPriceDropBadge": false,
+  "showPriceDropBadge": true,
   "showStrikethrough": false,
   "scheduled": {
     "start": null,
